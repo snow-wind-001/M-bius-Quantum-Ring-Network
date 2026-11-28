@@ -1,0 +1,684 @@
+{
+  "seed": 1013,
+  "game_sha256": "6f0b246eb2ad5a80a8a9d7fbdc3285ced82445f4e078015ea6f53e3903741202",
+  "source": "7cf29df4be2f8338bd70039741231085901d56a48523b01aef02f6542d0cc161",
+  "train_games": 16,
+  "test_games": 8,
+  "rows": [
+    {
+      "kind": "orth_8_fp32",
+      "delay": 4,
+      "state_bytes": 32,
+      "probe_bytes": 32,
+      "accuracy": 0.6600000262260437,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "orth_8_fp32",
+      "delay": 8,
+      "state_bytes": 32,
+      "probe_bytes": 32,
+      "accuracy": 0.6240000128746033,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "orth_8_fp32",
+      "delay": 16,
+      "state_bytes": 32,
+      "probe_bytes": 32,
+      "accuracy": 0.5519999861717224,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "orth_8_int8",
+      "delay": 4,
+      "state_bytes": 8,
+      "probe_bytes": 32,
+      "accuracy": 0.6679999828338623,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "orth_8_int8",
+      "delay": 8,
+      "state_bytes": 8,
+      "probe_bytes": 32,
+      "accuracy": 0.628000020980835,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "orth_8_int8",
+      "delay": 16,
+      "state_bytes": 8,
+      "probe_bytes": 32,
+      "accuracy": 0.5479999780654907,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "identity_8_fp32",
+      "delay": 4,
+      "state_bytes": 32,
+      "probe_bytes": 32,
+      "accuracy": 0.5080000162124634,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "identity_8_fp32",
+      "delay": 8,
+      "state_bytes": 32,
+      "probe_bytes": 32,
+      "accuracy": 0.4880000054836273,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "identity_8_fp32",
+      "delay": 16,
+      "state_bytes": 32,
+      "probe_bytes": 32,
+      "accuracy": 0.5839999914169312,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "identity_8_int8",
+      "delay": 4,
+      "state_bytes": 8,
+      "probe_bytes": 32,
+      "accuracy": 0.5040000081062317,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "identity_8_int8",
+      "delay": 8,
+      "state_bytes": 8,
+      "probe_bytes": 32,
+      "accuracy": 0.5,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "identity_8_int8",
+      "delay": 16,
+      "state_bytes": 8,
+      "probe_bytes": 32,
+      "accuracy": 0.5839999914169312,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "similar_8_fp32",
+      "delay": 4,
+      "state_bytes": 32,
+      "probe_bytes": 32,
+      "accuracy": 0.6880000233650208,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "similar_8_fp32",
+      "delay": 8,
+      "state_bytes": 32,
+      "probe_bytes": 32,
+      "accuracy": 0.6200000047683716,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "similar_8_fp32",
+      "delay": 16,
+      "state_bytes": 32,
+      "probe_bytes": 32,
+      "accuracy": 0.5360000133514404,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "similar_8_int8",
+      "delay": 4,
+      "state_bytes": 8,
+      "probe_bytes": 32,
+      "accuracy": 0.6919999718666077,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "similar_8_int8",
+      "delay": 8,
+      "state_bytes": 8,
+      "probe_bytes": 32,
+      "accuracy": 0.6240000128746033,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "similar_8_int8",
+      "delay": 16,
+      "state_bytes": 8,
+      "probe_bytes": 32,
+      "accuracy": 0.5519999861717224,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "orth_32_fp32",
+      "delay": 4,
+      "state_bytes": 128,
+      "probe_bytes": 128,
+      "accuracy": 0.7960000038146973,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "orth_32_fp32",
+      "delay": 8,
+      "state_bytes": 128,
+      "probe_bytes": 128,
+      "accuracy": 0.7639999985694885,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "orth_32_fp32",
+      "delay": 16,
+      "state_bytes": 128,
+      "probe_bytes": 128,
+      "accuracy": 0.6240000128746033,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "orth_32_int8",
+      "delay": 4,
+      "state_bytes": 32,
+      "probe_bytes": 128,
+      "accuracy": 0.800000011920929,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "orth_32_int8",
+      "delay": 8,
+      "state_bytes": 32,
+      "probe_bytes": 128,
+      "accuracy": 0.7639999985694885,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "orth_32_int8",
+      "delay": 16,
+      "state_bytes": 32,
+      "probe_bytes": 128,
+      "accuracy": 0.6399999856948853,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "identity_32_fp32",
+      "delay": 4,
+      "state_bytes": 128,
+      "probe_bytes": 128,
+      "accuracy": 0.5759999752044678,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "identity_32_fp32",
+      "delay": 8,
+      "state_bytes": 128,
+      "probe_bytes": 128,
+      "accuracy": 0.40400001406669617,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "identity_32_fp32",
+      "delay": 16,
+      "state_bytes": 128,
+      "probe_bytes": 128,
+      "accuracy": 0.5920000076293945,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "identity_32_int8",
+      "delay": 4,
+      "state_bytes": 32,
+      "probe_bytes": 128,
+      "accuracy": 0.5720000267028809,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "identity_32_int8",
+      "delay": 8,
+      "state_bytes": 32,
+      "probe_bytes": 128,
+      "accuracy": 0.41999998688697815,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "identity_32_int8",
+      "delay": 16,
+      "state_bytes": 32,
+      "probe_bytes": 128,
+      "accuracy": 0.5879999995231628,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "similar_32_fp32",
+      "delay": 4,
+      "state_bytes": 128,
+      "probe_bytes": 128,
+      "accuracy": 0.7559999823570251,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "similar_32_fp32",
+      "delay": 8,
+      "state_bytes": 128,
+      "probe_bytes": 128,
+      "accuracy": 0.7279999852180481,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "similar_32_fp32",
+      "delay": 16,
+      "state_bytes": 128,
+      "probe_bytes": 128,
+      "accuracy": 0.6200000047683716,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "similar_32_int8",
+      "delay": 4,
+      "state_bytes": 32,
+      "probe_bytes": 128,
+      "accuracy": 0.7599999904632568,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "similar_32_int8",
+      "delay": 8,
+      "state_bytes": 32,
+      "probe_bytes": 128,
+      "accuracy": 0.7200000286102295,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "similar_32_int8",
+      "delay": 16,
+      "state_bytes": 32,
+      "probe_bytes": 128,
+      "accuracy": 0.6399999856948853,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "orth_128_fp32",
+      "delay": 4,
+      "state_bytes": 512,
+      "probe_bytes": 512,
+      "accuracy": 0.9399999976158142,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "orth_128_fp32",
+      "delay": 8,
+      "state_bytes": 512,
+      "probe_bytes": 512,
+      "accuracy": 0.9359999895095825,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "orth_128_fp32",
+      "delay": 16,
+      "state_bytes": 512,
+      "probe_bytes": 512,
+      "accuracy": 0.7879999876022339,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "orth_128_int8",
+      "delay": 4,
+      "state_bytes": 128,
+      "probe_bytes": 512,
+      "accuracy": 0.9319999814033508,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "orth_128_int8",
+      "delay": 8,
+      "state_bytes": 128,
+      "probe_bytes": 512,
+      "accuracy": 0.9200000166893005,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "orth_128_int8",
+      "delay": 16,
+      "state_bytes": 128,
+      "probe_bytes": 512,
+      "accuracy": 0.7839999794960022,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "identity_128_fp32",
+      "delay": 4,
+      "state_bytes": 512,
+      "probe_bytes": 512,
+      "accuracy": 0.6000000238418579,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "identity_128_fp32",
+      "delay": 8,
+      "state_bytes": 512,
+      "probe_bytes": 512,
+      "accuracy": 0.5,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "identity_128_fp32",
+      "delay": 16,
+      "state_bytes": 512,
+      "probe_bytes": 512,
+      "accuracy": 0.5920000076293945,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "identity_128_int8",
+      "delay": 4,
+      "state_bytes": 128,
+      "probe_bytes": 512,
+      "accuracy": 0.5960000157356262,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "identity_128_int8",
+      "delay": 8,
+      "state_bytes": 128,
+      "probe_bytes": 512,
+      "accuracy": 0.46799999475479126,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "identity_128_int8",
+      "delay": 16,
+      "state_bytes": 128,
+      "probe_bytes": 512,
+      "accuracy": 0.6159999966621399,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "similar_128_fp32",
+      "delay": 4,
+      "state_bytes": 512,
+      "probe_bytes": 512,
+      "accuracy": 0.9399999976158142,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "similar_128_fp32",
+      "delay": 8,
+      "state_bytes": 512,
+      "probe_bytes": 512,
+      "accuracy": 0.9440000057220459,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "similar_128_fp32",
+      "delay": 16,
+      "state_bytes": 512,
+      "probe_bytes": 512,
+      "accuracy": 0.7879999876022339,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "similar_128_int8",
+      "delay": 4,
+      "state_bytes": 128,
+      "probe_bytes": 512,
+      "accuracy": 0.9399999976158142,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "similar_128_int8",
+      "delay": 8,
+      "state_bytes": 128,
+      "probe_bytes": 512,
+      "accuracy": 0.9399999976158142,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "similar_128_int8",
+      "delay": 16,
+      "state_bytes": 128,
+      "probe_bytes": 512,
+      "accuracy": 0.7799999713897705,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "go14_spatial",
+      "delay": 4,
+      "state_bytes": 38400,
+      "probe_bytes": 384,
+      "accuracy": 0.8880000114440918,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "go14_spatial",
+      "delay": 8,
+      "state_bytes": 38400,
+      "probe_bytes": 384,
+      "accuracy": 0.8960000276565552,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "go14_spatial",
+      "delay": 16,
+      "state_bytes": 38400,
+      "probe_bytes": 384,
+      "accuracy": 0.8880000114440918,
+      "train": 459,
+      "test": 250
+    },
+    {
+      "kind": "fifo_4",
+      "delay": 4,
+      "state_bytes": 6,
+      "probe_bytes": 0,
+      "accuracy": 0.5,
+      "train": 0,
+      "test": 250
+    },
+    {
+      "kind": "fifo_5",
+      "delay": 4,
+      "state_bytes": 7,
+      "probe_bytes": 0,
+      "accuracy": 1.0,
+      "train": 0,
+      "test": 250
+    },
+    {
+      "kind": "fifo_8",
+      "delay": 4,
+      "state_bytes": 10,
+      "probe_bytes": 0,
+      "accuracy": 1.0,
+      "train": 0,
+      "test": 250
+    },
+    {
+      "kind": "fifo_9",
+      "delay": 4,
+      "state_bytes": 11,
+      "probe_bytes": 0,
+      "accuracy": 1.0,
+      "train": 0,
+      "test": 250
+    },
+    {
+      "kind": "fifo_16",
+      "delay": 4,
+      "state_bytes": 18,
+      "probe_bytes": 0,
+      "accuracy": 1.0,
+      "train": 0,
+      "test": 250
+    },
+    {
+      "kind": "fifo_17",
+      "delay": 4,
+      "state_bytes": 19,
+      "probe_bytes": 0,
+      "accuracy": 1.0,
+      "train": 0,
+      "test": 250
+    },
+    {
+      "kind": "fifo_4",
+      "delay": 8,
+      "state_bytes": 6,
+      "probe_bytes": 0,
+      "accuracy": 0.5,
+      "train": 0,
+      "test": 250
+    },
+    {
+      "kind": "fifo_5",
+      "delay": 8,
+      "state_bytes": 7,
+      "probe_bytes": 0,
+      "accuracy": 0.5,
+      "train": 0,
+      "test": 250
+    },
+    {
+      "kind": "fifo_8",
+      "delay": 8,
+      "state_bytes": 10,
+      "probe_bytes": 0,
+      "accuracy": 0.5,
+      "train": 0,
+      "test": 250
+    },
+    {
+      "kind": "fifo_9",
+      "delay": 8,
+      "state_bytes": 11,
+      "probe_bytes": 0,
+      "accuracy": 1.0,
+      "train": 0,
+      "test": 250
+    },
+    {
+      "kind": "fifo_16",
+      "delay": 8,
+      "state_bytes": 18,
+      "probe_bytes": 0,
+      "accuracy": 1.0,
+      "train": 0,
+      "test": 250
+    },
+    {
+      "kind": "fifo_17",
+      "delay": 8,
+      "state_bytes": 19,
+      "probe_bytes": 0,
+      "accuracy": 1.0,
+      "train": 0,
+      "test": 250
+    },
+    {
+      "kind": "fifo_4",
+      "delay": 16,
+      "state_bytes": 6,
+      "probe_bytes": 0,
+      "accuracy": 0.5,
+      "train": 0,
+      "test": 250
+    },
+    {
+      "kind": "fifo_5",
+      "delay": 16,
+      "state_bytes": 7,
+      "probe_bytes": 0,
+      "accuracy": 0.5,
+      "train": 0,
+      "test": 250
+    },
+    {
+      "kind": "fifo_8",
+      "delay": 16,
+      "state_bytes": 10,
+      "probe_bytes": 0,
+      "accuracy": 0.5,
+      "train": 0,
+      "test": 250
+    },
+    {
+      "kind": "fifo_9",
+      "delay": 16,
+      "state_bytes": 11,
+      "probe_bytes": 0,
+      "accuracy": 0.5,
+      "train": 0,
+      "test": 250
+    },
+    {
+      "kind": "fifo_16",
+      "delay": 16,
+      "state_bytes": 18,
+      "probe_bytes": 0,
+      "accuracy": 0.5,
+      "train": 0,
+      "test": 250
+    },
+    {
+      "kind": "fifo_17",
+      "delay": 16,
+      "state_bytes": 19,
+      "probe_bytes": 0,
+      "accuracy": 1.0,
+      "train": 0,
+      "test": 250
+    }
+  ]
+}

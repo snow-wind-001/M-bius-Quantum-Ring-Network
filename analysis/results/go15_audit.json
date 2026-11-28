@@ -1,0 +1,17 @@
+{
+  "seeds": [
+    1009,
+    1013,
+    1019,
+    1021,
+    1031
+  ],
+  "complete_games": 240,
+  "ordinary_verified": 1600,
+  "counterfactual_pairs": 123,
+  "candidate_choices_reproduced": 6400,
+  "protected_runs": 45,
+  "check_commands": 23,
+  "fresh_rule_boards": 5120,
+  "verified": true
+}

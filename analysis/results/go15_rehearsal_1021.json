@@ -1,0 +1,2850 @@
+{
+  "source": "ecbfd4b3acbc89689724bb4efbd5ddc581901dceae34af2d346703f8ccab25d7",
+  "seed": 1021,
+  "anchor_indices": [
+    1632,
+    1633,
+    804,
+    805,
+    742,
+    743,
+    1578,
+    1579,
+    1918,
+    1919,
+    1686,
+    1687,
+    1410,
+    1411,
+    362,
+    363
+  ],
+  "methods": {
+    "spatial_free": {
+      "after": {
+        "a": {
+          "accuracy": 0.94140625,
+          "both_correct": 113,
+          "pairs": 128,
+          "loss": 0.28079742193222046
+        },
+        "b": {
+          "accuracy": 0.99609375,
+          "both_correct": 127,
+          "pairs": 128,
+          "loss": 0.07252734899520874
+        }
+      },
+      "feedback": 1024,
+      "replay_reads": 256,
+      "replay_tensor_bytes": 39360,
+      "steps": [
+        {
+          "accepted": true,
+          "step_norm": 0.3408304452896118,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.3909265100955963,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.40022721886634827,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.3791443109512329,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.3615528643131256,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.3544650077819824,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.33792802691459656,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.31031590700149536,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.30150607228279114,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.2995332181453705,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.2962174117565155,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.2774984836578369,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.272148996591568,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.2667091190814972,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.25453653931617737,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.24279530346393585,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.2271338254213333,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.21022072434425354,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.2059771567583084,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.1981920301914215,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.19249264895915985,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.1858561933040619,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.19673821330070496,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.20790041983127594,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.19706109166145325,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.18095557391643524,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.16707591712474823,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.15191616117954254,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.14307785034179688,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.14344650506973267,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.13719375431537628,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.13211044669151306,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.13295789062976837,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.12744122743606567,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.1368798464536667,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.13492515683174133,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.1308061182498932,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.11935089528560638,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.11366473138332367,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.10709341615438461,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.10283848643302917,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0993167981505394,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.09661296010017395,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.09663530439138412,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0961155891418457,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.09645278006792068,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.09261195361614227,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.09184429049491882,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.09539236128330231,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.09258607029914856,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.08795035630464554,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.09029123932123184,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.08837557584047318,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.08665014803409576,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0932089313864708,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.08982280641794205,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.09226339310407639,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.08856512606143951,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0956348106265068,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.1014258861541748,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.09972990304231644,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0942620187997818,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.08957624435424805,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.08342596888542175,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        }
+      ],
+      "seconds": 17.0561463740014,
+      "violations": 0
+    },
+    "spatial_adaptive": {
+      "after": {
+        "a": {
+          "accuracy": 0.9296875,
+          "both_correct": 110,
+          "pairs": 128,
+          "loss": 0.2555029094219208
+        },
+        "b": {
+          "accuracy": 1.0,
+          "both_correct": 128,
+          "pairs": 128,
+          "loss": 0.05026219040155411
+        }
+      },
+      "feedback": 1024,
+      "replay_reads": 256,
+      "replay_tensor_bytes": 39360,
+      "steps": [
+        {
+          "accepted": true,
+          "step_norm": 0.340434193611145,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.3902970552444458,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.40941745042800903,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.41301190853118896,
+          "feedback": 20,
+          "active": 2,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.4030010402202606,
+          "feedback": 20,
+          "active": 4,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.3940705955028534,
+          "feedback": 20,
+          "active": 3,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.36418914794921875,
+          "feedback": 20,
+          "active": 3,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.33022233843803406,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.3124203085899353,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.3010065257549286,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.2939918041229248,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.27349644899368286,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.25517040491104126,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.24575041234493256,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.23457153141498566,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.22711093723773956,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.21726401150226593,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.2037137895822525,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.20208962261676788,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.1952144354581833,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.19262287020683289,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.17988137900829315,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.177103653550148,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.17994007468223572,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.17633739113807678,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.17058667540550232,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.16299796104431152,
+          "feedback": 20,
+          "active": 2,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.15031592547893524,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.140751451253891,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.13954786956310272,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.13277509808540344,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.1281781643629074,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.12820905447006226,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.12015669047832489,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.12152692675590515,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.12229007482528687,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.12058757990598679,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.114400714635849,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.11361025273799896,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.11216532438993454,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.10949116945266724,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.10592396557331085,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.1041533350944519,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.10358904302120209,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.09928828477859497,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.09647127985954285,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.09473703056573868,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.09344631433486938,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.09794037789106369,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.09610358625650406,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.09492365270853043,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.09903405606746674,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.09996951371431351,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.09830436110496521,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.10591305792331696,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.10331280529499054,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.09945861995220184,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.09228220582008362,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.09595996886491776,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.09630762785673141,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.09309930354356766,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.09018377214670181,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.08722537755966187,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.08514510840177536,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        }
+      ],
+      "seconds": 130.87138272001175,
+      "violations": 0
+    },
+    "identity_free": {
+      "after": {
+        "a": {
+          "accuracy": 0.90625,
+          "both_correct": 104,
+          "pairs": 128,
+          "loss": 0.2908758223056793
+        },
+        "b": {
+          "accuracy": 0.99609375,
+          "both_correct": 127,
+          "pairs": 128,
+          "loss": 0.08071663975715637
+        }
+      },
+      "feedback": 1024,
+      "replay_reads": 256,
+      "replay_tensor_bytes": 39360,
+      "steps": [
+        {
+          "accepted": true,
+          "step_norm": 0.2060745358467102,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.23344390094280243,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.24025097489356995,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.22219611704349518,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.2044781595468521,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.20524165034294128,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.19461455941200256,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.17571225762367249,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.18039654195308685,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.18512682616710663,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.18669027090072632,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.17415760457515717,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.17514388263225555,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.17695532739162445,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.16983437538146973,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.16242782771587372,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.15121524035930634,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.13976620137691498,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.13697370886802673,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.13318556547164917,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.12699881196022034,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.12192264944314957,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.13144229352474213,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.1408693641424179,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.1327955424785614,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.11886308342218399,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.10864759981632233,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.09614255279302597,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.09044786542654037,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.08841875940561295,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.08520462363958359,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0807790756225586,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.08002811670303345,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.07782331109046936,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.08488565683364868,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.08584044873714447,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.08263332396745682,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.07443246990442276,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.07066745311021805,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0660267248749733,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.06511343270540237,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0627468079328537,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.061717547476291656,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.061308104544878006,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0639248713850975,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.06663059443235397,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.06289387494325638,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.06015700474381447,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.05868521332740784,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.05549849197268486,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0530996136367321,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.052449557930231094,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.05240138992667198,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.05178992077708244,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.05342669039964676,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.05129643529653549,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.05456056818366051,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.05688074231147766,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.06457951664924622,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.07198717445135117,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.07113710790872574,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.06703260540962219,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.06346109509468079,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.05551978200674057,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        }
+      ],
+      "seconds": 8.165242496994324,
+      "violations": 0
+    },
+    "identity_adaptive": {
+      "after": {
+        "a": {
+          "accuracy": 0.8671875,
+          "both_correct": 94,
+          "pairs": 128,
+          "loss": 0.2884272038936615
+        },
+        "b": {
+          "accuracy": 1.0,
+          "both_correct": 128,
+          "pairs": 128,
+          "loss": 0.05041666328907013
+        }
+      },
+      "feedback": 1024,
+      "replay_reads": 256,
+      "replay_tensor_bytes": 39360,
+      "steps": [
+        {
+          "accepted": true,
+          "step_norm": 0.20550160109996796,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.2321581095457077,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.24497292935848236,
+          "feedback": 20,
+          "active": 2,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.2497154176235199,
+          "feedback": 20,
+          "active": 2,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.24554473161697388,
+          "feedback": 20,
+          "active": 2,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.24446441233158112,
+          "feedback": 20,
+          "active": 2,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.22387008368968964,
+          "feedback": 20,
+          "active": 2,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.19941115379333496,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.19512832164764404,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.1940433531999588,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.19388921558856964,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.18174010515213013,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.16416987776756287,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.1606566309928894,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.1524447798728943,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.15001411736011505,
+          "feedback": 20,
+          "active": 2,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.1442888081073761,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.13476905226707458,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.1340276449918747,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.13383974134922028,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.13281425833702087,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.12170024961233139,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.11716960370540619,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.1195610985159874,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.11960657685995102,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.11680494248867035,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.11305669695138931,
+          "feedback": 20,
+          "active": 2,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.1035083755850792,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0961398333311081,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.092117540538311,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.08862485736608505,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0860888734459877,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.08451768755912781,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.07771772891283035,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.07748543471097946,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.08025525510311127,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.08075608313083649,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0790662094950676,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.07738771289587021,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.07404377311468124,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.07245659828186035,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.07009412348270416,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.06794595718383789,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.06627421081066132,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.06522813439369202,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0641087219119072,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.06157076731324196,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.059078399091959,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.05998467653989792,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.059541285037994385,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.05932949110865593,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0589967742562294,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.05972715839743614,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.06097006797790527,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.05967704579234123,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.05832485109567642,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0594930537045002,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.060668859630823135,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.06581912189722061,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.07295657694339752,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0747673436999321,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.07502969354391098,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.07796329259872437,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.06922564655542374,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        }
+      ],
+      "seconds": 131.97995260800235,
+      "violations": 0
+    },
+    "previous_free": {
+      "after": {
+        "a": {
+          "accuracy": 0.77734375,
+          "both_correct": 71,
+          "pairs": 128,
+          "loss": 0.6009483933448792
+        },
+        "b": {
+          "accuracy": 0.984375,
+          "both_correct": 124,
+          "pairs": 128,
+          "loss": 0.09701589494943619
+        }
+      },
+      "feedback": 1024,
+      "replay_reads": 256,
+      "replay_tensor_bytes": 39360,
+      "steps": [
+        {
+          "accepted": true,
+          "step_norm": 0.13825973868370056,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.17460328340530396,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.17913608253002167,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.18445783853530884,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.21417243778705597,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.2581459879875183,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.2791770398616791,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.31103503704071045,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.30956533551216125,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.2881743311882019,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.24390147626399994,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.23255042731761932,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.23988619446754456,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.23592305183410645,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.25241196155548096,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.24181868135929108,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.2262190282344818,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.21581092476844788,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.2269526571035385,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.2322426289319992,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.22917599976062775,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.20604412257671356,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.2088259756565094,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.21330825984477997,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.19833412766456604,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.18824975192546844,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.17261143028736115,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.16717500984668732,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.16093382239341736,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.18184499442577362,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.17565786838531494,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.16635145246982574,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.16664204001426697,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.14313139021396637,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.14053235948085785,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.13151472806930542,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.1238974928855896,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.11871255189180374,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.11902718245983124,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.13216932117938995,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.13423368334770203,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.13303104043006897,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.13252395391464233,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.1342429667711258,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.14373897016048431,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.1445780247449875,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.13736651837825775,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.13464199006557465,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.13157546520233154,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.1232454925775528,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.120468370616436,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.12013740092515945,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.11692538857460022,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.11659660190343857,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.11002976447343826,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.10598393529653549,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.10103354603052139,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.10719489306211472,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.11750932037830353,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.11720889806747437,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.12096293270587921,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.11570136249065399,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.11221601814031601,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.10448544472455978,
+          "feedback": 20,
+          "active": 0,
+          "backtracks": 0
+        }
+      ],
+      "seconds": 6.352312924980652,
+      "violations": 6
+    },
+    "previous_adaptive": {
+      "after": {
+        "a": {
+          "accuracy": 0.95703125,
+          "both_correct": 117,
+          "pairs": 128,
+          "loss": 0.5287033915519714
+        },
+        "b": {
+          "accuracy": 0.8515625,
+          "both_correct": 90,
+          "pairs": 128,
+          "loss": 0.4642610251903534
+        }
+      },
+      "feedback": 1024,
+      "replay_reads": 256,
+      "replay_tensor_bytes": 39360,
+      "steps": [
+        {
+          "accepted": true,
+          "step_norm": 0.13754954934120178,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.17402738332748413,
+          "feedback": 20,
+          "active": 3,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.18404237926006317,
+          "feedback": 20,
+          "active": 3,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.1894170641899109,
+          "feedback": 20,
+          "active": 4,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.1938048154115677,
+          "feedback": 20,
+          "active": 4,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.2174975574016571,
+          "feedback": 20,
+          "active": 5,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.03738643601536751,
+          "feedback": 20,
+          "active": 5,
+          "backtracks": 1
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.04681430757045746,
+          "feedback": 20,
+          "active": 3,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.003754586912691593,
+          "feedback": 20,
+          "active": 3,
+          "backtracks": 1
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.004693564958870411,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.005866760388016701,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.007333292625844479,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.009166118688881397,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 1.2610748854058329e-05,
+          "feedback": 20,
+          "active": 2,
+          "backtracks": 1
+        },
+        {
+          "accepted": true,
+          "step_norm": 1.5763753253850155e-05,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 1.9704424630617723e-05,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 2.4629965992062353e-05,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 3.078798181377351e-05,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 3.8483747630380094e-05,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 4.810369500773959e-05,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 6.01268548052758e-05,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 7.515990000683814e-05,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 9.394558583153412e-05,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.00011743330833269283,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.00014679826563224196,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.00018350058235228062,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.00022937392350286245,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0002867250586859882,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.00035842074430547655,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0004480275674723089,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.000560021260753274,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.000700058473739773,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0008750366978347301,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0010938307968899608,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0013672488275915384,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0017067189328372478,
+          "feedback": 20,
+          "active": 2,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.002131482819095254,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0026629602070897818,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.00332758785225451,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.00415766192600131,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0051959301345050335,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.006494349800050259,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 7.598669526487356e-06,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 1
+        },
+        {
+          "accepted": true,
+          "step_norm": 9.498695362708531e-06,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 1.1879372323164716e-05,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 1.4849946637696121e-05,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 1.8569466192275286e-05,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 2.321765168744605e-05,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 2.9030246878392063e-05,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 3.628684862633236e-05,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 4.5357246563071385e-05,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 5.6682216381886974e-05,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 7.086910045472905e-05,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 8.853858889779076e-05,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.00011068799358326942,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.00013832104741595685,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0001729092764435336,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.00021620714687742293,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0002702097699511796,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0003378009714651853,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0004222980060148984,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0005277488380670547,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0006600744090974331,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        },
+        {
+          "accepted": true,
+          "step_norm": 0.0008250045357272029,
+          "feedback": 20,
+          "active": 1,
+          "backtracks": 0
+        }
+      ],
+      "seconds": 67.70407401799457,
+      "violations": 0
+    }
+  }
+}

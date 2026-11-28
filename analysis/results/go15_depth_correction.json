@@ -1,0 +1,16 @@
+{
+  "corrected_source": "8062579f8aada2bcfd9191528ab400accadc2079f09af803498b0e71d272eca2",
+  "changes": {
+    "tactical_changed_search_horizon": 26,
+    "controls_changed_search_horizon": 5,
+    "identical_complete_games": 240
+  },
+  "seeds": [
+    1009,
+    1013,
+    1019,
+    1021,
+    1031
+  ],
+  "identical_labels_choices_and_counts": true
+}
