@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>64 次指导能让正交环学生学会什么</title>
+  <style>html{background:#f8f7f1;color:#23362c}body{max-width:66rem;margin:auto;padding:2rem clamp(1rem,4vw,4rem);font:16px/1.75 system-ui,sans-serif}h1,h2,h3{color:#164f3e}h2{margin-top:3rem;border-bottom:1px solid #9db1a6}table{display:block;overflow-x:auto;border-collapse:collapse;max-width:100%}td,th{padding:.32rem .64rem;border-bottom:1px solid #ced8d0;white-space:nowrap}a{color:#07583f}nav li{margin:.25rem 0}header{display:none} math[display=block]{display:block;overflow-x:auto;padding:.4rem 0} h1{font-size:clamp(1.75rem,4vw,2.65rem);line-height:1.25}pre{overflow-x:auto;background:#edf0e9;padding:.75rem} @media(max-width:600px){body{padding:1rem}.display{max-width:100%}}</style>
+<link rel="icon" href="data:," /></head>
+<body>
+<h1 id="次指导能让正交环学生学会什么">64 次指导能让正交环学生学会什么</h1>
+<p>10×10 围棋 · 五个训练种子 · 2026 年 11 月 28 日</p>
+<p><strong>学生的判断和独立落子都发生了变化。</strong> 在 80 个未教过的实战局面里，主动指导让学生新增 4 个第一选择与教师相同的局面，原先相同的 5 个全部保住。每个种子只接受 64 条真实点评、执行 4 次更新。胜率和目差的种子间波动仍大，现有结果不足以认定整盘棋力稳定上升。在最能区分局部和全局判断的 15 个局面中，主动组有 4 个已把教师手排在原手之前，直接下出这手的仍是 0 个。<a href="results/go16_summary.json">逐项结果</a> · <a href="go15_coaching.html">前一轮 C10 与 H8 棋图</a></p>
+<h2 id="学生怎样下棋和接收指导">学生怎样下棋和接收指导</h2>
+<p>学生每看到一次棋盘就写入一次六时间尺度的位置环。全盘空间策略给 100 个交叉点和停着评分，按真实规则屏蔽非法手后自行落子。追吃头仍在有局部目标时做一步与八步计算，用于选题和局部复测。评估棋中由全盘策略决定全部学生手。先前的两点战术头在一步版本的 120 局中只接管了 4.88% 的学生决策。两轮开局和策略不同，两个接管比例只描述动作覆盖。<a href="go16_plan.md">原始协议</a> · <a href="../experiments/go16_coaching.py">运行入口</a></p>
+<p>每种子独立下 16 局教学棋，每局结束后复盘 4 个学生实际走到的局面，每 4 局更新一次。随机组均匀抽手。主动组至多将 2 个名额给一步和八步追吃答案不同的局面，其余随机抽。局内教师不代下。五个种子继承相同任务规格下的已学围棋先验与劫任务 A，恒等传播组在相同的旧训练流上单独预训练。完整比赛对阵两个固定启发式对手，来自 4、24、60 手开局，交换执色，学生与对手均未使用教师搜索。每方案 120 局。面积规则贴 5.5 目，终局按盘上棋子计分。</p>
+<p>令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>θ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>s</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">u_\theta(h,s,a)</annotation></semantics></math> 为学生动作对数概率，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>S</mi></msub><annotation encoding="application/x-tex">a_S</annotation></semantics></math> 为学生实际落子，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>T</mi></msub><annotation encoding="application/x-tex">a_T</annotation></semantics></math> 为教师自由搜索建议。Sayuri 在原局面最多模拟 16 次，再分别从两种落子后的局面最多模拟 8 次。两手相同可共用搜索，已终局用规则计分。若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>s</mi><mi>a</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">V_T(s_a)</annotation></semantics></math> 以落子后的下一方为视角，则教师估计的当前执棋方收益差为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><msub><mi>V</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>s</mi><msub><mi>a</mi><mi>S</mi></msub></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>V</mi><mi>T</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>s</mi><msub><mi>a</mi><mi>T</mi></msub></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">d=V_T(s_{a_S})-V_T(s_{a_T}).</annotation></semantics></math></p>
+<p>当 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>S</mi></msub><mo>≠</mo><msub><mi>a</mi><mi>T</mi></msub></mrow><annotation encoding="application/x-tex">a_S\ne a_T</annotation></semantics></math> 时，取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mo>min</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mo>max</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">w=\min(1,\max(0,(d-1)/3))</annotation></semantics></math>，缺少可比估值时取零。令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">v=1</annotation></semantics></math> 表示两手一致，其余情况取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">v=w</annotation></semantics></math>。令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>T</mi></msub><annotation encoding="application/x-tex">p_T</annotation></semantics></math> 为教师在合法动作上的根访问分布，缺少访问分布时用真实返回的着手作单点目标。每条点评的损失为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mspace width="0.167em"></mspace><mstyle mathvariant="normal"><mi>C</mi><mi>E</mi></mstyle><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>T</mi></msub><mo>,</mo><msubsup><mi>π</mi><mi>θ</mi><mstyle mathvariant="normal"><mi>l</mi><mi>e</mi><mi>g</mi><mi>a</mi><mi>l</mi></mstyle></msubsup><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>w</mi><mo>log</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mo>exp</mo><mo stretchy="false" form="prefix">[</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>u</mi><mi>θ</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>T</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>u</mi><mi>θ</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>a</mi><mi>S</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">v\,\mathrm{CE}(p_T,\pi_\theta^{\mathrm{legal}})+\tfrac12 w\log(1+\exp[-(u_\theta(a_T)-u_\theta(a_S))]).</annotation></semantics></math></p>
+<p>每窗平均 16 条新损失并加上 4 条旧劫反馈平均损失的四分之一。重放整段历史以重建当前参数的状态，最后 16 次观察参与反向传播。对 16 个已经掌握的旧判断，保存起始正确分差的一半作为下界。每次 Adam 提议前后，按当前参数传播旧行为梯度，给线性约束保留一半可用余量，并用真实新分差检查有限步。接受条件为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>θ</mi><mo>+</mo><mi>δ</mi><mo stretchy="false" form="postfix">)</mo><mo>≥</mo><msub><mi>m</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>θ</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo>−</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">m_i(\theta+\delta)\ge m_i(\theta_0)/2-10^{-5}</annotation></semantics></math>。步长、激活数和拒绝均有记录。引擎偶尔只返回停着，记录保留缺失的访问数与估值。<a href="../mqr/studies/go_coaching.py">学习和保护实现</a></p>
+<h2 id="独立对局与旧知识">独立对局与旧知识</h2>
+<table>
+<thead>
+<tr class="header">
+<th>学生与教学方式</th>
+<th style="text-align: right;">胜局 / 120</th>
+<th style="text-align: right;">学生平均目差</th>
+<th style="text-align: right;">相对同结构冻结组的配对目差差值 [描述性 95% 区间]</th>
+<th style="text-align: right;">未保存旧劫题</th>
+<th style="text-align: right;">已保存下界违规</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>正交，冻结</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">−12.39</td>
+<td style="text-align: right;">参照</td>
+<td style="text-align: right;">96.76%</td>
+<td style="text-align: right;">0/80</td>
+</tr>
+<tr class="even">
+<td>正交，随机指导＋保护</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">−7.85</td>
+<td style="text-align: right;">+4.54 [−3.83, +12.91]</td>
+<td style="text-align: right;">96.99%</td>
+<td style="text-align: right;">0/80</td>
+</tr>
+<tr class="odd">
+<td>正交，主动指导＋保护</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">−9.85</td>
+<td style="text-align: right;">+2.54 [−5.64, +10.72]</td>
+<td style="text-align: right;">96.56%</td>
+<td style="text-align: right;">0/80</td>
+</tr>
+<tr class="even">
+<td>正交，同主动反馈仅复习</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">−10.22</td>
+<td style="text-align: right;">+2.18 [−5.01, +9.36]</td>
+<td style="text-align: right;">95.20%</td>
+<td style="text-align: right;">4/80</td>
+</tr>
+<tr class="odd">
+<td>恒等，冻结</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">−21.60</td>
+<td style="text-align: right;">参照</td>
+<td style="text-align: right;">96.64%</td>
+<td style="text-align: right;">0/80</td>
+</tr>
+<tr class="even">
+<td>恒等，同主动反馈＋保护</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">−19.21</td>
+<td style="text-align: right;">+2.39 [−9.23, +14.02]</td>
+<td style="text-align: right;">95.78%</td>
+<td style="text-align: right;">0/80</td>
+</tr>
+</tbody>
+</table>
+<p>区间以五个训练种子的同开局、同执色平均差为单位，使用四个自由度的 Student-t 区间。每组 120 局不能替代五个独立训练重复。正交和恒等起点相差 21 胜，直接比较最后胜局会混入起点差异。在完全相同的主动点评上扣除各自冻结起点后，正交相对恒等的平均目差增益差仅 <strong>+0.15 目</strong>，区间 <strong>[−8.76, +9.06]</strong>。恒等组、无保护组复用正交主动学生的原始点评，属于同反馈对照。</p>
+<p>保护组与同反馈仅复习组均接受 20/20 次更新，平均实际步长均约 0.240。保护组有 4 个窗口激活约束。取消保护后有 4/80 个已保存分差最终低于下界，保护组为 0/80。保留保护时，未保存旧劫题平均高 1.37 个百分点；这一差值集中在种子 1013，其他四个种子的旧题正确率相同。两组净胜局数相同。已保存的分差下界和未保存旧题分别计分。各组初始化只预学了规则 A，未经训练的自杀／可落子任务 B 在本轮仍约为 50%。<a href="results/go16_summary.json">机器汇总</a></p>
+<h2 id="哪种判断真正改变了">哪种判断真正改变了</h2>
+<p>80 个独立点评来自另外 20 盘冻结正交学生棋。原棋面与任何正式训练点评均无重合。在其中 63 题，教师估计自己的着手比冻结学生实际下的手多 1 目以上。因为拿冻结学生自己的第一选择作为比较对象，它在这些题上的起始改判数按构造为零。</p>
+<table>
+<thead>
+<tr class="header">
+<th>已受新反馈 / 每种子</th>
+<th style="text-align: right;">0</th>
+<th style="text-align: right;">16</th>
+<th style="text-align: right;">32</th>
+<th style="text-align: right;">48</th>
+<th style="text-align: right;">64</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>随机组更偏好教师手 / 63</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<td>主动组更偏好教师手 / 63</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="odd">
+<td>随机组实际首选教师手 / 80</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td>主动组实际首选教师手 / 80</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">9</td>
+</tr>
+</tbody>
+</table>
+<p>主动组在 80 题中改变了 46 个第一选择，其中 4 个新增选择与教师吻合。在有局部候选、而教师选择候选外落点的 15 个明确比较上，随机组有 2 个、主动组有 4 个把该点排在原手之前，两组都没有把它升为全盘首选。此前示例 H8 对 C10 在五个正交主动学生中仍然全部排在后面。普通追吃留出题从 1,494/1,600 变为 1,495/1,600，改变远处棋子的困难题从 131/246 变为 129/246。</p>
+<p><strong>历史确实进入了动作计算。</strong> 固定当前棋盘、上一手平面、合法集合和全部权重，只清空之前的环状态。正交主动组旧劫判断从 96.56% 降到 50.00%。在 80 个实战点评局面，有 41 个第一选择随之改变；与教师相同的第一选择从 9 个变为 8 个，63 对中的偏好命中从 13 个变为 12 个。对于这批棋面，历史对输出的影响很大，但净增加的教师命中只有一个。随机组有 44 个第一选择改变，教师首选命中仍为 9 个。<a href="results/go16_history_ablation.json">历史清空逐题结果</a></p>
+<h2 id="直接点评局部候选的探索">直接点评局部候选的探索</h2>
+<p>第一轮后，另取 37 个有真实棋谱、且限定九手追吃能确定一吃一逃的旧实战局面，排除前次 20 个试查局面。将可吃着与全盘搜索提供的候选外落点比较。要求各从同一动作继续 16 次和 64 次模拟，两个估计方向一致、差值均超过 1 目。33 题达标，其中 32 题倾向脱先、1 题倾向追吃。这一抽样明显偏向脱先。正交冻结、随机指导、主动指导的两手排序分别答对 18、17、16 题。<a href="results/go16_tenuki_labels.json">局面与教师变化</a> · <a href="results/go16_tenuki_results.json">学生判断</a></p>
+<p>随后使用新开局，比较两种都可访问三手估值的训练方式。全盘教师手、学生实际手、学生局部头首选各可成为分支，根最多 16 次模拟，各不同分支最多 5 次，每点评最多 31 次。每种子依旧 16 局、64 条新点评、4 次更新。两组使用同一批反馈和同一根访问分布。一组总与实际手比较；另一组遇到可靠分差时把局部手作为偏好损失的比较手。320 条点评中有 103 条更换了比较手。后者产生实战轨迹，前者重放完全相同的点评。</p>
+<table>
+<thead>
+<tr class="header">
+<th>新开局方案</th>
+<th style="text-align: right;">胜局 / 120</th>
+<th style="text-align: right;">平均目差</th>
+<th style="text-align: right;">应脱先时选对 / 13</th>
+<th style="text-align: right;">应追吃时选对 / 29</th>
+<th style="text-align: right;">旧劫题</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>冻结</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">−12.00</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">96.76%</td>
+</tr>
+<tr class="even">
+<td>对实际手作比较</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">−15.18</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">96.33%</td>
+</tr>
+<tr class="odd">
+<td>可靠时改与局部手比较</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">−16.69</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">96.88%</td>
+</tr>
+</tbody>
+</table>
+<p>这一诊断从新冻结对局中选出 57 个学生实际在局部两点以外落子的局面，42 个通过双预算阈值。因此冻结学生偏向脱先是选题机制的一部分。受教学生能在部分未保存局面把可吃的一手排回原先脱先手之前。把实际手比较换成局部手比较，比同反馈对照少纠正 3 题，少赢 3 局，平均目差差值 −1.52 目，五种子区间 [−13.10, +10.06]。新开局上的实际手对照多赢 5 局，平均目差却低 3.18 目。这两个指标应同时保留。教师的目差估计用于判断两手偏好，独立对局用真实终局计分。<a href="../experiments/go16_local_review.py">三手对照入口</a></p>
+<h2 id="成本与复核">成本与复核</h2>
+<p>下表均为五种子合计。模拟预算是实际发出请求的上限之和。根访问数包含搜索根本身，只累加引擎确实报告的值。教师时间是多进程各查询耗时之和，不代表训练墙钟时间。验证用教师搜索与训练分账。</p>
+<table>
+<thead>
+<tr class="header">
+<th>点评流</th>
+<th style="text-align: right;">局面</th>
+<th style="text-align: right;">分歧局面</th>
+<th style="text-align: right;">教师优势超过 1 目</th>
+<th style="text-align: right;">不同手缺可比估值</th>
+<th style="text-align: right;">教师搜索请求</th>
+<th style="text-align: right;">模拟预算合计</th>
+<th style="text-align: right;">已报告根访问</th>
+<th style="text-align: right;">未报告访问的请求</th>
+<th style="text-align: right;">教师秒</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>随机训练</td>
+<td style="text-align: right;">320</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">926</td>
+<td style="text-align: right;">9,968</td>
+<td style="text-align: right;">10,169</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">40.7</td>
+</tr>
+<tr class="even">
+<td>主动训练</td>
+<td style="text-align: right;">320</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">227</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">928</td>
+<td style="text-align: right;">9,984</td>
+<td style="text-align: right;">9,896</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">32.5</td>
+</tr>
+<tr class="odd">
+<td>三手训练</td>
+<td style="text-align: right;">320</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">237</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">1,064</td>
+<td style="text-align: right;">8,840</td>
+<td style="text-align: right;">8,933</td>
+<td style="text-align: right;">105</td>
+<td style="text-align: right;">34.7</td>
+</tr>
+<tr class="even">
+<td>主试验独立点评</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">232</td>
+<td style="text-align: right;">2,496</td>
+<td style="text-align: right;">2,493</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">15.5</td>
+</tr>
+</tbody>
+</table>
+<p>主动策略选中更多局部分歧，同时获得的高分差全盘判断更少。每个训练学生有 36,191 个主模型参数，其中 32,626 个参数坐标可更新。追吃头额外有 2,545 个冻结参数。每路六环状态占 38,400 字节，均匀复习缓冲的张量占 32,256 字节，16 个保护法向量占 2,088,064 字节。三者不含优化器、工作区或外部教师。随机训练、主动训练和同主动反馈仅复习分别接受 20/20、20/20、20/20 次更新，梯度更新和有限步检查的计时合计约 34.5、35.0、22.9 秒。</p>
+<p>全部 1,340 盘均以连续两次停着正常结束，包括 240 盘教学棋、20 盘独立出题棋、720 盘主评估和 360 盘追加评估。核验脚本逐手复算合法性、执色、终局与目差，又用 45 份学生权重重新生成所有 1,080 盘评估棋，动作序列、胜负和目差逐盘一致。主评估的 80 个不同棋面与主训练的 544 个不同棋面无重合。教学在固定小模型、给定教师及两个本地启发式对手的范围内进行。<a href="results/go16_model_audit.json">棋谱与权重复核</a> · <a href="go16_verify.py">计算与复核脚本</a></p>
+<p>用下列命令可从仓库根目录复算。本机运行使用同一 Sayuri 0.10.0 权重和 CUDA 后端，单线程搜索。脚本也可读取仓库已配置的 CPU 引擎；若需要指定本机编译产物，可传入 <code>--sayuri-binary PATH</code>。复用原生搜索的原始反馈可追查本次结果，重新查询随机搜索可能产生不同的标签。需要已有 Go14 的五个正式先验和 Go15 的五个局部工作头，先前轮次的生成入口见项目 README。</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true"></a><span class="ex">python3</span> experiments/go16_coaching.py --workers 3</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true"></a><span class="ex">python3</span> experiments/go16_tenuki.py</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true"></a><span class="ex">python3</span> experiments/go16_local_review.py --workers 3</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true"></a><span class="ex">python3</span> analysis/go16_verify.py --models --history --workers 3</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true"></a><span class="ex">python3</span> -m pytest -q test_*.py</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true"></a><span class="ex">python3</span> analysis/mqr_proof_verify.py</span></code></pre></div>
+<p>下一轮优先把“实际会走的几个全盘候选能否排对”作为小模型学习指标，使用独立局面同时考察应追吃与应脱先的两类错误。保留随机指导、当前参数行为保护和恒等传播对照。先在固定教师成本下得到比随机指导更理想的留出判断和终局结果，再扩大搜索或环数。</p>
+</body>
+</html>
