@@ -1,0 +1,22 @@
+\subsection{A forward pass through the trained network}
+\label{sec:forward}
+
+Figure~\ref{fig:network} follows the histories in Figure~\ref{fig:quartet} through the selected learner. In this example, training retained only two nonzero readout coefficients. The base reads a single coordinate. The added branch reads a cross-region product. For the first history, the contributions to the D logit are approximately $-0.176$ and $+0.668$. The logit, including the bias, rounds to $+0.484$. Changing just one endpoint reverses the expert contribution and the decision.
+
+\JournalFigure{network}{\NetworkCaption}{network}
+
+This implementation reconstructs the states from stored events when it evaluates a sequence. No hidden state passes between games. For $K$ allocated private rings the continuous parameter count is $4+K(48+2)$. With shared recurrence it is $4+48K+2$. The recurrent state for one observation has $12K$ real coordinates in the private version and 12 in the shared version. During a linked decision only the base and the routed expert contribute. A dormant branch still consumes parameter storage.
+
+Figure~\ref{fig:cell} resolves the two sources of mixing. Within a region, each planar rotation acts only on its own two coordinates. Across regions, comparison occurs when the readout forms the products. Each private ring stores two offsets because all three rotation planes in a region share a single angle adjustment.
+
+\JournalFigure{cell}{\CellCaption}{cell}
+
+Write $F_\theta=[Q_\theta^5e,\ldots,e]$ and $D_\rho=\operatorname{diag}(\rho^{a_1},\ldots,\rho^{a_6})$, where $a_t$ is the number of plies after local write $t$, including the extra delay. For signs $b=(b_1,\ldots,b_6)^\top$, the decoded vector is
+\begin{equation}
+ v=F^\top F_\theta D_\rho b,\qquad
+ (F^\top F_\theta)_{jt}=\frac13\sum_{k=0}^2
+ \cos\!\left((j-t)\omega_k+(6-t)\theta\right),\qquad
+ \omega_k=(2k+1)\pi/6 .
+ \label{eq:kernel}
+\end{equation}
+Here $j,t\in\{1,\ldots,6\}$ and $k\in\{0,1,2\}$. The angle difference follows by subtracting the phase of column $j$ of $F$ from that of column $t$ of $F_\theta$. At unit retention and zero offset the kernel is the identity. At a nonzero offset the synthesis basis stays fixed. Thus an angle update changes the coordinates delivered to an existing readout. When $\rho=1$, reordering events across regions without changing either local sequence has no effect. The schedule split isolates layouts and arrival orders, while the decision itself cannot depend on the absolute interleaving.

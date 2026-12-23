@@ -1,0 +1,25 @@
+% Standalone vector artwork. Coordinates are in millimetres.
+\documentclass[tikz,border=0.6mm]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathptmx}
+\usepackage[scaled=.94]{helvet}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{182636}
+\definecolor{base}{HTML}{006999}
+\definecolor{extra}{HTML}{AA4400}
+\definecolor{soft}{HTML}{506475}
+\definecolor{hair}{HTML}{BECBD4}
+\definecolor{paper}{HTML}{F2F5F7}
+\renewcommand{\familydefault}{\sfdefault}
+\newcommand{\normaltype}{\sffamily\fontsize{9}{10.7}\selectfont}
+\newcommand{\smalltype}{\sffamily\fontsize{8.3}{9.7}\selectfont}
+\newcommand{\paneltype}{\sffamily\bfseries\fontsize{10}{11.6}\selectfont}
+\tikzset{plate/.style={x=1mm,y=-1mm,>=Stealth,draw=ink,text=ink,
+ line width=.56pt,every node/.style={align=center,inner sep=0pt,font=\normaltype}},
+ head/.style={anchor=west,font=\paneltype},minor/.style={font=\smalltype,text=soft},
+ wire/.style={-{Stealth[length=1.85mm,width=1.45mm]},line width=.66pt},
+ call/.style={wire,densely dashed,draw=soft},dot/.style={circle,fill=ink,inner sep=.53mm},
+ op/.style={circle,fill=white,draw=ink,minimum size=5.5mm},
+ block/.style={draw=soft,fill=paper,inner sep=.9mm,minimum height=8mm},
+ rule/.style={draw=hair,line width=.45pt}}
+\input{figures/trace}

@@ -1,0 +1,96 @@
+\subsection{Common inputs, regrouping and admission}
+\label{app:inspect}
+
+\paragraph{Which checkpoints use a single score?}
+The 544 historical fits yield 17,952 checkpoints. In order, we exclude 1,056 with attenuation or compensation, 4,752 with a reversed singleton as D, and 9,488 with different A and D routes. The remaining 2,656 use route zero for both keys. In cohort I the combination policies free, guard and veto contribute 528 each, and dynamic, linked, naive and pool contribute 48 each. Cohort II contributes 48 adaptive combination checkpoints. In cohort III the hybrid sign and growth policies contribute 528 and 160, respectively, and combined, shared and uncoupled contribute 48 each. The staircase tightens the general bound on 275 checkpoints. At the 2,200 checkpoints with a ceiling below one, the smallest gap to the ceiling was 832 pairs out of 2,048. The 97 equalities on both axes were all on the plateau with 50\% A errors. The attainable trade-off is a statement about the function class.
+
+\begin{table}[htbp]
+\caption{Cohort IV, private mixed controller. Each row uses the same 32 streams. The four counts give the full cross-tabulation of first D growth ($G$) and joint success ($J$). C64 and D64 count acquisition by 64 labels. D16 and Return count D passes after 16 labels and before the first return update. Old gives the mean minimum exam accuracy in percent.}
+\label{tab:gate}
+\centering\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Schedule & $GJ$ & $G\bar J$ & $\bar GJ$ & $\bar G\bar J$ & C64 & D16 & D64 & Return & Old\\
+\midrule
+Complete &32&0&0&0&32&32&32&32&100.00\\
+Split &5&0&0&27&20&3&8&5&72.19\\
+Balanced &3&0&0&29&18&3&9&3&69.04\\
+Independent &3&0&0&29&18&1&6&3&67.87\\
+\midrule
+Split C only &32&0&0&0&32&32&32&32&100.00\\
+Split D only &5&0&0&27&20&3&8&5&72.71\\
+Balanced D only &3&0&0&29&18&3&9&3&69.53\\
+Independent D only &3&0&0&29&18&1&6&3&68.38\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:gate} the comparison of complete with split has 27 losses and no gains (exploratory two-sided exact matched $p=1.49\times10^{-8}$, unadjusted). Among rejected growth proposals in split, balanced and independent, the current pair criterion failed in 27, 28 and 29 cases. The accuracy improvement failed in one, two and one cases, and loss improvement in zero, two and zero. These counts overlap. We replayed 85 changed decisions across these schedules and another 85 with C intact. We kept streams with no change in the paired denominator. On the three schedules changing both keys, D passed immediately after replay in 4, 11 and 5 streams. Online accuracy increased by 7.81 $[6.17,9.31]$, 8.72 $[7.28,9.91]$ and 8.91 $[7.54,10.02]$ percentage points.
+
+\paragraph{Reconstructing the proposed D readout}
+Write $c=\cos\alpha$ and $u_j=\sum_{\ell=1}^{16}\phi_{\ell j}\,\mathrm{clip}(y_\ell-f_\ell,-2,2)/16$ using the untrained expansion's predictions. Its weights and private angles start at zero. Replay does not use this route. The four replay examples affect the denominator, while D supplies the gradient. With the shrinkage in \ref{sec:derivation}, the first update of coefficient $j$ is
+\[
+ \beta_j=0.48\,(16/20)c\,\mathrm{sign}(u_j)\,[|u_j|-0.32c]_+ .
+\]
+None of the 128 proposals needed projection or halving. We reconstructed their weights within $1.67\times10^{-16}$. The mean queried coefficient was 0.2563, 0.2517, 0.2617 and 0.2591 in table order for the first four rows. The corresponding mean absolute sums over all other coefficients were 0, 0.4782, 0.4615 and 0.5555. In the post-hoc masking test we recomputed the monitoring scores of this proposal alone. Its old panels were unchanged. After masking, seeds 23003 and 23029 still failed the required loss improvement of 0.01 per current panel. Their panel-wise reductions were $(0.01873,0.00926)$ and $(-0.01459,0.00148)$, respectively. Both passed the hit and pair tests. We did not feed the masked coefficients into any rollout.
+
+\paragraph{Factorial contrasts}
+For split, balanced and independent, the changes in online percentage points from sharing the state were $-0.006,-0.012,-0.208$ with mixed scores and zero with separate scores. The changes from separating the scores were $3.149,5.261,3.131$ with private states and $3.156,5.273,3.339$ with a shared state. The paired interactions (separation effect with shared minus private states, computed before rounding) were $0.006,0.012,0.208$. For mean minimum A/B accuracy, separation gained $11.16,17.21,10.21$ points with private states and $11.16,17.21,10.33$ with sharing. Only independent had a nonzero interaction, 0.12 $[0,0.37]$. All these contrasts were zero under complete teaching. We report these as sample contrasts. The small or zero differences do not imply equivalence in a larger population.
+
+\paragraph{Overlap by exposure}
+Of 16,384 exam rows (32 streams by four keys by 128 examples), count each row once if its canonical signs occur among the same stream's prior or teaching examples. We count repeated exam rows separately. In the next four-tuples the first two counts require a matching key and the last two ignore it. Within each pair the second count adds the monitoring examples actually shown. Complete and every redistribution of the original rows gave $(488,952,2228,3869)$ with full monitoring. Independent gave $(529,990,2266,3887)$, or $(508,970,2251,3890)$ when confined to D. On the original schedules, M16 and M32 gave $(488,608,2228,2636)$ and $(488,708,2228,3006)$. Without monitors only the teaching counts apply. Extra teaching in Fixed, extra raised them to 1,004 keyed and 3,961 unkeyed.
+
+\paragraph{Full support in cohort IV}
+We reconstructed the four exams and evaluated each key on all 4,096 canonical sign patterns at unit retention. The 16 planned policies supply 512 paths and 17,920 checkpoints. Including all neural follow-ups gives 1,386 paths and 46,762 checkpoints. Every reconstructed exam agreed with the archive. All 28,584 axis checks at the 14,292 common-route checkpoints satisfied Equation~\eqref{eq:stairs} after relabeling coordinates. Replacing the exams with the full support preserved each joint outcome in the six neural policies across all four schedules in Figure~\ref{fig:bridge}. Among the other planned policies, delaying comparison to window two changed growth from two passes to three and Both from six to eight.
+
+For Both, the mean minimum full-domain old accuracy was 100, 72.97, 70.62 and 70.24\% in the four schedules. With balanced separation on D alone, it was 71.65\%. In that condition the mean lower D pair score was 20.86\% after 16 labels, 63.57\% after 64, 9.38\% before return and 100\% at the end. In the paired replay the corresponding values were 73.44, 100, 100 and 100\%, with perfect old accuracy throughout. The intervention recovered 32 joint passes under each schedule, even though seven of 32 passed D immediately on the balanced full domain, compared with 11 on the finite exams.
+
+\subsection{Simultaneous recall of a whole word}
+\label{app:word}
+For a word $u$ of length $n$, we apply each of the $n$ trained affine heads to the same final state. We average $\mathbf{1}\{\widehat u_i=u_i\ \text{for every }i\}$ over the $2^n$ words and then over the 32 fits. This gives the probability of recalling all positions on a random word. A perfect fit requires recalling every word. Table~\ref{tab:words} gives the additional measurement from the late-query runs.
+
+\begin{table}[htbp]
+\caption{Percentage of words recalled in full, averaged across seeds. Register $n$ allocates one coordinate per write. At seven writes the additional sum gives seven coordinates.}
+\label{tab:words}
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Encoder & Seven writes & Twelve writes\\
+\midrule
+Single ring, zero offset &61.65&5.24\\
+Single ring, learned offset &61.65&5.21\\
+Single ring, $\pi/8$ &75.95&5.43\\
+Single ring and sum &95.48&14.29\\
+Two rings &100.00&98.58\\
+Register $n$ &100.00&98.58\\
+Register six &50.00&1.56\\
+GRU, six units &2.22&0.07\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Coverage of the protected margins}\label{app:cover}
+For a unit-retention old score with orientation and mixing absorbed into its coefficients, let $r$ index the old bit in $x$. The exact worst signed margin over the cube is
+\begin{equation}
+ \min_{x\in\{-1,1\}^6}
+ \left[x_r(\beta+a^\top x)-\|d+W^\top x\|_1\right].
+\end{equation}
+For fixed $x$, each coordinate of $y$ can independently oppose its signed coefficient. This reduces 4,096 evaluations to 64. Subtracting 0.35 times the initial score coefficients before minimization gives the minimum slack relative to that input's own initial margin. The analytic and exhaustive minima agreed within $2.45\times10^{-15}$. This diagnostic uses every task label and is separate from the 16 training anchors.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Extra anchors chosen once in cohort II, 16 paired streams. Minima are per stream over time and old keys, then averaged. Final is the C/D quartet percentage. Accepted counts are out of 512, and length is the mean sum of accepted step norms per stream. No row passed jointly.}
+\label{tab:anchors}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Anchors & Exam min (\%) & Cube min (\%) & Online (\%) & Final (\%) & Accepted & Length\\
+\midrule
+Original 16 &64.94&68.19&78.17&78.13&510&5.210\\
+Add 16 random &88.09&89.84&74.48&66.21&456&4.437\\
+Add 16 threatened &78.42&81.72&68.75&48.93&415&4.341\\
+Add 16 from cube &70.46&72.44&76.53&69.43&501&4.965\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We doubled the anchor count after committing the first 16 predictions, before projecting the first update. We retained the original examples, excluded them and replay items from the new set, and added eight unique histories per old key. Random and threatened examples use the initial 128 labels, which must be retained until selection. Threat is the lowest slack under the first unprojected proposal. The last row uses privileged access to 8,192 labeled old queries. Anchor normals require 39,424 instead of 19,712 bytes. Relative to the original set, random additions raised old retention by 23.14 points $[18.26,27.93]$ but reduced final new quartet accuracy by 11.91 points $[1.66,21.48]$ (20,000 paired resamples stratified by order). More solver failures and shorter accepted paths accompany the improvement. Table~\ref{tab:anchors} does not isolate coverage as its only cause.

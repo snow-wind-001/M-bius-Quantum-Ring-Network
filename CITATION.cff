@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite this software and the accompanying experimental records when using this work."
+title: "Recurrent continual learning with orthogonal rings: source code and experimental records"
+type: software
+authors:
+  - family-names: Bai
+    given-names: Fan
+version: "readout-v1.0.0"
+date-released: 2026-12-23
+repository-code: "https://github.com/snow-wind-001/M-bius-Quantum-Ring-Network"
+url: "https://github.com/snow-wind-001/M-bius-Quantum-Ring-Network/releases/tag/readout-v1.0.0"
+license: MIT
+keywords:
+  - continual learning
+  - recurrent networks
+  - orthogonal recurrence
+  - readout expansion

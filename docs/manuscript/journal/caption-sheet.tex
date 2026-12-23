@@ -1,0 +1,24 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,mathptmx}
+\usepackage[margin=23mm]{geometry}
+\input{journal/captions}
+\newcommand{\entry}[1]{\refstepcounter{figure}\noindent\textbf{Figure \thefigure.} #1\par\medskip}
+\begin{document}
+\section*{Figure captions}
+\entry{\BoardCaption}\label{fig:quartet}
+\entry{\NetworkCaption}
+\entry{\CellCaption}
+\entry{\AdmissionCaption}
+\entry{\BoundCaption}
+\entry{\BridgeCaption}
+\entry{\TeachingCaption}
+\entry{\CapacityCaption}
+\entry{\CubeCaption}
+\clearpage
+\renewcommand{\thefigure}{D.\arabic{figure}}\setcounter{figure}{0}
+\entry{\EvidenceCaption}
+\entry{\TrajectoryCaption}
+\entry{\ProjectionCaption}
+\entry{\DelayCaption}
+\end{document}

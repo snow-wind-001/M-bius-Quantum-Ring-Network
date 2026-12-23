@@ -79,3 +79,13 @@ UsedCode/
 .external/
 .firecrawl/
 .CodeRecoder/
+
+# Local editorial, review and workspace files
+/.serena/memories/
+/ccfa-review-reports/
+/docs/投稿工作区.md
+/docs/选刊与投稿核对.md
+/docs/*审稿*
+/docs/*复审*
+/docs/*.docx
+/docs/manuscript/submission/

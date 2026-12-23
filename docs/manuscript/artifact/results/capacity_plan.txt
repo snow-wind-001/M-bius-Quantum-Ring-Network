@@ -1,0 +1,28 @@
+Single-region capacity diagnostic. Design fixed before outcome inspection.
+
+This experiment has no policy, arena, replay, grouping, dynamic controller or protected updates.
+For each write count n in (6, 7, 8, 12), independent input symbols take values +/-1 with equal
+probability. The position cue is disclosed after the last write. In a first-only stream the cue
+always requests bit 1; in the other stream each row independently requests one of n positions.
+The feedback for an example is only that single signed bit. The full domain is the estimand,
+including strings which may be drawn for training. No generalization split is claimed.
+There are 32 paired seeds 22001..22032, with the lengths using separate random streams.
+Each arm independently receives the same 32 windows of 16 examples for each length, seed
+and cue regime. No early stopping or model selection. A hidden state resets per string.
+Fixed arms: zero-offset six-coordinate ring (signed shift basis in exact arithmetic),
+pi/8 ring, zero-offset ring plus one sum coordinate normalized by sqrt(n),
+two fixed rings at +/-pi/12 with total input norm one, six-register and n-register.
+One six-dimensional trainable ring starts at zero offset. One six-unit GRU is an additional
+nonlinear control. Only the selected affine score receives a residual for each row.
+Trainable affine weights and intercepts start at zero. Training uses the mean Huber gradient
+at radius two over the entire window with learning rates 0.48 for weights, 0.072 for offset
+bias, 0.002 for the trainable ring angle. There is no sparsity penalty. GRU parameters
+use PyTorch initialization at the stream seed and Adam at 0.01. These optimization settings
+are descriptive, not optimality claims. These controls match labels, not compute or parameters.
+Record pre-update correctness (32 windows). Evaluate final scores over all n-bit words for
+each allowed query. Count >0 as positive, with abs(score) <= 1e-12 canonicalized to zero for
+finite arithmetic. Report seed means of average and minimum per-position accuracy, whole-cube
+success, all position rates and first counterexamples, post-encoder float32/float16 rounding
+and signed-margin robustness to L2 state perturbations (radii .001, .01, .1 and .25).
+Use analytic tests of attainability independently of the training outcomes. Verify the seven-bit
+pi/8 decoder, the normalized sum construction, signed-shift collisions and two-ring isometry.

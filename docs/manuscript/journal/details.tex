@@ -1,0 +1,327 @@
+\section{Proof details and diagnostic learners}
+\label{app:math}
+
+\subsection{Nested sets and a tight trade-off}
+
+Write $\widehat y_c=2\mathbf{1}\{p_c(s+b_c)>0\}-1$. The oriented prediction $p_c\widehat y_c$ is positive exactly for $s>-b_c$ when $p_c=1$ and $s\geq-b_c$ when $p_c=-1$. Both define upper sets in the same total order, including when one threshold is attained exactly. Multiplication by the same sign on targets and predictions leaves every error indicator unchanged. A quartet has a constant A label and two D labels of either sign. Consequently the implication used in Proposition~\ref{prop:nesting} holds even when the scalar is a nonlinear function of the entire sequence.
+
+To see sharpness for $0\leq e_A\leq1/4$ with balanced $x_2$, use positive orientations and thresholds 1 for A and 0 for D. On every A-negative quartet assign $s=-1$ to D negatives and $s=1/2$ to D positives. Both keys are then correct. On an A-positive quartet initially assign $s=2$ everywhere. Each D-negative point that moves from $2$ to $-1$ costs one A error and makes the D pair containing that point correct on each axis. No two D negatives share an axis-aligned pair, so the improvement is additive. This attains $S_D^{(j)}=1/2+2e_A$ for the attainable error fractions. Mixing populations gives the intervening values. This construction concerns unrestricted scalar functions. A particular feature family need not attain the envelope.
+
+\paragraph{Finite-panel check}
+For each hybrid D quartet we keep its canonical signs, ages and order and set the key of the decoded view to A. This compares the two functions on the same coordinates. Evaluating A on an independently generated panel would not implement this intervention. Across the 16 held-out panels the empirical fraction $q$ ranges from 0.3125 to 0.8125. We compute it from both fitted thresholds, including the strictness of the inequalities, and test Equation~\eqref{eq:bound} per axis. All 32 inequalities hold. The value 0.5 applies to a balanced population and can differ on finite panels. The sign-only learner produces zero A errors on these common inputs and no correct D pairs. Its performance can fall strictly below the envelope.
+
+\paragraph{A complementary counting argument}
+In the combination condition without sign changes, the three distinct canonical targets are $x_2$, $x_5y_3$ and $x_6y_1$. Under independent uniform signs, their eight words are equiprobable. Three thresholds on one scalar realize at most four nested words. At least four of the eight targets therefore require at least one bit error, giving an average marginal accuracy bound of $1-4/(8\cdot3)=5/6$. Counting A and B separately weights the first target twice. With four ordered thresholds there are at most five predicted words. For completeness, fix the order, sweep from all-negative to all-positive, and let $H$ denote Hamming distance. The best possible number of correct bits summed over the eight target words is
+\[
+ 32-\sum_{a,b,c\in\{-1,1\}}\min_{k=0,\ldots,4}
+ H\big((a,a,b,c),v_k\big),
+\]
+where $v_k$ switches the first $k$ positions in that order to positive. Enumerating the 24 orders yields totals 26, 27 and 28 for 12, 8 and 4 orders respectively. This gives the bound $28/32=87.5\%$. The supplementary geometry program also enumerates these cases.
+
+\input{journal/staircase}
+
+\subsection{What can be identified in four labels?}
+
+For a quartet of coordinates $a,b$, the sample inner product is $\langle u,v\rangle_4=\frac14\sum_{n=1}^4 u_nv_n$. The normalized columns $1,a,b,ab$ form an orthonormal basis under this inner product. A feature with absolute uncentered correlation one agrees with the target everywhere on the quartet up to a global sign. The priority rule in Proposition~\ref{prop:dictionary} picks the lowest-degree perfect match. With several nuisance features duplicated up to sign, a highest-correlation rule lacking this priority can fail out of sample.
+
+The supplementary program \texttt{identifiability.py} fits the A and B entries on their own initial quartets. It assigns the resulting A rule to unfamiliar keys until it has committed a full teaching window. It uses only the first four labels for a previously unseen key and never changes the entry again. Thus it reads eight new labels for C and D in total. The protocol still presents 16 teaching examples at a time. This comparison isolates identifiability. Training costs differ across methods. It does not run the admission controller or buy monitoring labels. It assumes access to the raw event coordinates, a known hypothesis class, aligned quartet boundaries and noiseless targets. No unknown operation is inferred beyond that class.
+
+\section{Memory geometry and readout probes}
+\label{app:memory}
+
+\subsection{The write matrix}
+
+Let $t_i$ be the zero-based ply of the $i$th event in a region. For an extra delay $d$ after the 56th placement, the initial state is zero and repeated substitution gives
+\begin{equation}
+ h(d)=\sum_{i=1}^6 \rho^{55+d-t_i}Q_\theta^{6-i}e\,b_i .
+ \label{eq:closed}
+\end{equation}
+There are exactly $6-i$ later local rotations of write $i$. A scalar attenuation commutes with each of them and acts only on the previous state. This proves the formula by induction over plies. The implementation uses these powers in a batch and stores the signed events and ages needed for reconstruction. It does not maintain a single mutable state across games.
+
+For $Q_0$, the six roots of $-1$ are $\exp((2j+1)\pi\mathrm{i}/6)$ for $j=0,\ldots,5$. Averaging their $k$th powers gives a geometric sum,
+\[
+  \frac{1}{6}\exp(\pi\mathrm{i} k/6)\sum_{j=0}^5\exp(2\pi\mathrm{i}jk/6)=0
+  \qquad (1\leq k\leq5).
+\]
+ In the basis of $F$, one local rotation shifts the coordinates and sends the oldest to the newest with a minus sign. The zero-initialized code agrees with a six-place shift register until that place is occupied. At seven writes, for example, $(+,+,-,+,-,+,+)$ and $(-,+,-,+,-,+,-)$ produce the same state. A register retaining the most recent six signs separates them.
+
+Across 924 schedules, two frequency settings, two retention factors and four delays, we compared 14,784 impulse matrices against independent stepwise propagation. The maximum entry error was $4.27\times10^{-16}$ in double precision. Repeating the frequency $\pi/5$ in all three planes leaves only a two-dimensional reachable subspace per region. The two-region rank is then four, compared with 12 for the distinct frequencies. In the private uncoupled dynamic condition of cohort I, the final six-write matrices over all fitted angles have singular values in $[0.9936,1.0064]$.
+
+With $\rho=0.97$ and zero offsets the columns are orthogonal with unequal magnitudes. The smallest singular value over schedules decreases from about $0.1873$ at zero extra delay to $0.00391$ at delay 127. The sign remains recoverable in exact arithmetic despite the small magnitude. We use a fixed gain of $0.97^{-32}$ for the attenuated readout and take the sign of each synthesized coordinate in the compensated control. The register simply exposes the ordered signs. The latter two controls set the angle derivatives to zero.
+
+
+\subsection{A fixed encoder for which another readout cannot help}
+\label{app:seven}
+
+Consider one region, seven independent uniform signs, unit retention and a query for $b_1$ after the last write. The decoder observes only the terminal state. For the initial matrix, write $h_0$ for this state. Expanding the recurrence yields
+\[
+ F^\top h_0=(b_2,b_3,b_4,b_5,b_6,b_7-b_1)^\top.
+\]
+The last coordinate determines $b_1$ whenever the endpoints differ. When they agree, either common sign is equally likely given the entire vector. These events each have probability $1/2$, giving Bayes accuracy $1/2+1/4=3/4$ even if the decoder has unlimited capacity.
+
+Now let a second state $h_+$ receive the same writes with $Q_+=Q_{\pi/6}$. Each plane makes an integer number of turns in six steps, so $Q_+^6=I$. Using the five interior signs from the first state, we obtain
+\[
+ e^\top\left(h_+-\sum_{i=2}^{6} Q_+^{7-i}e\,b_i\right)=b_7+b_1 .
+\]
+Half the difference between this sum and the previous endpoint difference recovers $b_1$. The supplement enumerates the 128 histories in \texttt{seven.py}. The bound assumes exact rotations and excludes access to the stored raw events. Section~\ref{sec:rank} gives a one-ring decoder for the first bit. Even a scalar accumulator can store the missing sum here, so the construction does not establish optimality of a second six-dimensional state.
+
+
+\subsection{All visits as independent queries}
+
+We trained 3,072 independent probe instances, crossing 16 cohort-I seeds, four encoders, 12 singleton queries and 36 products. Each starts from zero, fixes the public key to A and takes one update on four intervention quartets without anchors or replay. A singleton quartet varies one additional, irrelevant sign in the opposite region. The probe set uses 5,120 new layouts distinct from the cohort-I layouts. For each seed we randomly choose one member of each of 128 held-out quartets and use those histories for all queries. Delays during teaching range from 0 to 15. The same test histories receive an additional 0, 16, 64 or 127 silent steps.
+
+At zero weights and zero angle offsets, an orthogonal product probe has one nonzero feature correlation of magnitude one. The angle gradient vanishes and soft thresholding leaves weight $0.48(1-0.32)=0.3264$. In a singleton probe, nuisance products can survive shrinkage. For the first three encoders, 4.68\% of singleton logits lie within $10^{-12}$ of zero. Giving these ties half credit yields 86.72\% for each. The apparent differences among them in Table~\ref{tab:probes} are sensitive to rounding. In the attenuated model a product of two coordinates decays at twice the exponential rate of a singleton. Thus silent delays can suppress spurious product terms while reducing the absolute margin. A stable sign alone gives little information about noise tolerance.
+
+
+\paragraph{An idealized singleton calculation}
+Suppose the five nuisance bits in the opposite region are independent fair signs across the four training quartets and independent of the test row. Each spurious product with the target singleton survives thresholding according to the average of four signs. In units of $0.48/100$, the target has weight 68. Each independent nuisance contribution takes values $-68,-18,0,18,68$ with probabilities $(1,4,6,4,1)/16$. Let $P(z)=(z^{-68}+4z^{-18}+6+4z^{18}+z^{68})/16$. Summing positive coefficients by exponent in $z^{68}P(z)^5$ and giving half credit to exponent zero predicts 86.89\% accuracy with 4.84\% ties. This calculation checks the mechanism under ideal sampling, independently of the measured probe outcomes.
+
+\section{Training and evaluation details}
+\label{app:protocol}
+
+\subsection{Data generation}
+
+We index rows and columns from zero. A column below five indicates the left address and a row below five indicates a negative sign. A quartet samples one address schedule, six distinct locations in each address/sign cell, and 32 other locations for filler placements. At plies $4j$ and $4j+2$, for $j=0,\ldots,11$, the two locations are in the same address and opposite halves. The placements at $4j+1$, $4j+3$ and the final eight plies are filler. After rejecting layouts that would allow captures, an independent replay checks every placement and the terminal legal masks. Each inversion is a right event preceding a left event. We split schedules by the parity of this count.
+
+A singleton query in A varies $L_2,R_5$ and one in B varies $L_5,R_2$. Reversal preserves these choices. For a product query we intervene on both factors and sample the remaining signs independently, as we do for nuisance variables in the singleton task. The four variants follow the order $(-,-),(-,+),(+,-),(+,+)$ without exposing the row index to the model. The teacher uses the chronological event signs to compute the binary action. The learner separately decodes the public moves into coordinates. Within each quartet a shared delay is drawn uniformly from the integers 0 through 15 during training and monitoring. Formal scores use zero extra delay unless specified.
+
+In cohorts I--III each generated stream has 424 unique layouts, including eight used to sample openings. Two task families within a cohort reuse part of their input stream. The 544 fitted conditions span 24,192 unique layouts. The odd seeds from 10201 to 10231, 10301 to 10331 and 10401 to 10431 specify cohorts I, II and III respectively. Seeds equal to 1 modulo 4 use CDACBDBA and those equal to 3 modulo 4 use DCBDACAB. Two separate development seeds were used to exercise and refine the protocol. These studies track iterative development. Later comparisons reuse the design and, where indicated, the data of earlier ones.
+
+\subsection{Updates, constraints and admission}
+
+All trainable coefficients start at zero, with the fixed frequencies in Equation~\eqref{eq:code}. Every initial window contains eight A and eight B histories. After eight windows we take one A and one B example from each as anchors and two further examples per key for replay. Within the eight rows of a key in initial block $i=0,\ldots,7$, use index $i\bmod 4$ as anchor and $4+(i\bmod4)$ and $4+((i+2)\bmod4)$ for replay. Every reported condition qualified on all 16 anchors. Replay cycles deterministically through the resulting 32 examples in blocks of four.
+
+\label{app:protect}
+After training on the old keys, we store 16 correctly answered anchors and freeze a floor $\ell_i=0.35m_i(\vartheta_0)$ for each signed margin $m_i(\vartheta)=y_i f_{\vartheta}(u_i)$, where $y_i\in\{-1,1\}$. Let $\Delta_0$ be the proposed step on the continuous parameters $\vartheta$, and $\delta_i=m_i(\vartheta)-\ell_i$. We differentiate the current response through the readout and the recurrence. In a rotation plane, $\partial_\theta Q_\theta^k e=kJQ_\theta^k e$, with $J$ the block generator of planar rotations. This derivative measures how a change to an angle affects all old writes.
+
+If a row predicts a violation, $\nabla m_i^\top\Delta_0<-\delta_i$, we project onto a slightly tighter set of feasible steps,
+\begin{equation}
+ \Delta_*=\mathop{\rm argmin}_{\Delta}\tfrac12\|\Delta-\Delta_0\|_2^2
+ \quad\text{subject to}\quad
+ \nabla m_i^\top\Delta\geq-0.95\max(\delta_i,0)\quad\text{for every anchor }i.
+ \label{eq:projection}
+\end{equation}
+Otherwise we keep $\Delta_0$. A finite check halves the candidate step until every recomputed margin clears its floor within $10^{-8}$, or rejects it after 12 halvings. An unsuccessful projection also returns a zero step. This makes the guarantee local to the stored samples and allows us to measure its reach on independent histories.
+
+\input{journal/derivation}
+We solve Equation~\eqref{eq:projection} by dual coordinate ascent after normalizing nonzero rows. We use at most 96 sweeps with residual tolerance $10^{-7}$. A failed check gives zero, and a step with norm at most $10^{-9}$ is not published. A discrete proposal must already satisfy the stored floors before taking the gradient step. Every accepted protected proposal passes the finite check. If a trial is rejected, the previous continuous parameters remain unchanged. Induction starting from the initial margins therefore keeps the stored floors to the stated tolerance. The guarantee is per stored input, conditional on checking the discrete proposal as well as the continuous step.
+
+To see why an extrapolation to unseen histories would require additional information, suppose the signed margin at a given parameter were $K$-Lipschitz in some metric on labeled examples. If every future example were within $\epsilon$ of an anchor, its margin would be at least $\min_i\ell_i-10^{-8}-K\epsilon$ by the triangle inequality. The experiment imposes neither such coverage nor a calibrated value of $K$. The empirical gap in Table~\ref{tab:conflict} is therefore consistent with the finite guarantee.
+
+In the default controller only the first window of a phase considers alternative structures. We compare mean logistic loss $\log(1+\exp(-yf))$ on the monitoring panels, even though the training proposal uses clipped squared error. Returning to the base may tie on hits and increase loss by up to 0.01 per panel. Other proposals must meet the stricter improvement test in Section~\ref{sec:method}. The full controller retains eight examples from the last teaching window of each previously encountered new key. On another key, an alternative must keep at least 35\% of each currently correct archived margin. This test applies to challengers during admission. It does not bind the incumbent throughout later updates. Among feasible alternatives within 0.02 of the best sum of two new-panel losses, prefer an existing function, then a return to base, then lower loss. A sleeping expert retains its parameters while another route is used.
+
+The sign-only model has no extra slot. The growth-only model cannot reverse its output. The combined controller can use either operation. The shared-state control replaces each new private recurrence by another readout on the base state. The uncoupled control removes response mixing. The comparison angle is $\pi/12$ in combination and hybrid experiments, and $\pi/4$ in opposite-action experiments. Since this changes two factors across families, causal contrasts are made within a family. The earlier fixed-route models use base, base, first expert and second expert for A through D respectively. The pool reserves three slots at initialization, and the dynamic variant allocates only on demand.
+
+
+
+\subsection{Auxiliary study settings}
+In the independent sign experiment each head updates only when queried. We initialize the 12--16--1 network with Kaiming-normal hidden weights, zeros for biases and output weights and step size 0.05 on all layers. It uses the clipped residual without shrinkage. Linear heads use the same residual and the original 0.48 weight step, 0.072 bias step and 0.32 penalty. The correlation control orders singletons first and retains the feature with greatest absolute cumulative correlation. For novel keys a constant positive decision precedes the first update. The fixed routes isolate old heads during new tasks.
+
+In the length study the readouts use the same weight and bias rates without shrinkage. Only the requested logit contributes a residual, averaged over the 16 examples. The trainable angle has rate 0.002. The additional scalar is the sum divided by $\sqrt n$. The GRU transitions use the seed-specific PyTorch initialization and Adam at 0.01. All affine heads, including those of the GRU, start at zero and use stochastic gradient descent with rates 0.48 for weights and 0.072 for biases and residuals clipped at magnitude two. The six-write first-bit accuracy of 58.9\% for this GRU is specific to these settings. We did not tune its optimizer or training duration on a validation set. For a terminal vector perturbation of Euclidean norm at most $r$, a signed score strictly above $r\|w\|_2$ guarantees a correct response for affine weight $w$ by Cauchy--Schwarz. At radius 0.1 the twelve-write two-ring test certified 99.71\% of queries on average. This result concerns a perturbation of the final state.
+
+\FloatBarrier
+\section{Paired inference and additional results}
+\label{app:stats}
+
+For cohorts I--III within one task family, we pair each policy with the alternative on exactly the same 16 data seeds. For a continuous rate, let $\delta_i$ be the difference expressed in percentage points for seed $i$. We give descriptive intervals
+\[
+ \bar\delta \ \pm\ t_{0.975,15}\,s_\delta/4,\qquad t_{0.975,15}\simeq 2.13145.
+\]
+The approximation treats paired differences as independent across seeds and approximately normal in their mean. The two balanced orders, bounded rates and repeated perfect scores limit the interpretation. The intervals describe sensitivity to these data draws. They do not sample a population of possible tasks. We make no inferential comparison by pooling plies, quartets, conditions or checkpoints.
+
+For binary joint outcomes, among discordant seed pairs let $n_{10}$ favor the combined method and $n_{01}$ favor its comparator. We report exploratory two-sided exact matched tests. Conditional on $n=n_{10}+n_{01}>0$ and independent, equally likely discordance directions under the null, the value is $\min(1,2\Pr\{\operatorname{Bin}(n,1/2)\leq\min(n_{10},n_{01})\})$. In cohort III hybrid streams the counts are $(14,0)$ against growth only and $(16,0)$ against sign only, giving $0.000122$ and $0.0000305$. We report these unadjusted values descriptively. With no discordant seeds for either post-hoc architectural control, this test supplies no evidence of a difference and establishes no equivalence margin.
+
+\subsection{Which operation explains the gain?}
+
+
+\JournalFigure{evidence}{\EvidenceCaption}{evidence}
+
+On the hybrid stream every combined learner reversed the base score for C and allocated exactly one expert for D. All 16 passed jointly, compared with two for growth alone and zero for the single-score sign control (Figure~\ref{fig:evidence}). Relative to growth alone, the combined policy gained 19.59 percentage points in online accuracy (paired 95\% interval $[14.83,24.35]$). Relative to sign selection alone it gained 9.74 points ($[8.22,11.27]$). The gain concerns two complementary operations. On the pure reversal stream, the sign control and combined learner both passed on all seeds, and the combined learner allocated no expert.
+
+\begin{table}[htbp]
+\caption{Hybrid results in cohort III. Old minimum is the mean across seeds of the lowest accuracy over both old keys and all checkpoints. Parameters and response evaluations (terms, including copies) are means per learner. The last two rows are matched follow-up controls.}
+\label{tab:hybrid}
+\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Policy & Online (\%) & Old minimum (\%) & Joint & Parameters & Terms\\
+\midrule
+Growth only & 75.72 & 65.87 & 2/16 & 116.5 & 4,833\\
+Sign only & 85.57 & 63.48 & 0/16 & 54 & 3,550\\
+Both & 95.31 & 100.00 & 16/16 & 104 & 5,701\\
+\midrule
+Shared state & 95.31 & 100.00 & 16/16 & 102 & 5,701\\
+Uncoupled & 95.31 & 100.00 & 16/16 & 104 & 4,806\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tying the recurrent state while retaining separate readouts preserved every joint pass and the exact number of online errors. Removing the response coupling also preserved these outcomes at lower cost (Table~\ref{tab:hybrid}). On the common canonical D panels, the final sign-only learner answered the counterfactual A query perfectly for every seed and scored zero on both D pair measures. This provides a direct instance of the bottleneck in Proposition~\ref{prop:nesting}. The different routes implement distinct decision functions. The data supply no evidence that they need separate histories.
+
+
+\JournalFigure{trajectories}{\TrajectoryCaption}{trajectory}
+
+The chronology in Figure~\ref{fig:trajectory} matters for interpreting retention. Both ablations finish at perfect old accuracy because the last two phases revisit A and B. During training, however, growth alone sustains the old criteria on only one of eight streams in each order. Its mean online accuracy is 72.36\% when reversal comes first and 79.08\% when the product comes first. The combined learner reaches the same 95.31\% in both orders. Evaluating only at the end would miss the distinction between recalling a skill throughout the stream and reacquiring it at the end.
+
+\subsection{Regularization and conflict}
+In cohort I, a coupled three-ring model passed jointly on 13 seeds with projection and on none without it. On the same data, weighting shrinkage by the path coefficient squared raised both to 16/16. On fresh combination streams in cohort II, weighted shrinkage again gave 16/16 for both, without activating a projection. A regularization choice had made update protection appear essential.
+
+\begin{table}[htbp]
+\caption{Opposite targets in cohort II, with path-weighted shrinkage. Only the last variant can grow. All six lack a sign switch. Final denotes mean C/D quartet accuracy. Active projections and accepted steps are totals across 16 streams (512 updates). All six variants had zero joint successes.}
+\label{tab:conflict}
+\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Update rule & Old minimum (\%) & Online (\%) & Final (\%) & Active & Steps\\
+\midrule
+Unprotected & 7.23 & 84.01 & 100.00 & 0 & 512\\
+Finite check only & 100.00 & 58.37 & 2.05 & 0 & 492\\
+Initial normals & 74.71 & 71.42 & 44.92 & 276 & 507\\
+Readout normals & 60.64 & 80.31 & 87.30 & 293 & 510\\
+Current normals & 64.94 & 78.17 & 78.13 & 289 & 510\\
+Adaptive & 49.56 & 56.07 & 0.00 & 311 & 511\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Opposite keys prescribe opposite actions for any given history. Training draws fresh histories for each key. We set $\alpha=\pi/4$ for all coupled variants in this experiment. Projecting with current normals improved the minimum old accuracy by 57.71 percentage points relative to unconstrained training ($[50.42,65.01]$). All stored floors held, whereas the unprotected group violated at least one floor in 294 windows. Yet the protected group still lost old behavior on unseen histories. Keeping initial normals improved old retention relative to refreshing them, at the cost of lower new-task performance. Finite checks alone kept old accuracy at 100\% while impeding acquisition (Table~\ref{tab:conflict}).
+
+Figure~\ref{fig:projection} follows the first C update in one of the 16 streams. The raw step would cross five stored floors. The dual solver used nine sweeps, returned seven active constraints and shortened the step from 0.6223 to 0.6014. The correction had norm 0.0704. The full projected step passed the nonlinear check without halving. This local success is compatible with considerable forgetting on other histories.
+\JournalFigure{projection}{\ProjectionCaption}{projection}
+The adaptive controller admitted no growth proposal in this conflict setting. Rejecting a candidate leaves the updated incumbent in service, so failing to expand did not preserve the old function. In cohort III, changing the sign directly resolved the same conflict with zero active projections on the selected path. These results distinguish the value of a safeguard from the effect of making a compatible decision available.
+
+\subsection{The value of a dormant expert}
+\label{sec:recall}
+
+We replayed the 32 returns to C or D in the uncoupled dynamic condition of cohort I. Before seeing the next label, we separately restored the assigned expert, reset it in place, bypassed it, or used the other expert. Reactivation gave 100\% quartet accuracy immediately, versus zero for each intervention. After one identical 16-label update, the reset expert reached 100\%, bypass reached 8.50\%, and the other expert reached 46.88\%. Training that other expert reduced its original skill to 30.37\%. The stored route prevents a window of errors. A fixed feedback schedule buys all windows regardless, so this comparison measures errors saved and leaves realized label savings open.
+
+\subsection{Which measurements distinguish the memory codes?}
+\label{sec:probes}
+
+We checked whether the orthogonal transition was necessary for the observed performance (Table~\ref{tab:first}). On the combination streams, replacing the recurrence with a six-place register per region gave the same 16 joint successes as fixed independent rings. Repeating one frequency in all three rotation planes provides a more severe intervention. The two-region write matrix then has rank four even though every single transition is still orthogonal. With distinct frequencies its rank is twelve at initialization. These are statements about linear recovery of arbitrary writes. A binary decision may remain possible after the rank drops.
+
+\begin{table}[htbp]
+\caption{One update on 16 examples for each of 12 singleton and 36 product queries. We report accuracy (\%) for both query types and mean signed logit for products at zero or 127 extra silent steps. The fourth row gives half credit to ties within $10^{-12}$ for the first three encoders.}
+\label{tab:probes}
+\centering
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Singleton} & \multicolumn{2}{c}{Product} & \multicolumn{2}{c}{Product margin}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Encoder & 0 & 127 & 0 & 127 & 0 & 127\\
+\midrule
+Orthogonal & 86.03 & 86.03 & 100 & 100 & .3264 & .3264\\
+Register & 86.93 & 86.93 & 100 & 100 & .3264 & .3264\\
+Compensated & 86.93 & 86.93 & 100 & 100 & .3264 & .3264\\
+First three, half ties &86.72&86.72&100&100&--&--\\
+Attenuated & 83.98 & 100 & 93.08 & 93.08 & .3256 & .000142\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We also tested each local visit and every cross-region pair with a fresh readout, keeping contexts fixed (Table~\ref{tab:probes}). As predicted by the feature correlations, every product was learned in a single window with the orthogonal encoder, whereas singleton accuracy was only 86.03\%. The register and the orthogonal code agree at 86.72\% when scores within $10^{-12}$ of zero receive half credit. This tie sensitivity matters because an exact cancellation in the register can become a tiny positive or negative value after a numerical change of basis.
+
+A per-ply attenuation of 0.97 illustrates a different failure of accuracy as a memory measure. The product accuracy is unchanged across the two reported delays even though the mean signed logit falls by over three orders of magnitude. Products of two attenuated coordinates shrink faster than singletons, which can suppress incidental product terms on singleton queries. The rise in singleton accuracy with delay therefore provides no evidence that the state contains more information. \ref{app:memory} gives the numerical conditioning checks and the probe design.
+
+Figure~\ref{fig:delay} resolves the intermediate delays. At 64 extra plies the attenuated singleton accuracy has already reached 100\%, while product accuracy remains 93.08\%. The corresponding product margin has fallen to 0.00660. At fixed writes, sign accuracy alone can therefore conceal increasing sensitivity to perturbations.
+\JournalFigure{delay}{\DelayCaption}{delay}
+\FloatBarrier
+
+
+\paragraph{Perturbing storage once}
+We refitted 2,304 probes across the three rotation-based codes. With 127 silent steps, half-credit product accuracy for unit retention, attenuation and sign compensation was respectively 100\%, 93.23\% and 100\% after storage as double, single or half precision. Rounding each terminal coordinate to a symmetric eight-bit grid of spacing $3/127$ gave 100\%, 69.69\% and 71.90\% with no clipping. Independent uniform noise in $[-0.01,0.01]$ before double-precision storage gave 100\%, 77.78\% and 80.18\%. The same noise draws were shared across encoders within seed. No multiplication or update was retrained at reduced precision. Only 498 of 576 attenuated product fits had nonzero updates. For coordinate error bounded by $\epsilon$, orthogonal synthesis gives at most $\sqrt6\,\epsilon$ per coordinate before gain or sign compensation.
+
+\begin{table}[ht]
+\caption{Cohort I. Retained counts students passing the old-task criterion at every checkpoint. The final C/D column averages quartet accuracy across both new keys. The controller has no sign option in this cohort. Each row uses all 16 paired seeds.}
+\label{tab:first}
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Architecture and update & Online (\%) & Retained & Final C/D (\%) & Joint\\
+\midrule
+One score, unconstrained & 84.67 & 0 & 0 & 0\\
+One score, finite check & 75.01 & 16 & 0 & 0\\
+One score, projected & 77.45 & 0 & 0 & 0\\
+One state, three readouts & 96.88 & 16 & 100 & 16\\
+Three fixed rings & 96.88 & 16 & 100 & 16\\
+Preallocated pool & 96.88 & 16 & 100 & 16\\
+Dynamic without archive test & 96.88 & 16 & 100 & 16\\
+Dynamic with archive test & 96.88 & 16 & 100 & 16\\
+Dynamic with coupled responses & 96.66 & 14 & 100 & 13\\
+Fixed, attenuated & 96.88 & 6 & 100 & 6\\
+Fixed, compensated & 96.88 & 16 & 100 & 16\\
+Fixed, register & 96.88 & 16 & 100 & 16\\
+Fixed coupled, unconstrained & 94.97 & 0 & 100 & 0\\
+Fixed coupled, finite check & 90.62 & 16 & 100 & 0\\
+Fixed coupled, projected & 96.66 & 14 & 100 & 13\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reading the old-task minimum}
+For each seed we first minimize accuracy over the two old keys and all 33 checkpoints and then average those minima across seeds. The old-task rule also compares each key to its own starting accuracy. An average minimum above 95\% need not imply that all learners meet the rule. In cohort I the dynamic uncoupled learner accepted 32 new allocations over 128 first-window decisions. It also made 32 reactivations of a previously assigned route. On matched returns the gain of reactivation over forced bypass after one update was 91.50 points in quartet accuracy, with interval $[87.23,95.78]$. The paired observation unit averages both returns of the same seed. Resetting the expert retains the query bias, zeros its readout and angle offsets, and leaves the other slots unchanged.
+
+\paragraph{Disentangling the regularizer}
+In a post-hoc replay of cohort I with the original shrinkage rule and fixed coupled routes, frozen initial normals gave 5/16 joint passes, current readout-only normals 10/16, and current full normals 13/16. On the fresh combination data in cohort II, the original full-normal condition passed 14/16. All four path-weighted conditions (unprotected, finite check, full projection and dynamic coupled) passed 16/16. These comparisons led us to report the genuinely opposing targets separately.
+
+\paragraph{Finite steps in the opposite condition}
+Of the 289 active projection windows for the current-normal condition in Table~\ref{tab:conflict}, 287 accepted a projected step and two failed the solver check. The mean per-seed sums of accepted continuous step lengths were 7.61, 2.52, 4.40, 5.87, 5.21 and 5.01 in table order. The mean minimum old accuracy of the current condition was 9.77 points below the frozen-normal condition ($[-14.38,-5.15]$), while online accuracy was 6.75 points higher ($[4.56,8.95]$). These two endpoints rank the same updates differently. In cohort III on the opposite family, the growth-only learner scored 56.21\% online and failed all 16 joint tests. Both sign-enabled learners scored 93.75\%, passed all 16 and used only the base ring.
+
+\FloatBarrier
+
+\subsection{Replication by order}
+For the planned comparisons in cohort IV we stratify by the first new key (Table~\ref{tab:orders}). Cold hits count only the first 16 predictions of each new key, averaged across both orders. Every row in this table uses the same main histories. In the growth-only arm 132 alternatives failed a new-panel test, 20 an old-panel test and 51 the archive test. For both operations the counts were 267, 45 and 79. One alternative may fail several tests. Scores, loss changes, paired interventions, step lengths and vetoes for each alternative are recorded in the supplement.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Cohort IV by order. Each order has 16 streams. Online is the percentage correct over the common 512 actions. W2 and W4 delay the sole admission test to the second and fourth updates. M16 and M32 use 16 and 32 distinct monitoring labels per phase.}
+\label{tab:orders}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{C first} & \multicolumn{2}{c}{D first}&\multicolumn{2}{c}{Cold hits}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Policy & Joint & Online & Joint & Online & C & D\\
+\midrule
+Both & 16 & 95.31 & 16 & 95.31 & 0.00 & 8.00\\
+Growth & 2 & 73.88 & 3 & 80.24 & 0.00 & 8.00\\
+Sign & 0 & 85.49 & 0 & 84.84 & 2.88 & 8.00\\
+Shared & 16 & 95.31 & 16 & 95.31 & 0.00 & 8.00\\
+Uncoupled & 16 & 95.31 & 16 & 95.31 & 0.00 & 8.00\\
+Shared, uncoupled & 16 & 95.31 & 16 & 95.31 & 0.00 & 8.00\\
+Fixed & 16 & 94.24 & 16 & 94.47 & 0.00 & 8.00\\
+Fixed, extra & 16 & 94.17 & 16 & 94.60 & 0.00 & 8.00\\
+Growth W2 & 1 & 71.73 & 1 & 75.66 & 0.75 & 8.12\\
+Growth W4 & 0 & 65.83 & 0 & 67.87 & 2.72 & 8.09\\
+Growth M16 & 2 & 78.64 & 8 & 87.50 & 0.41 & 7.97\\
+Growth M32 & 1 & 73.90 & 6 & 84.58 & 0.00 & 8.00\\
+Both W2 & 0 & 81.27 & 6 & 87.72 & 0.75 & 8.12\\
+Both W4 & 0 & 74.55 & 0 & 71.86 & 2.72 & 7.94\\
+Both M16 & 13 & 93.99 & 14 & 93.46 & 0.41 & 8.00\\
+Both M32 & 15 & 94.97 & 16 & 95.31 & 0.00 & 8.00\\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+\input{journal/audits}
+\FloatBarrier
+\section{Costs, game protocol and reproducibility}
+\label{app:compute}
+
+\paragraph{Resource accounting}
+In the cohort-III hybrid condition the combined controller accepted all 512 selected updates and attempted 168 additional branch updates. It used a mean sum of continuous step lengths of 1.079 per student. The signs and route changes are discrete and excluded from that length. No projection was active on the selected path. Terms in Tables~\ref{tab:rep} and~\ref{tab:hybrid} count one scalar response on one example, including copies, training, monitoring, archive comparisons and finite checks during adaptation. They exclude initialization, held-out exams, game play, Jacobian arithmetic and linear solves. A second response on a shared state still counts as a term. Thus this count compares evaluation demands and is not a floating-point operation estimate.
+
+A two-ring model has $104\times8$ bytes of continuous parameters in double precision plus four logical route and four sign bytes. Its two simultaneous ring states have $2\times12\times8=192$ nominal bytes. A stored example uses 12 signs and 12 ages at eight bytes each, one eight-byte key and one eight-byte label. The 16 anchors with floors and 32 replay examples use 10,112 bytes, and two eight-example archives add 3,328. Including model copies, recorded constraint normals and the saved examples, the peak accounted payload is 38,992 bytes for the combined hybrid learner. It excludes runtime objects, solver workspace, temporary derivatives, activations and the allocator. The corresponding figure is 38,352 bytes with shared state and 18,784 bytes with only sign selection. Dormant experts still occupy memory.
+
+\paragraph{Scope of the game evaluation}
+Each fitted condition uses eight openings, both colors and two deterministic local opponent policies. Opponent style alternates with the opening. A common policy nominates one legal point per board half. On the student's first four turns, a binary query on the original 56-ply opening selects between those candidates when both are available. The queries cycle through the four keys with a game-dependent offset. The common policy handles later turns and missing alternatives. The two copies start with identical trained parameters, but only the live copy accumulates labels on the first four openings. It updates after each 16 labels across games with four replay examples, holding structure fixed. Reversing color repeats the same opening and key, so 32 labels cover only 16 distinct questions per student.
+
+Games use area scoring with 5.5 komi, suicide prohibition, situational superko for placements, and two consecutive passes to end. From ply 200 the policy must pass. Across 17,408 completed games there were 151 such endings and 2,044,644 plies. The records use only 384 distinct opening histories. They include 7,680 games from cohort I, 5,632 from cohort II, 3,072 from the three primary policies on two tasks in cohort III, and 1,024 from the two additional hybrid controls. The game audit replays the legal moves, shared policy, action labels, update timing, final margins and outcomes. On the hybrid combined path all 32 live updates across students were accepted. None of the 256 pairs of live and frozen games differed in the moves played.
+
+\paragraph{Implementation and compute}
+The original cohorts use double precision on CPU under Linux, CPython 3.12.11 and PyTorch 2.8.0 \citep{paszke2019pytorch}. The host has a six-core Intel Core i5-10400 and 32~GiB of memory. We used up to six worker processes with one math thread per worker. The observed per-model elapsed times from initialization through adaptation with checkpoint evaluations range from 0.15 to 0.64 seconds (median 0.29). Their sum across 544 fitted conditions is 164.4 worker-seconds. These times exclude data generation and games. The full research process also used development trials, independent probes and repeated verification. We did not record a complete end-to-end time or total process memory for that process.
+
+\paragraph{Reproduction materials}
+The reproducibility supplement includes the synthetic generator, model, evaluation code, per-window records, game traces, tests and a dependency list. From its root, \texttt{python3 audit\_paper.py} recomputes the statistics from the archived records. For cohort IV, \texttt{python3 audit\_go23.py} recounts the replication and original regrouping study. The follow-up uses \texttt{experiments/go24\_review.py} for the new paths and \texttt{analysis/go24\_report.py} for Figure~\ref{fig:bridge} and Table~\ref{tab:gate}. The supplementary README describes full generation and a separate replay command. Replay reconstructs all 544 training paths from their seeds, compares all 17,408 adaptation transactions and repeats 512 complete games for the hybrid combined condition. The repeated results are excluded from the counts. No external datasets or pretrained weights are required. The software uses PyTorch under its BSD-style license. The archive contains original experiment code and generated histories, with third-party software installed separately.
+
+\paragraph{Broader impact}
+The experiments involve no human participants or personal data. The diagnostics can help reduce unnecessary growth. The gap between stored and unseen histories illustrates the risk of relying on a few examples to protect all users of a changing system.

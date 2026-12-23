@@ -1,0 +1,30 @@
+\subsection{Exact pair frontier for scores affine in one region}
+\label{app:stairs}
+
+\begin{proof}[Proof of Proposition~\ref{prop:stairs}]
+Write $a=x_i$ and $d=x_jy_1$ with $i\ne j$, and let $z$ collect the other $p-2$ coordinates of $x$. There are $M=2^m$ values of $y$ and $N=2^{p-2}$ values of $z$. For fixed $y,z$, exactly two inputs have conflicting oriented targets $(p_Aa,p_Dd)$. Denote by $u$ the input with targets $(+1,-1)$ and by $v$ the one with $(-1,+1)$. If $s(x,y)=c(y)+w(y)^\top x$, then
+\[
+ s(u)-s(v)=2p_Aw_i(y)-2p_Dy_1w_j(y).
+\]
+This difference is independent of $z$. In particular, the relative ordering of the two conflicting inputs is shared by all $N$ choices of the nuisance coordinates.
+
+Let $K$ count the values of $y$ with $s(u)<s(v)$. On each such slice, the nondecreasing oriented A decision must fail at $u$ or $v$ for every $z$. Hence there are at least $KN$ A errors among $4MN$ inputs. On the remaining slices $s(u)\ge s(v)$, so the oriented D decision fails at one or both of these points. This argument includes ties because a fixed key makes identical decisions at equal scores.
+
+For either axis, flipping that coordinate reverses only the D target. Consequently each of the $2MN$ pairs has exactly one endpoint where the oriented targets disagree. The $(M-K)N$ guaranteed D errors at conflicting endpoints therefore spoil distinct pairs on each axis, including the axis that crosses $y$ slices. It follows that
+\[
+ K\le \min\{M,\lfloor 4M e_A\rfloor\},\qquad
+ S_D^{(t)}\le 1-\frac{(M-K)N}{2MN}=\frac12+\frac{K}{2M}.
+\]
+
+To attain the bound under the budget $e_A\le\varepsilon$, take $k=\min\{M,\lfloor4M\varepsilon\rfloor\}$. Number the slices by $r(y)=\sum_{\ell=1}^{m}2^{\ell-1}(1+y_\ell)/2$, and put $h=r(y)-k$. With positive orientations use
+\[
+ s_k=(2M+1+2h)a+2M d+2h,\qquad
+ \widehat A=+1\ \text{if }s_k>0,\qquad
+ \widehat D=+1\ \text{if }s_k>-2.
+\]
+Both decisions default to $-1$. Since $2h=M-1-2k+\sum_\ell 2^{\ell-1}y_\ell$, the score uses singleton and cross-region product terms plus a constant absorbed into the two biases.
+For $(a,d)=(-1,-1),(-1,+1),(+1,+1)$ the scores are $-4M-1,-1,4M+1+4h$, respectively. The last is at least one, so all three cases give two correct decisions. At $(+1,-1)$ the score is $1+4h$. This produces one A error for $h<0$ and one D error for $h\ge0$. Exactly $k$ slices have $h<0$. Thus $e_A=k/(4M)$ and both axes achieve $1/2+k/(2M)$ with the same coefficients.
+\end{proof}
+
+\paragraph{Why the restriction matters}
+For $p=m=6$, $i=2$ and $j=6$, start with $s_0$ and change its value to $-3$ only at the word with $x_6=-1$ and all other entries positive. Correcting this one D error recovers one pair on each axis at the cost of one A error. This gives $S_D^{(t)}=1025/2048$ at $e_A=1/4096$, exceeding the first step. The altered score changes the ordering within a single slice and violates affinity in $x$. The script \texttt{staircase.py} uses integer arithmetic to check this example, all 65 attainable steps with the 48 explicit features, and the local ordering implications for both orientations and all ties.

@@ -1,0 +1,1971 @@
+{
+  "6": {
+    "analytic": {
+      "words": 64,
+      "zero_classes": 64,
+      "zero_optimal_hits_by_bit": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "zero_coordinate_error": 1.5543122344752192e-15,
+      "two_gram_error": 3.30120853102763e-16,
+      "two_recovery_error": 1.1102230246251565e-15,
+      "linear_ranks": {
+        "zero": 6,
+        "tilt": 6,
+        "sum": 6,
+        "two": 6,
+        "delay6": 6,
+        "delayN": 6
+      },
+      "affine_limits_by_dim": {
+        "6": {
+          "max_word_hits": 64,
+          "max_word_accuracy": 1.0,
+          "max_bit_accuracy": 1.0
+        },
+        "7": {
+          "max_word_hits": 64,
+          "max_word_accuracy": 1.0,
+          "max_bit_accuracy": 1.0
+        },
+        "12": {
+          "max_word_hits": 64,
+          "max_word_accuracy": 1.0,
+          "max_bit_accuracy": 1.0
+        }
+      }
+    },
+    "first": {
+      "zero": {
+        "online": 0.9818115234375,
+        "accuracy": 1.0,
+        "worst": 1.0,
+        "perfect_seeds": 32,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 6,
+        "trainable": 7,
+        "positions": [
+          1.0
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 1.0,
+          "torch.float32": 1.0
+        },
+        "robust_fraction": {
+          "0.001": 1.0,
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.25": 1.0
+        }
+      },
+      "tilt": {
+        "online": 0.95208740234375,
+        "accuracy": 1.0,
+        "worst": 1.0,
+        "perfect_seeds": 32,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 6,
+        "trainable": 7,
+        "positions": [
+          1.0
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 1.0,
+          "torch.float32": 1.0
+        },
+        "robust_fraction": {
+          "0.001": 1.0,
+          "0.01": 1.0,
+          "0.1": 0.98486328125,
+          "0.25": 0.9208984375
+        }
+      },
+      "learn": {
+        "online": 0.9818115234375,
+        "accuracy": 1.0,
+        "worst": 1.0,
+        "perfect_seeds": 32,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 6,
+        "trainable": 8,
+        "positions": [
+          1.0
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 1.0,
+          "torch.float32": 1.0
+        },
+        "robust_fraction": {
+          "0.001": 1.0,
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.25": 1.0
+        }
+      },
+      "sum": {
+        "online": 0.9815673828125,
+        "accuracy": 1.0,
+        "worst": 1.0,
+        "perfect_seeds": 32,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 7,
+        "trainable": 8,
+        "positions": [
+          1.0
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 1.0,
+          "torch.float32": 1.0
+        },
+        "robust_fraction": {
+          "0.001": 1.0,
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.25": 1.0
+        }
+      },
+      "two": {
+        "online": 0.9818115234375,
+        "accuracy": 1.0,
+        "worst": 1.0,
+        "perfect_seeds": 32,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 12,
+        "trainable": 13,
+        "positions": [
+          1.0
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 1.0,
+          "torch.float32": 1.0
+        },
+        "robust_fraction": {
+          "0.001": 1.0,
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.25": 1.0
+        }
+      },
+      "delay6": {
+        "online": 0.9818115234375,
+        "accuracy": 1.0,
+        "worst": 1.0,
+        "perfect_seeds": 32,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 6,
+        "trainable": 7,
+        "positions": [
+          1.0
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 1.0,
+          "torch.float32": 1.0
+        },
+        "robust_fraction": {
+          "0.001": 1.0,
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.25": 1.0
+        }
+      },
+      "delayN": {
+        "online": 0.9818115234375,
+        "accuracy": 1.0,
+        "worst": 1.0,
+        "perfect_seeds": 32,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 6,
+        "trainable": 7,
+        "positions": [
+          1.0
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 1.0,
+          "torch.float32": 1.0
+        },
+        "robust_fraction": {
+          "0.001": 1.0,
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.25": 1.0
+        }
+      },
+      "gru": {
+        "online": 0.522705078125,
+        "accuracy": 0.58935546875,
+        "worst": 0.58935546875,
+        "perfect_seeds": 0,
+        "worst_sd": 0.0793983303874935,
+        "accuracy_sd": 0.0793983303874935,
+        "state_dim": 6,
+        "trainable": 169,
+        "positions": [
+          0.58935546875
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.58935546875,
+          "torch.float32": 0.58935546875
+        },
+        "robust_fraction": {
+          "0.001": 0.5888671875,
+          "0.01": 0.5771484375,
+          "0.1": 0.5,
+          "0.25": 0.33837890625
+        }
+      }
+    },
+    "any": {
+      "zero": {
+        "online": 0.96441650390625,
+        "accuracy": 1.0,
+        "worst": 1.0,
+        "perfect_seeds": 32,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 6,
+        "trainable": 42,
+        "positions": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 1.0,
+          "torch.float32": 1.0
+        },
+        "robust_fraction": {
+          "0.001": 1.0,
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.25": 1.0
+        },
+        "word_accuracy": 1.0,
+        "word_accuracy_sd": 0.0
+      },
+      "tilt": {
+        "online": 0.93096923828125,
+        "accuracy": 0.9855143229166666,
+        "worst": 0.94970703125,
+        "perfect_seeds": 0,
+        "worst_sd": 0.014708169545735075,
+        "accuracy_sd": 0.0034962034480372217,
+        "state_dim": 6,
+        "trainable": 42,
+        "positions": [
+          0.9521484375,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.9609375
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.9855143229166666,
+          "torch.float32": 0.9855143229166666
+        },
+        "robust_fraction": {
+          "0.001": 0.9854329427083334,
+          "0.01": 0.98486328125,
+          "0.1": 0.9772135416666666,
+          "0.25": 0.9488118489583334
+        },
+        "word_accuracy": 0.94482421875,
+        "word_accuracy_sd": 0.02023067226209775
+      },
+      "learn": {
+        "online": 0.9644775390625,
+        "accuracy": 1.0,
+        "worst": 1.0,
+        "perfect_seeds": 32,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 6,
+        "trainable": 43,
+        "positions": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 1.0,
+          "torch.float32": 1.0
+        },
+        "robust_fraction": {
+          "0.001": 1.0,
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.25": 1.0
+        },
+        "word_accuracy": 1.0,
+        "word_accuracy_sd": 0.0
+      },
+      "sum": {
+        "online": 0.962646484375,
+        "accuracy": 1.0,
+        "worst": 1.0,
+        "perfect_seeds": 32,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 7,
+        "trainable": 48,
+        "positions": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 1.0,
+          "torch.float32": 1.0
+        },
+        "robust_fraction": {
+          "0.001": 1.0,
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.25": 1.0
+        },
+        "word_accuracy": 1.0,
+        "word_accuracy_sd": 0.0
+      },
+      "two": {
+        "online": 0.96441650390625,
+        "accuracy": 1.0,
+        "worst": 1.0,
+        "perfect_seeds": 32,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 12,
+        "trainable": 78,
+        "positions": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 1.0,
+          "torch.float32": 1.0
+        },
+        "robust_fraction": {
+          "0.001": 1.0,
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.25": 1.0
+        },
+        "word_accuracy": 1.0,
+        "word_accuracy_sd": 0.0
+      },
+      "delay6": {
+        "online": 0.96441650390625,
+        "accuracy": 1.0,
+        "worst": 1.0,
+        "perfect_seeds": 32,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 6,
+        "trainable": 42,
+        "positions": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 1.0,
+          "torch.float32": 1.0
+        },
+        "robust_fraction": {
+          "0.001": 1.0,
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.25": 1.0
+        },
+        "word_accuracy": 1.0,
+        "word_accuracy_sd": 0.0
+      },
+      "delayN": {
+        "online": 0.96441650390625,
+        "accuracy": 1.0,
+        "worst": 1.0,
+        "perfect_seeds": 32,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 6,
+        "trainable": 42,
+        "positions": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 1.0,
+          "torch.float32": 1.0
+        },
+        "robust_fraction": {
+          "0.001": 1.0,
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.25": 1.0
+        },
+        "word_accuracy": 1.0,
+        "word_accuracy_sd": 0.0
+      },
+      "gru": {
+        "online": 0.5855712890625,
+        "accuracy": 0.6341145833333334,
+        "worst": 0.5029296875,
+        "perfect_seeds": 0,
+        "worst_sd": 0.02428329393668253,
+        "accuracy_sd": 0.025584016312553505,
+        "state_dim": 6,
+        "trainable": 204,
+        "positions": [
+          0.509765625,
+          0.5283203125,
+          0.55029296875,
+          0.62158203125,
+          0.63623046875,
+          0.95849609375
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.6341145833333334,
+          "torch.float32": 0.6341145833333334
+        },
+        "robust_fraction": {
+          "0.001": 0.6337076822916666,
+          "0.01": 0.6289876302083334,
+          "0.1": 0.588134765625,
+          "0.25": 0.5177408854166666
+        },
+        "word_accuracy": 0.04443359375,
+        "word_accuracy_sd": 0.014369616256037115
+      }
+    }
+  },
+  "7": {
+    "analytic": {
+      "words": 128,
+      "zero_classes": 96,
+      "zero_optimal_hits_by_bit": [
+        96,
+        128,
+        128,
+        128,
+        128,
+        128,
+        96
+      ],
+      "zero_coordinate_error": 2.220446049250313e-15,
+      "two_gram_error": 3.30120853102763e-16,
+      "two_recovery_error": 1.5543122344752192e-15,
+      "linear_ranks": {
+        "zero": 6,
+        "tilt": 6,
+        "sum": 7,
+        "two": 7,
+        "delay6": 6,
+        "delayN": 7
+      },
+      "affine_limits_by_dim": {
+        "6": {
+          "max_word_hits": 127,
+          "max_word_accuracy": 0.9921875,
+          "max_bit_accuracy": 0.9988839285714286
+        },
+        "7": {
+          "max_word_hits": 128,
+          "max_word_accuracy": 1.0,
+          "max_bit_accuracy": 1.0
+        },
+        "12": {
+          "max_word_hits": 128,
+          "max_word_accuracy": 1.0,
+          "max_bit_accuracy": 1.0
+        }
+      },
+      "pi8_min_margin": 0.5307337294603579,
+      "pi8_hits": 128,
+      "sum_all_hits": 896
+    },
+    "first": {
+      "zero": {
+        "online": 0.7418212890625,
+        "accuracy": 0.75,
+        "worst": 0.75,
+        "perfect_seeds": 0,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 6,
+        "trainable": 7,
+        "positions": [
+          0.75
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.75,
+          "torch.float32": 0.75
+        },
+        "robust_fraction": {
+          "0.001": 0.749755859375,
+          "0.01": 0.7451171875,
+          "0.1": 0.7060546875,
+          "0.25": 0.643798828125
+        }
+      },
+      "tilt": {
+        "online": 0.9530029296875,
+        "accuracy": 0.99951171875,
+        "worst": 0.99951171875,
+        "perfect_seeds": 31,
+        "worst_sd": 0.0027621358640099515,
+        "accuracy_sd": 0.0027621358640099515,
+        "state_dim": 6,
+        "trainable": 7,
+        "positions": [
+          0.99951171875
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.99951171875,
+          "torch.float32": 0.99951171875
+        },
+        "robust_fraction": {
+          "0.001": 0.99951171875,
+          "0.01": 0.99951171875,
+          "0.1": 0.9951171875,
+          "0.25": 0.930419921875
+        }
+      },
+      "learn": {
+        "online": 0.74261474609375,
+        "accuracy": 0.750244140625,
+        "worst": 0.750244140625,
+        "perfect_seeds": 0,
+        "worst_sd": 0.009197833493357127,
+        "accuracy_sd": 0.009197833493357127,
+        "state_dim": 6,
+        "trainable": 8,
+        "positions": [
+          0.750244140625
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.750244140625,
+          "torch.float32": 0.750244140625
+        },
+        "robust_fraction": {
+          "0.001": 0.749755859375,
+          "0.01": 0.74462890625,
+          "0.1": 0.70458984375,
+          "0.25": 0.643310546875
+        }
+      },
+      "sum": {
+        "online": 0.96929931640625,
+        "accuracy": 1.0,
+        "worst": 1.0,
+        "perfect_seeds": 32,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 7,
+        "trainable": 8,
+        "positions": [
+          1.0
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 1.0,
+          "torch.float32": 1.0
+        },
+        "robust_fraction": {
+          "0.001": 1.0,
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.25": 1.0
+        }
+      },
+      "two": {
+        "online": 0.98297119140625,
+        "accuracy": 1.0,
+        "worst": 1.0,
+        "perfect_seeds": 32,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 12,
+        "trainable": 13,
+        "positions": [
+          1.0
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 1.0,
+          "torch.float32": 1.0
+        },
+        "robust_fraction": {
+          "0.001": 1.0,
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.25": 1.0
+        }
+      },
+      "delay6": {
+        "online": 0.49383544921875,
+        "accuracy": 0.5,
+        "worst": 0.5,
+        "perfect_seeds": 0,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 6,
+        "trainable": 7,
+        "positions": [
+          0.5
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.5,
+          "torch.float32": 0.5
+        },
+        "robust_fraction": {
+          "0.001": 0.499755859375,
+          "0.01": 0.497314453125,
+          "0.1": 0.466552734375,
+          "0.25": 0.4130859375
+        }
+      },
+      "delayN": {
+        "online": 0.98297119140625,
+        "accuracy": 1.0,
+        "worst": 1.0,
+        "perfect_seeds": 32,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 7,
+        "trainable": 8,
+        "positions": [
+          1.0
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 1.0,
+          "torch.float32": 1.0
+        },
+        "robust_fraction": {
+          "0.001": 1.0,
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.25": 1.0
+        }
+      },
+      "gru": {
+        "online": 0.51312255859375,
+        "accuracy": 0.538330078125,
+        "worst": 0.538330078125,
+        "perfect_seeds": 0,
+        "worst_sd": 0.048296628486667506,
+        "accuracy_sd": 0.048296628486667506,
+        "state_dim": 6,
+        "trainable": 169,
+        "positions": [
+          0.538330078125
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.538330078125,
+          "torch.float32": 0.538330078125
+        },
+        "robust_fraction": {
+          "0.001": 0.536865234375,
+          "0.01": 0.527099609375,
+          "0.1": 0.422119140625,
+          "0.25": 0.2724609375
+        }
+      }
+    },
+    "any": {
+      "zero": {
+        "online": 0.890625,
+        "accuracy": 0.9285714285714286,
+        "worst": 0.75,
+        "perfect_seeds": 0,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 6,
+        "trainable": 49,
+        "positions": [
+          0.75,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.75
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.9285714285714286,
+          "torch.float32": 0.9285714285714286
+        },
+        "robust_fraction": {
+          "0.001": 0.9285016741071429,
+          "0.01": 0.9270368303571428,
+          "0.1": 0.9136788504464286,
+          "0.25": 0.8921247209821429
+        },
+        "word_accuracy": 0.616455078125,
+        "word_accuracy_sd": 0.03709030308934976
+      },
+      "tilt": {
+        "online": 0.88311767578125,
+        "accuracy": 0.9566824776785714,
+        "worst": 0.892578125,
+        "perfect_seeds": 0,
+        "worst_sd": 0.023895063137366047,
+        "accuracy_sd": 0.005261158132872513,
+        "state_dim": 6,
+        "trainable": 49,
+        "positions": [
+          0.9091796875,
+          0.94287109375,
+          0.99951171875,
+          0.99560546875,
+          0.999755859375,
+          0.944091796875,
+          0.90576171875
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.9566824776785714,
+          "torch.float32": 0.9566824776785714
+        },
+        "robust_fraction": {
+          "0.001": 0.9565080915178571,
+          "0.01": 0.9546944754464286,
+          "0.1": 0.9358258928571429,
+          "0.25": 0.8956821986607143
+        },
+        "word_accuracy": 0.759521484375,
+        "word_accuracy_sd": 0.030531971152274077
+      },
+      "learn": {
+        "online": 0.89056396484375,
+        "accuracy": 0.9285714285714286,
+        "worst": 0.74951171875,
+        "perfect_seeds": 0,
+        "worst_sd": 0.0019213647532732997,
+        "accuracy_sd": 0.0004910059654732834,
+        "state_dim": 6,
+        "trainable": 50,
+        "positions": [
+          0.750244140625,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.749755859375
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.9285714285714286,
+          "torch.float32": 0.9285714285714286
+        },
+        "robust_fraction": {
+          "0.001": 0.9283621651785714,
+          "0.01": 0.9268275669642857,
+          "0.1": 0.9135044642857143,
+          "0.25": 0.8918805803571429
+        },
+        "word_accuracy": 0.616455078125,
+        "word_accuracy_sd": 0.03766969412455121
+      },
+      "sum": {
+        "online": 0.9285888671875,
+        "accuracy": 0.9930594308035714,
+        "worst": 0.960693359375,
+        "perfect_seeds": 3,
+        "worst_sd": 0.030321668298279317,
+        "accuracy_sd": 0.005660671859338436,
+        "state_dim": 7,
+        "trainable": 56,
+        "positions": [
+          0.970703125,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.980712890625
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.9930594308035714,
+          "torch.float32": 0.9930594308035714
+        },
+        "robust_fraction": {
+          "0.001": 0.9930245535714286,
+          "0.01": 0.9923270089285714,
+          "0.1": 0.9861188616071429,
+          "0.25": 0.9671456473214286
+        },
+        "word_accuracy": 0.954833984375,
+        "word_accuracy_sd": 0.03564895420388084
+      },
+      "two": {
+        "online": 0.95452880859375,
+        "accuracy": 1.0,
+        "worst": 1.0,
+        "perfect_seeds": 32,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 12,
+        "trainable": 91,
+        "positions": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 1.0,
+          "torch.float32": 1.0
+        },
+        "robust_fraction": {
+          "0.001": 1.0,
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.25": 1.0
+        },
+        "word_accuracy": 1.0,
+        "word_accuracy_sd": 0.0
+      },
+      "delay6": {
+        "online": 0.89459228515625,
+        "accuracy": 0.9285714285714286,
+        "worst": 0.5,
+        "perfect_seeds": 0,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 6,
+        "trainable": 49,
+        "positions": [
+          0.5,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.9285714285714286,
+          "torch.float32": 0.9285714285714286
+        },
+        "robust_fraction": {
+          "0.001": 0.9285016741071429,
+          "0.01": 0.9280482700892857,
+          "0.1": 0.9235491071428572,
+          "0.25": 0.9164690290178572
+        },
+        "word_accuracy": 0.5,
+        "word_accuracy_sd": 0.0
+      },
+      "delayN": {
+        "online": 0.95452880859375,
+        "accuracy": 1.0,
+        "worst": 1.0,
+        "perfect_seeds": 32,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 7,
+        "trainable": 56,
+        "positions": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 1.0,
+          "torch.float32": 1.0
+        },
+        "robust_fraction": {
+          "0.001": 1.0,
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.25": 1.0
+        },
+        "word_accuracy": 1.0,
+        "word_accuracy_sd": 0.0
+      },
+      "gru": {
+        "online": 0.56890869140625,
+        "accuracy": 0.6080845424107143,
+        "worst": 0.4990234375,
+        "perfect_seeds": 0,
+        "worst_sd": 0.01006961341935839,
+        "accuracy_sd": 0.024152818138147708,
+        "state_dim": 6,
+        "trainable": 211,
+        "positions": [
+          0.504150390625,
+          0.513916015625,
+          0.5244140625,
+          0.547119140625,
+          0.591796875,
+          0.616943359375,
+          0.958251953125
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.6080845424107143,
+          "torch.float32": 0.6080845424107143
+        },
+        "robust_fraction": {
+          "0.001": 0.6074567522321429,
+          "0.01": 0.6028878348214286,
+          "0.1": 0.5600934709821429,
+          "0.25": 0.48751395089285715
+        },
+        "word_accuracy": 0.022216796875,
+        "word_accuracy_sd": 0.0071848081280185576
+      }
+    }
+  },
+  "8": {
+    "analytic": {
+      "words": 256,
+      "zero_classes": 144,
+      "zero_optimal_hits_by_bit": [
+        192,
+        192,
+        256,
+        256,
+        256,
+        256,
+        192,
+        192
+      ],
+      "zero_coordinate_error": 2.6645352591003757e-15,
+      "two_gram_error": 3.813623380509866e-16,
+      "two_recovery_error": 1.5543122344752192e-15,
+      "linear_ranks": {
+        "zero": 6,
+        "tilt": 6,
+        "sum": 7,
+        "two": 8,
+        "delay6": 6,
+        "delayN": 8
+      },
+      "affine_limits_by_dim": {
+        "6": {
+          "max_word_hits": 247,
+          "max_word_accuracy": 0.96484375,
+          "max_bit_accuracy": 0.99560546875
+        },
+        "7": {
+          "max_word_hits": 255,
+          "max_word_accuracy": 0.99609375,
+          "max_bit_accuracy": 0.99951171875
+        },
+        "8": {
+          "max_word_hits": 256,
+          "max_word_accuracy": 1.0,
+          "max_bit_accuracy": 1.0
+        },
+        "12": {
+          "max_word_hits": 256,
+          "max_word_accuracy": 1.0,
+          "max_bit_accuracy": 1.0
+        }
+      }
+    },
+    "first": {
+      "zero": {
+        "online": 0.73809814453125,
+        "accuracy": 0.75,
+        "worst": 0.75,
+        "perfect_seeds": 0,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 6,
+        "trainable": 7,
+        "positions": [
+          0.75
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.75,
+          "torch.float32": 0.75
+        },
+        "robust_fraction": {
+          "0.001": 0.7493896484375,
+          "0.01": 0.7457275390625,
+          "0.1": 0.7119140625,
+          "0.25": 0.657958984375
+        }
+      },
+      "tilt": {
+        "online": 0.81829833984375,
+        "accuracy": 0.841064453125,
+        "worst": 0.841064453125,
+        "perfect_seeds": 0,
+        "worst_sd": 0.036823930034410826,
+        "accuracy_sd": 0.036823930034410826,
+        "state_dim": 6,
+        "trainable": 7,
+        "positions": [
+          0.841064453125
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.8408203125,
+          "torch.float32": 0.841064453125
+        },
+        "robust_fraction": {
+          "0.001": 0.8406982421875,
+          "0.01": 0.837158203125,
+          "0.1": 0.7939453125,
+          "0.25": 0.7117919921875
+        }
+      },
+      "learn": {
+        "online": 0.7381591796875,
+        "accuracy": 0.750244140625,
+        "worst": 0.750244140625,
+        "perfect_seeds": 0,
+        "worst_sd": 0.0029662121739751366,
+        "accuracy_sd": 0.0029662121739751366,
+        "state_dim": 6,
+        "trainable": 8,
+        "positions": [
+          0.750244140625
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.750244140625,
+          "torch.float32": 0.750244140625
+        },
+        "robust_fraction": {
+          "0.001": 0.7501220703125,
+          "0.01": 0.7470703125,
+          "0.1": 0.7132568359375,
+          "0.25": 0.6588134765625
+        }
+      },
+      "sum": {
+        "online": 0.9000244140625,
+        "accuracy": 0.931640625,
+        "worst": 0.931640625,
+        "perfect_seeds": 0,
+        "worst_sd": 0.013676374547595902,
+        "accuracy_sd": 0.013676374547595902,
+        "state_dim": 7,
+        "trainable": 8,
+        "positions": [
+          0.931640625
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.931640625,
+          "torch.float32": 0.931640625
+        },
+        "robust_fraction": {
+          "0.001": 0.9315185546875,
+          "0.01": 0.9287109375,
+          "0.1": 0.8944091796875,
+          "0.25": 0.827392578125
+        }
+      },
+      "two": {
+        "online": 0.982421875,
+        "accuracy": 1.0,
+        "worst": 1.0,
+        "perfect_seeds": 32,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 12,
+        "trainable": 13,
+        "positions": [
+          1.0
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 1.0,
+          "torch.float32": 1.0
+        },
+        "robust_fraction": {
+          "0.001": 1.0,
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.25": 1.0
+        }
+      },
+      "delay6": {
+        "online": 0.5072021484375,
+        "accuracy": 0.5,
+        "worst": 0.5,
+        "perfect_seeds": 0,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 6,
+        "trainable": 7,
+        "positions": [
+          0.5
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.5,
+          "torch.float32": 0.5
+        },
+        "robust_fraction": {
+          "0.001": 0.499755859375,
+          "0.01": 0.49658203125,
+          "0.1": 0.464599609375,
+          "0.25": 0.418701171875
+        }
+      },
+      "delayN": {
+        "online": 0.982421875,
+        "accuracy": 1.0,
+        "worst": 1.0,
+        "perfect_seeds": 32,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 8,
+        "trainable": 9,
+        "positions": [
+          1.0
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 1.0,
+          "torch.float32": 1.0
+        },
+        "robust_fraction": {
+          "0.001": 1.0,
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.25": 1.0
+        }
+      },
+      "gru": {
+        "online": 0.502197265625,
+        "accuracy": 0.5146484375,
+        "worst": 0.5146484375,
+        "perfect_seeds": 0,
+        "worst_sd": 0.030869661285851936,
+        "accuracy_sd": 0.030869661285851936,
+        "state_dim": 6,
+        "trainable": 169,
+        "positions": [
+          0.5146484375
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.5146484375,
+          "torch.float32": 0.5146484375
+        },
+        "robust_fraction": {
+          "0.001": 0.5140380859375,
+          "0.01": 0.5079345703125,
+          "0.1": 0.444091796875,
+          "0.25": 0.3333740234375
+        }
+      }
+    },
+    "any": {
+      "zero": {
+        "online": 0.83673095703125,
+        "accuracy": 0.874969482421875,
+        "worst": 0.749755859375,
+        "perfect_seeds": 0,
+        "worst_sd": 0.0013810679320049757,
+        "accuracy_sd": 0.00017263349150062197,
+        "state_dim": 6,
+        "trainable": 56,
+        "positions": [
+          0.75,
+          0.75,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.749755859375,
+          0.75
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.874969482421875,
+          "torch.float32": 0.874969482421875
+        },
+        "robust_fraction": {
+          "0.001": 0.874664306640625,
+          "0.01": 0.8722991943359375,
+          "0.1": 0.851348876953125,
+          "0.25": 0.8203887939453125
+        },
+        "word_accuracy": 0.39501953125,
+        "word_accuracy_sd": 0.04108606901876005
+      },
+      "tilt": {
+        "online": 0.831787109375,
+        "accuracy": 0.907012939453125,
+        "worst": 0.8214111328125,
+        "perfect_seeds": 0,
+        "worst_sd": 0.015632381541441313,
+        "accuracy_sd": 0.00594917315670707,
+        "state_dim": 6,
+        "trainable": 56,
+        "positions": [
+          0.836669921875,
+          0.8702392578125,
+          0.9365234375,
+          0.98974609375,
+          0.9876708984375,
+          0.9332275390625,
+          0.867919921875,
+          0.8341064453125
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.907012939453125,
+          "torch.float32": 0.907012939453125
+        },
+        "robust_fraction": {
+          "0.001": 0.906707763671875,
+          "0.01": 0.904876708984375,
+          "0.1": 0.8822479248046875,
+          "0.25": 0.83544921875
+        },
+        "word_accuracy": 0.50390625,
+        "word_accuracy_sd": 0.02926535602906728
+      },
+      "learn": {
+        "online": 0.83648681640625,
+        "accuracy": 0.87518310546875,
+        "worst": 0.7481689453125,
+        "perfect_seeds": 0,
+        "worst_sd": 0.0029739805299425414,
+        "accuracy_sd": 0.0008659473920995123,
+        "state_dim": 6,
+        "trainable": 57,
+        "positions": [
+          0.75,
+          0.749755859375,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.750732421875,
+          0.7509765625
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.8752288818359375,
+          "torch.float32": 0.87518310546875
+        },
+        "robust_fraction": {
+          "0.001": 0.8748931884765625,
+          "0.01": 0.87274169921875,
+          "0.1": 0.851654052734375,
+          "0.25": 0.8205718994140625
+        },
+        "word_accuracy": 0.39697265625,
+        "word_accuracy_sd": 0.04223216255184482
+      },
+      "sum": {
+        "online": 0.88470458984375,
+        "accuracy": 0.9481658935546875,
+        "worst": 0.8673095703125,
+        "perfect_seeds": 0,
+        "worst_sd": 0.02376046745055086,
+        "accuracy_sd": 0.00808735323094399,
+        "state_dim": 7,
+        "trainable": 64,
+        "positions": [
+          0.89501953125,
+          0.9066162109375,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.89306640625,
+          0.890625
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.9481658935546875,
+          "torch.float32": 0.9481658935546875
+        },
+        "robust_fraction": {
+          "0.001": 0.947967529296875,
+          "0.01": 0.94647216796875,
+          "0.1": 0.9300079345703125,
+          "0.25": 0.8995819091796875
+        },
+        "word_accuracy": 0.7349853515625,
+        "word_accuracy_sd": 0.05644244018427161
+      },
+      "two": {
+        "online": 0.9444580078125,
+        "accuracy": 1.0,
+        "worst": 1.0,
+        "perfect_seeds": 32,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 12,
+        "trainable": 104,
+        "positions": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 1.0,
+          "torch.float32": 1.0
+        },
+        "robust_fraction": {
+          "0.001": 1.0,
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.25": 1.0
+        },
+        "word_accuracy": 1.0,
+        "word_accuracy_sd": 0.0
+      },
+      "delay6": {
+        "online": 0.8433837890625,
+        "accuracy": 0.875,
+        "worst": 0.5,
+        "perfect_seeds": 0,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 6,
+        "trainable": 56,
+        "positions": [
+          0.5,
+          0.5,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.875,
+          "torch.float32": 0.875
+        },
+        "robust_fraction": {
+          "0.001": 0.8748779296875,
+          "0.01": 0.87396240234375,
+          "0.1": 0.8663330078125,
+          "0.25": 0.854278564453125
+        },
+        "word_accuracy": 0.25,
+        "word_accuracy_sd": 0.0
+      },
+      "delayN": {
+        "online": 0.9444580078125,
+        "accuracy": 1.0,
+        "worst": 1.0,
+        "perfect_seeds": 32,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 8,
+        "trainable": 72,
+        "positions": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 1.0,
+          "torch.float32": 1.0
+        },
+        "robust_fraction": {
+          "0.001": 1.0,
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.25": 1.0
+        },
+        "word_accuracy": 1.0,
+        "word_accuracy_sd": 0.0
+      },
+      "gru": {
+        "online": 0.5662841796875,
+        "accuracy": 0.596282958984375,
+        "worst": 0.4964599609375,
+        "perfect_seeds": 0,
+        "worst_sd": 0.00751443601593212,
+        "accuracy_sd": 0.02154637226256297,
+        "state_dim": 6,
+        "trainable": 218,
+        "positions": [
+          0.50390625,
+          0.505126953125,
+          0.5045166015625,
+          0.5220947265625,
+          0.5556640625,
+          0.603271484375,
+          0.607666015625,
+          0.968017578125
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.5962982177734375,
+          "torch.float32": 0.596282958984375
+        },
+        "robust_fraction": {
+          "0.001": 0.5957794189453125,
+          "0.01": 0.591094970703125,
+          "0.1": 0.5463714599609375,
+          "0.25": 0.471435546875
+        },
+        "word_accuracy": 0.0111083984375,
+        "word_accuracy_sd": 0.003452669830012439
+      }
+    }
+  },
+  "12": {
+    "analytic": {
+      "words": 4096,
+      "zero_classes": 729,
+      "zero_optimal_hits_by_bit": [
+        3072,
+        3072,
+        3072,
+        3072,
+        3072,
+        3072,
+        3072,
+        3072,
+        3072,
+        3072,
+        3072,
+        3072
+      ],
+      "zero_coordinate_error": 5.773159728050814e-15,
+      "two_gram_error": 1.1952930026509264e-15,
+      "two_recovery_error": 4.6629367034256575e-15,
+      "linear_ranks": {
+        "zero": 6,
+        "tilt": 6,
+        "sum": 7,
+        "two": 12,
+        "delay6": 6,
+        "delayN": 12
+      },
+      "affine_limits_by_dim": {
+        "6": {
+          "max_word_hits": 2510,
+          "max_word_accuracy": 0.61279296875,
+          "max_bit_accuracy": 0.9677327473958334
+        },
+        "7": {
+          "max_word_hits": 3302,
+          "max_word_accuracy": 0.80615234375,
+          "max_bit_accuracy": 0.9838460286458334
+        },
+        "12": {
+          "max_word_hits": 4096,
+          "max_word_accuracy": 1.0,
+          "max_bit_accuracy": 1.0
+        }
+      }
+    },
+    "first": {
+      "zero": {
+        "online": 0.7281494140625,
+        "accuracy": 0.7387237548828125,
+        "worst": 0.7387237548828125,
+        "perfect_seeds": 0,
+        "worst_sd": 0.022981656098145467,
+        "accuracy_sd": 0.022981656098145467,
+        "state_dim": 6,
+        "trainable": 7,
+        "positions": [
+          0.7387237548828125
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.7387237548828125,
+          "torch.float32": 0.7387237548828125
+        },
+        "robust_fraction": {
+          "0.001": 0.7382888793945312,
+          "0.01": 0.7349014282226562,
+          "0.1": 0.7032241821289062,
+          "0.25": 0.6592025756835938
+        }
+      },
+      "tilt": {
+        "online": 0.748779296875,
+        "accuracy": 0.753082275390625,
+        "worst": 0.753082275390625,
+        "perfect_seeds": 0,
+        "worst_sd": 0.08421781453213467,
+        "accuracy_sd": 0.08421781453213467,
+        "state_dim": 6,
+        "trainable": 7,
+        "positions": [
+          0.753082275390625
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.7530975341796875,
+          "torch.float32": 0.753082275390625
+        },
+        "robust_fraction": {
+          "0.001": 0.7527313232421875,
+          "0.01": 0.7500228881835938,
+          "0.1": 0.72027587890625,
+          "0.25": 0.667572021484375
+        }
+      },
+      "learn": {
+        "online": 0.7265625,
+        "accuracy": 0.737823486328125,
+        "worst": 0.737823486328125,
+        "perfect_seeds": 0,
+        "worst_sd": 0.02317397338826637,
+        "accuracy_sd": 0.02317397338826637,
+        "state_dim": 6,
+        "trainable": 8,
+        "positions": [
+          0.737823486328125
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.7378311157226562,
+          "torch.float32": 0.737823486328125
+        },
+        "robust_fraction": {
+          "0.001": 0.73748779296875,
+          "0.01": 0.7344741821289062,
+          "0.1": 0.7037887573242188,
+          "0.25": 0.658416748046875
+        }
+      },
+      "sum": {
+        "online": 0.78436279296875,
+        "accuracy": 0.8000946044921875,
+        "worst": 0.8000946044921875,
+        "perfect_seeds": 0,
+        "worst_sd": 0.03476170679890509,
+        "accuracy_sd": 0.03476170679890509,
+        "state_dim": 7,
+        "trainable": 8,
+        "positions": [
+          0.8000946044921875
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.8000946044921875,
+          "torch.float32": 0.8000946044921875
+        },
+        "robust_fraction": {
+          "0.001": 0.7998580932617188,
+          "0.01": 0.7967910766601562,
+          "0.1": 0.7668838500976562,
+          "0.25": 0.7202682495117188
+        }
+      },
+      "two": {
+        "online": 0.978759765625,
+        "accuracy": 1.0,
+        "worst": 1.0,
+        "perfect_seeds": 32,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 12,
+        "trainable": 13,
+        "positions": [
+          1.0
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 1.0,
+          "torch.float32": 1.0
+        },
+        "robust_fraction": {
+          "0.001": 1.0,
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.25": 1.0
+        }
+      },
+      "delay6": {
+        "online": 0.49798583984375,
+        "accuracy": 0.5,
+        "worst": 0.5,
+        "perfect_seeds": 0,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 6,
+        "trainable": 7,
+        "positions": [
+          0.5
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.5,
+          "torch.float32": 0.5
+        },
+        "robust_fraction": {
+          "0.001": 0.49951171875,
+          "0.01": 0.49658203125,
+          "0.1": 0.469482421875,
+          "0.25": 0.42041015625
+        }
+      },
+      "delayN": {
+        "online": 0.978759765625,
+        "accuracy": 1.0,
+        "worst": 1.0,
+        "perfect_seeds": 32,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.0,
+        "state_dim": 12,
+        "trainable": 13,
+        "positions": [
+          1.0
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 1.0,
+          "torch.float32": 1.0
+        },
+        "robust_fraction": {
+          "0.001": 1.0,
+          "0.01": 1.0,
+          "0.1": 1.0,
+          "0.25": 1.0
+        }
+      },
+      "gru": {
+        "online": 0.49896240234375,
+        "accuracy": 0.5000534057617188,
+        "worst": 0.5000534057617188,
+        "perfect_seeds": 0,
+        "worst_sd": 0.000574184805976159,
+        "accuracy_sd": 0.000574184805976159,
+        "state_dim": 6,
+        "trainable": 169,
+        "positions": [
+          0.5000534057617188
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.5000534057617188,
+          "torch.float32": 0.5000534057617188
+        },
+        "robust_fraction": {
+          "0.001": 0.4993743896484375,
+          "0.01": 0.49396514892578125,
+          "0.1": 0.444000244140625,
+          "0.25": 0.3456268310546875
+        }
+      }
+    },
+    "any": {
+      "zero": {
+        "online": 0.707275390625,
+        "accuracy": 0.7482395172119141,
+        "worst": 0.7366485595703125,
+        "perfect_seeds": 0,
+        "worst_sd": 0.013182053196817268,
+        "accuracy_sd": 0.0015339125119547539,
+        "state_dim": 6,
+        "trainable": 84,
+        "positions": [
+          0.7487945556640625,
+          0.7479705810546875,
+          0.7478713989257812,
+          0.748992919921875,
+          0.7485198974609375,
+          0.74969482421875,
+          0.7495193481445312,
+          0.7484512329101562,
+          0.7470169067382812,
+          0.7465744018554688,
+          0.7478256225585938,
+          0.7476425170898438
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.7482395172119141,
+          "torch.float32": 0.7482395172119141
+        },
+        "robust_fraction": {
+          "0.001": 0.7476342519124349,
+          "0.01": 0.7432409922281901,
+          "0.1": 0.7064329783121744,
+          "0.25": 0.6575457255045573
+        },
+        "word_accuracy": 0.05239105224609375,
+        "word_accuracy_sd": 0.00995918840063068
+      },
+      "tilt": {
+        "online": 0.7177734375,
+        "accuracy": 0.7732493082682291,
+        "worst": 0.7173690795898438,
+        "perfect_seeds": 0,
+        "worst_sd": 0.023446900266910316,
+        "accuracy_sd": 0.008263310552112922,
+        "state_dim": 6,
+        "trainable": 84,
+        "positions": [
+          0.77984619140625,
+          0.7828140258789062,
+          0.7818984985351562,
+          0.7717666625976562,
+          0.7666168212890625,
+          0.7493209838867188,
+          0.7613754272460938,
+          0.7717132568359375,
+          0.7630233764648438,
+          0.7855606079101562,
+          0.7804412841796875,
+          0.7846145629882812
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.7732505798339844,
+          "torch.float32": 0.7732493082682291
+        },
+        "robust_fraction": {
+          "0.001": 0.7729937235514323,
+          "0.01": 0.7705701192220052,
+          "0.1": 0.745721181233724,
+          "0.25": 0.7014503479003906
+        },
+        "word_accuracy": 0.05434417724609375,
+        "word_accuracy_sd": 0.010742341317336875
+      },
+      "learn": {
+        "online": 0.7078857421875,
+        "accuracy": 0.7485752105712891,
+        "worst": 0.7353744506835938,
+        "perfect_seeds": 0,
+        "worst_sd": 0.012288093902346456,
+        "accuracy_sd": 0.0015742974685255858,
+        "state_dim": 6,
+        "trainable": 85,
+        "positions": [
+          0.7480850219726562,
+          0.7471771240234375,
+          0.7478790283203125,
+          0.7493362426757812,
+          0.7490463256835938,
+          0.7502899169921875,
+          0.7510757446289062,
+          0.7488937377929688,
+          0.7475738525390625,
+          0.7474288940429688,
+          0.7479476928710938,
+          0.7481689453125
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.7485669453938802,
+          "torch.float32": 0.7485752105712891
+        },
+        "robust_fraction": {
+          "0.001": 0.7481225331624349,
+          "0.01": 0.7440903981526693,
+          "0.1": 0.7075138092041016,
+          "0.25": 0.6582113901774088
+        },
+        "word_accuracy": 0.0521240234375,
+        "word_accuracy_sd": 0.009840548649580819
+      },
+      "sum": {
+        "online": 0.74920654296875,
+        "accuracy": 0.813500722249349,
+        "worst": 0.7710494995117188,
+        "perfect_seeds": 0,
+        "worst_sd": 0.017545360191231107,
+        "accuracy_sd": 0.007958952696936595,
+        "state_dim": 7,
+        "trainable": 96,
+        "positions": [
+          0.8163070678710938,
+          0.808685302734375,
+          0.81646728515625,
+          0.8216171264648438,
+          0.81341552734375,
+          0.8199996948242188,
+          0.8069000244140625,
+          0.8185272216796875,
+          0.8088455200195312,
+          0.811004638671875,
+          0.81072998046875,
+          0.80950927734375
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.8134962717692057,
+          "torch.float32": 0.813500722249349
+        },
+        "robust_fraction": {
+          "0.001": 0.8131065368652344,
+          "0.01": 0.8098723093668619,
+          "0.1": 0.7798016866048177,
+          "0.25": 0.7307542165120443
+        },
+        "word_accuracy": 0.142913818359375,
+        "word_accuracy_sd": 0.02954350509059404
+      },
+      "two": {
+        "online": 0.89605712890625,
+        "accuracy": 0.9988142649332682,
+        "worst": 0.9890975952148438,
+        "perfect_seeds": 2,
+        "worst_sd": 0.01381285229499386,
+        "accuracy_sd": 0.0013366563302182866,
+        "state_dim": 12,
+        "trainable": 156,
+        "positions": [
+          0.998687744140625,
+          0.9992523193359375,
+          0.999755859375,
+          0.9994888305664062,
+          0.9983901977539062,
+          0.9981765747070312,
+          0.9996566772460938,
+          0.9991226196289062,
+          0.9996566772460938,
+          0.9993972778320312,
+          0.9953765869140625,
+          0.998809814453125
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.9988142649332682,
+          "torch.float32": 0.9988142649332682
+        },
+        "robust_fraction": {
+          "0.001": 0.998803456624349,
+          "0.01": 0.9986883799235026,
+          "0.1": 0.9971268971761068,
+          "0.25": 0.9900856018066406
+        },
+        "word_accuracy": 0.985809326171875,
+        "word_accuracy_sd": 0.015998288307229692
+      },
+      "delay6": {
+        "online": 0.71490478515625,
+        "accuracy": 0.7499593098958334,
+        "worst": 0.5,
+        "perfect_seeds": 0,
+        "worst_sd": 0.0,
+        "accuracy_sd": 0.00023017798866750247,
+        "state_dim": 6,
+        "trainable": 84,
+        "positions": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.99951171875,
+          1.0
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.7499593098958334,
+          "torch.float32": 0.7499593098958334
+        },
+        "robust_fraction": {
+          "0.001": 0.7497151692708334,
+          "0.01": 0.74822998046875,
+          "0.1": 0.7323811848958334,
+          "0.25": 0.70672607421875
+        },
+        "word_accuracy": 0.01561737060546875,
+        "word_accuracy_sd": 4.315837287515549e-05
+      },
+      "delayN": {
+        "online": 0.89605712890625,
+        "accuracy": 0.9988142649332682,
+        "worst": 0.9890975952148438,
+        "perfect_seeds": 2,
+        "worst_sd": 0.01381285229499386,
+        "accuracy_sd": 0.0013366563302182866,
+        "state_dim": 12,
+        "trainable": 156,
+        "positions": [
+          0.998687744140625,
+          0.9992523193359375,
+          0.999755859375,
+          0.9994888305664062,
+          0.9983901977539062,
+          0.9981765747070312,
+          0.9996566772460938,
+          0.9991226196289062,
+          0.9996566772460938,
+          0.9993972778320312,
+          0.9953765869140625,
+          0.998809814453125
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.9988142649332682,
+          "torch.float32": 0.9988142649332682
+        },
+        "robust_fraction": {
+          "0.001": 0.998803456624349,
+          "0.01": 0.9986883799235026,
+          "0.1": 0.9971268971761068,
+          "0.25": 0.9900856018066406
+        },
+        "word_accuracy": 0.985809326171875,
+        "word_accuracy_sd": 0.015998288307229692
+      },
+      "gru": {
+        "online": 0.5330810546875,
+        "accuracy": 0.5552953084309896,
+        "worst": 0.49164581298828125,
+        "perfect_seeds": 0,
+        "worst_sd": 0.012371270124317244,
+        "accuracy_sd": 0.01342355906236441,
+        "state_dim": 6,
+        "trainable": 246,
+        "positions": [
+          0.499969482421875,
+          0.4998626708984375,
+          0.49988555908203125,
+          0.5015487670898438,
+          0.5011215209960938,
+          0.5002593994140625,
+          0.5045318603515625,
+          0.5107269287109375,
+          0.5251235961914062,
+          0.5836944580078125,
+          0.6054611206054688,
+          0.9313583374023438
+        ],
+        "rounded_accuracy": {
+          "torch.float16": 0.5552953084309896,
+          "torch.float32": 0.5552953084309896
+        },
+        "robust_fraction": {
+          "0.001": 0.554815928141276,
+          "0.01": 0.5509255727132162,
+          "0.1": 0.5096505482991537,
+          "0.25": 0.4402567545572917
+        },
+        "word_accuracy": 0.00066375732421875,
+        "word_accuracy_sd": 0.00019838318840927093
+      }
+    }
+  }
+}

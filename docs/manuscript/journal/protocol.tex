@@ -1,0 +1,64 @@
+\section{Learning which operation to use}
+\label{sec:method}
+
+\subsection{Function selection under a fixed feedback budget}
+
+For each key, the controller stores a route $r(c)$ and a sign $p_c$, initially zero and $+1$, respectively. Route zero denotes the base ring. Let $v,w\in\R^6$ be the two synthesized regions of a ring. Each trainable response is a linear function of
+\[
+ \phi(v,w)=[v\,;\,w\,;\,\mathrm{vec}(vw^\top)]\in\R^{48}.
+\]
+We include all 36 products, so the representation already supports comparisons across regions. With responses $s_i$ and a fixed mixing angle $\alpha$, the model emits
+\begin{equation}
+ f_c=p_c(b_c+g_{r(c)}),\qquad
+ g_0=s_0,\qquad g_i=\sin\alpha\,s_0+\cos\alpha\,s_i \quad(i>0).
+ \label{eq:link}
+\end{equation}
+The last expression is one coordinate of a rotation of two scalar responses. The rings mix scores at decision time and exchange no recurrent writes. A new private ring has two trainable angles and 48 readout weights, all initialized at zero. The base model also has four biases, giving 54 real parameters initially and 104 after one expansion. A shared-state variant ties both angles across functions, adding only 48 weights.
+
+When both paths use a common feature vector, any desired expert coefficient $d$ is realized by setting $\beta_i=(d-\sin\alpha\,\beta_0)/\cos\alpha$ for $\cos\alpha\ne0$. Equation~\eqref{eq:fold} extends this argument to the transformed private paths. For the hybrid task with no sign option choose
+\[
+ s_0=a,\qquad s_C=-\frac{1+\sin\alpha}{\cos\alpha}a,\qquad
+ s_D=\frac{b-\sin\alpha\,a}{\cos\alpha},\qquad b_c=0 .
+\]
+This witnesses exact representability with three fixed routes. A failure to grow can reflect the admission rule or the optimizer.
+
+Each phase has four updates. At its first update, the incumbent competes with copies that can reverse one sign, route to an existing expert, return to the base, or allocate an expert up to a limit of three rings. We change one discrete choice per proposal. Every feasible branch predicts the same 16 examples before receiving their labels, then takes one update with the same four replay examples. Only the incumbent's predictions enter the online score.
+
+The controller next obtains 64 additional labels on disjoint monitoring examples (Figure~\ref{fig:admit}). Two panels assess the current key and two assess A and B. To displace continued training, an expansion or reorientation must improve accuracy by at least one example and reduce mean logistic loss by at least 0.01 on \emph{each} current panel. Both pair scores must reach 80\%. Old-panel accuracy must reach 80\% and stay within five percentage points of the incumbent or improve. We also check saved margins and, for the full controller, recent examples of other new skills. If no alternative qualifies, the updated incumbent continues. On return, a stored route can reactivate an idle expert before paying for another label.
+
+\input{journal/forward}
+\JournalFigure{admission}{\AdmissionCaption}{admit}
+In the example in Figure~\ref{fig:admit}, growth on C scores 16 on one new panel and eight on the other. Reversal passes both. On D, reversal and reuse both score eight per panel, while growth scores 16 on both. The selected alternatives improve future behavior. Their predictions on the first 16 histories do not replace those already committed by the incumbent.
+\FloatBarrier
+
+\subsection{Protecting the deployed response}
+Each of 16 initial anchors has a signed logit floor of 35\% of its starting margin. We differentiate the current signed response through the active readout and all its rotations. When a proposed step would cross a linearized floor we project it onto tightened half-spaces. We then recompute the actual margins and halve or reject the step if necessary. This finite check protects the stored examples. The angle gradient, projected update and decision sequence appear in \ref{app:protect} and \ref{sec:derivation}. We weight the readout shrinkage by the mean squared path coefficient. Otherwise a weak path receives a small gradient through $\sin\alpha$ but pays the full penalty, which can mimic forgetting.
+
+\section{Experimental design}
+\label{sec:protocol}
+
+We first ran three successive cohorts of 16 data seeds each. After studying two product queries in cohort I, we adjusted shrinkage and tested the change on fresh combination streams in cohort II. This second cohort also introduced opposite labels under different keys. Its failures motivated the sign candidate in cohort III, which included the hybrid task. We analyze each cohort separately. The shared-state and uncoupled controls in the last cohort and the correlation rule below were added after inspecting the corresponding primary comparisons.
+
+\paragraph{Separation and timing}
+Of the 924 possible interleavings of six events per region, 472 have even inversion parity and 452 have odd parity. Training and monitoring use the even schedules. Held-out evaluation uses odd schedules and fresh board layouts. Within each seed, variants share the data and replay draws. We initialize the parameters deterministically and counterbalance the orders CDACBDBA and DCBDACAB across eight seeds each. Keys and the comparison cadence are visible. There is no task-boundary inference. A student receives 128 initial A/B labels followed by eight phases of 64 teaching and 64 monitoring labels. The total is 1,152 external labels before the game evaluation. At a first-window decision the learner has used 16 teaching labels for the current key and 64 monitoring labels, reaching cumulative budgets of 208 and 336 at the first two decisions.
+
+\paragraph{Success measures}
+After A/B initialization and after every update, we score 32 held-out quartets per key. A logit of zero predicts the negative class. We reuse those panels only for measurement. A new key passes when both pair scores reach 80\%. Joint success requires both old keys to pass initially, 16 valid anchors, and A and B accuracy of at least 80\% with no more than a five-point drop from each initial value at all 33 checkpoints. C and D must each pass by the fourth update of their first phase (including entry), before the first update on return, and at the end. We additionally measure prequential accuracy on the 512 teaching predictions. We compare policies within the same stream. \ref{app:stats} gives the historical interval estimators.
+
+\paragraph{AI assistance in the research process}
+The author used OpenAI Codex (GPT-6) to help design controls, implement and run the experiments, and interpret the results. Codex helped write the programs for generating histories, updating the learner and analyzing its decisions. This work included the balanced regrouping of teaching examples, the paired replays of the first D decision and the bootstrap analysis. The regrouping studies reused previously examined streams and are exploratory.
+
+Neither Codex nor ChatGPT participated in the training or evaluation loop. The programs generated inputs from documented seeds and computed labels from explicit task rules. The learner committed predictions before receiving feedback. The diagnostic replays changed a specified branch decision in code. Checks included reconstructing scores from stored parameters, comparing recomputed exam decisions with the logs and enumerating all 65 attainable levels for six bits per region (see \ref{app:stairs} and \ref{app:inspect}).
+
+\paragraph{Reproducible figures}
+The supplement regenerates the board and network traces for the first held-out D quartet of seed 10401. A separate sequential calculation reproduces the fitted model's four D logits for this quartet to within $10^{-12}$. Monitoring counts come from its first C and D transactions. For the projection example we replayed the first adaptation window of the current-normal model on seed 10301 and evaluated the anchors on both candidate steps. The other panels use archived measurements or analytical expressions. Codex assisted with the plotting and checking programs. Matplotlib rendered the board and statistical plots, and TikZ rendered the network and decision diagrams. No generative image model produced or altered the figures.
+
+\paragraph{New replication}
+After inspecting cohorts I--III we specified a local analysis plan and fixed the generator, comparator set and thresholds for cohort IV. We used 32 new odd seeds from 23001 through 23063, 16 per order. Independent permutations of the first and second canonical positions move the old visit, the distractor and both D factors together with the interventions. The relationship C $=-$A stays fixed and the product excludes the old coordinate. All histories pass the same legality checks. Cohort IV retained the complete feature dictionary. A separate diagnostic below randomizes the dictionary and roles. This is a replication within one generator, without external preregistration. We also replayed the five archived hybrid policies on the 16 cohort-III streams, matching all 80 logs and scores. Additional fits on those streams remain historical.
+
+We compare all four combinations of shared or private states and mixed or separate scores with both operations available. The growth and sign controls each disable one operation. A fixed comparator assigns A/B to the base and C and D to separate private readouts in advance, retains score mixing and has no sign switch. It uses the same replay and anchors and buys no monitoring labels. A second fixed arm spends the saved budget on 64 fresh examples of the current key after each phase. We include its additional checkpoints in retention, retain the original four-window acquisition deadline and score the extra predictions separately. This comparison changes the number of updates and replay exposures as well as label allocation.
+
+Intervals for cohort IV are descriptive paired 95\% percentile intervals from 10,000 resamples of streams within order, with equal order weights. We report every planned policy. All later grouping comparisons, single-phase changes, feature diagnostics and decision replays reuse inspected streams and are exploratory. For these paired comparisons we resample the same stream indices for all policies within each order (seed 24053). The 32 streams are the units of inference. Separate sign and capacity studies use independent streams. We do not pool across studies, assume population equivalence from equal counts or treat correlated queries as independent replicates.
+
+\paragraph{Effective overlap}
+At unit retention the learner receives only the two local sign strings and the key. Schedule parity and board layouts do not enforce disjoint decoded inputs. Among 8,192 cohort-III hybrid exam rows, 304 (3.71\%) occur in the same stream's prior or teaching set including the key, and 1,118 (13.65\%) if the key is ignored. Including monitoring raises the counts to 548 (6.69\%) and 1,895 (23.13\%). We therefore supplement layout separation with complete-domain checks and, in the sign experiment, explicit withholding of nuisance contexts.

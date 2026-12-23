@@ -1,0 +1,27 @@
+% Single-column research article for review. All figures are vector PDFs.
+\usepackage{mathptmx}
+\usepackage[scaled=.94]{helvet}
+\usepackage{caption,placeins,newfloat}
+\DeclareFloatingEnvironment[fileext=loa,name=Algorithm,placement=htbp]{algorithm}
+\captionsetup{labelfont=bf,font=small,labelsep=period,skip=5pt}
+\captionsetup[table]{position=top}
+\captionsetup[algorithm]{position=top}
+\newcommand{\JournalFigure}[3]{%
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/#1.pdf}
+    \caption{#2}\label{fig:#3}
+  \end{figure}}
+\input{journal/captions}
+\setlength{\textfloatsep}{13pt plus 3pt minus 2pt}
+\setlength{\intextsep}{12pt plus 3pt minus 2pt}
+\setlength{\floatsep}{12pt}
+\renewcommand{\topfraction}{.93}
+\renewcommand{\bottomfraction}{.86}
+\renewcommand{\textfraction}{.06}
+\renewcommand{\floatpagefraction}{.72}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\setlength{\emergencystretch}{1.5em}
+\date{}

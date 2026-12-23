@@ -1,0 +1,79 @@
+\input{figures/plate}
+\begin{document}
+\begin{tikzpicture}[plate]
+\path[use as bounding box] (0,0) rectangle (168,96);
+\node[head] at (.6,2.7) {(a) \quad One regional write};
+\node[minor,anchor=east] at (167.4,2.7) {Three planar rotations \quad Six real coordinates \quad Unit retention};
+\draw[rule] (0,6.2)--(168,6.2);
+% Each split coordinate pair has its own row. Only h_t branches, at the dot.
+\def\midrow{24.6}
+\def\pitch{10.8}
+\tikzset{column/.style={block,minimum width=15mm,minimum height={2*\pitch mm+8.8mm}}}
+\node[column] (split) at (22.5,\midrow) {Split};
+\node[column] (stack) at (108.5,\midrow) {Stack};
+\node[anchor=west] (previous) at (.6,\midrow) {$h_{t-1}$};
+\draw[wire] ([xshift=1.4mm]previous.east)--(split.west);
+\foreach \j/\freq in {0/30,1/90,2/150}{
+ \pgfmathsetmacro{\cy}{\midrow+(\j-1)*\pitch}
+ \node[draw=base,fill=base!4,minimum width=36mm,minimum height=8.8mm]
+       (plane\j) at (57,\cy) {};
+ \draw[wire] (split.east |- plane\j.west)--(plane\j.west);
+ \draw[hair] (40.2,\cy)--(47.1,\cy) (43.6,\cy+3.45)--(43.6,\cy-3.45);
+ \draw[base,wire] (43.6,\cy)--++({3.5*cos(\freq)},{-3.5*sin(\freq)});
+ \node at (61.2,\cy) {$R_{\omega_{\j}+\theta}$};
+ \node[op] (sum\j) at (88,\cy) {$+$};
+ \draw[wire] (plane\j.east)--(sum\j.west);
+ \draw[wire] (sum\j.east)--(stack.west |- sum\j.east);
+ % The repeated label denotes the same two-vector on every plane.
+ \node[text=extra] (write\j) at (80.6,\cy-5.35) {$u_t$};
+ \draw[draw=extra,line width=.66pt,-{Stealth[length=1.5mm,width=1.24mm]}]
+       ([xshift=.6mm]write\j.east)-|(sum\j.north);
+}
+\node[draw=base,fill=base!6,minimum width=12mm,minimum height=9mm]
+      (read) at (139,\midrow) {$F^{\top}$};
+\node (output) at (161.5,\midrow) {$v$};
+\coordinate (state) at ($(stack.east)!.5!(read.west)$);
+\draw[wire] (stack.east)--(read.west);
+\draw[wire] (read.east)--([xshift=-1.4mm]output.west);
+\node[minor] at (145.8,15.2) {Read after visit 6};
+\node[anchor=south] at ([yshift=2mm]state) {$h_t$};
+\draw[call] (state)--(state |- 0,45.1)--(split.south |- 0,45.1)--(split.south);
+\node[dot] at (state) {};
+\node[minor,fill=white,inner sep=1mm] at (73.5,45.1) {Next visit to this region};
+\node[minor] at (145.8,34.0) {Shared input};
+\node[text=extra] at (145.8,39.1) {$b_t\in\{-1,1\}$};
+\node[text=extra] at (145.8,45.1) {$u_t=(b_t,0)^\top/\sqrt{3}$};
+\draw[rule] (0,50)--(168,50);
+\node[head] at (.6,54.4) {(b) \quad State by visit};
+\node[head] at (58.5,54.4) {(c) \quad Products $v_i w_j$};
+\node[head] at (116,54.4) {(d) \quad Signed values};
+\newcommand{\pixel}[4]{\fill[#3!#4!white] (4.7*#1,4.7*#2) rectangle ++(4.55,4.55);}
+\begin{scope}[shift={(16.3,63)}]
+\HiddenGrid
+\foreach \n/\lab in {0/$h_1$,1/$h_2$,2/$h_3$,3/$h_4$,4/$h_5$,5/$h_6$}{
+ \node[minor,anchor=east] at (-1.6,2.3+4.7*\n) {\lab};
+ \node[minor] at (2.3+4.7*\n,-2.5) {\the\numexpr\n+1\relax};
+}
+\foreach \rr in {0,1,2}{\draw[hair] (-8,9.4*\rr+.4)--(-9,9.4*\rr+.4)--(-9,9.4*\rr+8.8)--(-8,9.4*\rr+8.8);}
+\end{scope}
+\begin{scope}[shift={(75.2,63)}]
+\ProductGrid
+\foreach \n in {1,...,6}{
+ \node[minor,anchor=east] at (-1.6,4.7*\n-2.4) {$v_{\n}$};
+ \node[minor] at (4.7*\n-2.4,-2.5) {$w_{\n}$};}
+\draw[white,line width=1.45pt] (.18,23.68) rectangle (4.37,27.87);
+\draw[ink,line width=.75pt] (-.2,23.3) rectangle (4.75,28.25);
+\end{scope}
+\draw[rule] (52.8,52.7)--(52.8,94.6) (111.2,52.7)--(111.2,94.6);
+\foreach \k in {0,...,20}{
+ \pgfmathtruncatemacro{\pct}{abs(10*\k-100)}
+ \ifnum\k<10 \def\shade{extra}\else\def\shade{base}\fi
+ \fill[\shade!\pct!white] (117+2.25*\k,60.7) rectangle ++(2.27,4.4);}
+\draw[rule] (117,60.7) rectangle (164.25,65.1);
+\node[minor,anchor=west] at (117,69) {$-M$};
+\node[minor] at (140.6,69) {0};
+\node[minor,anchor=east] at (164,69) {$+M$};
+\node[anchor=west,align=left] at (117,77.1) {State \quad $M=\StateScale$\\Products \quad $M=1.00$};
+\node[anchor=west,align=left,minor] at (117,88.8) {Outline marks $v_6w_1$, the\\only active product term.};
+\end{tikzpicture}
+\end{document}

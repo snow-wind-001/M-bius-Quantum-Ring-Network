@@ -1,0 +1,49 @@
+\input{figures/plate}
+\begin{document}
+\begin{tikzpicture}[plate]
+\path[use as bounding box] (0,0) rectangle (168,77);
+\node[head] at (.6,2.5) {(a) \quad First window of a phase};
+\node[minor,anchor=east] at (167.4,2.5) {Later windows update the selected learner only};
+\draw[rule] (0,6)--(168,6);
+\node[anchor=west,align=left] at (.7,19.2) {Incumbent\\+ copies};
+\draw[wire] (21.2,19.2)--(27,19.2);
+\node[block,minimum width=21mm,minimum height=11mm] at (37.5,19.2) {Commit\\predictions};
+\draw[wire] (48.05,19.2)--(64,19.2);
+\node[minor] at (56,11) {16 labels};
+\draw[call] (56,13.8)--(56,19.2);
+\node[block,minimum width=28mm,minimum height=11mm] at (78,19.2) {Propose step\\check anchors};
+\draw[wire] (92.05,19.2)--(103.1,19.2);
+\node[minor] at (78,30.3) {4 replay items};
+\draw[call] (78,27.6)--(78,24.8);
+\node[minor] at (119,10.1) {32 current + 32 old};
+\draw[call] (119,12.5)--(119,13.7);
+\node[block,minimum width=32mm,minimum height=11mm] at (119,19.2) {Compare branches\\on four panels};
+\draw[wire] (135,19.2)--(143,19.2);
+\node[draw=base,fill=base!6,minimum width=24mm,minimum height=11mm] at (155,19.2) {Publish one\\learner};
+\draw[wire,base] (37.5,24.7)--(37.5,30.3)--(31,30.3);
+\node[anchor=east,text=base,font=\smalltype] at (29.5,30.3) {Online score};
+\draw[call] (155,24.7)--(155,30.3)--(147,30.3);
+\node[minor,anchor=east] at (145.5,30.3) {Held-out test only};
+\draw[rule] (0,35)--(168,35) (84,37.3)--(84,76);
+\foreach \dx/\panel/\key/\hits in {0/b/C/0,86/c/D/8}{
+ \begin{scope}[shift={(\dx,0)}]
+ \node[head] at (.6,40.2) {(\panel) \quad First \key};
+ \node[minor,anchor=east] at (81,40.2) {Incumbent before update \quad \hits/16};
+ \foreach \xx/\tt in {9/Branch,27/New 1,41/New 2,55/A,69/B}{\node[minor] at (\xx,46.8) {\tt};}
+ \draw[rule] (.3,50.1)--(81,50.1);
+ \end{scope}}
+\newcommand{\branchrow}[7]{
+ \begin{scope}[shift={(86*#1,55+8.2*#2)}]
+ \ifnum#3=1\fill[base!8] (.3,-3.85) rectangle (81,3.85);
+ \node[anchor=east,text=base] at (80.3,0) {$\blacktriangleleft$};\fi
+ \node[anchor=west] at (1.6,0) {\ifcase#2 Reuse\or Reverse\or Grow\fi};
+ \foreach \n/\countval in {27/#4,41/#5,55/#6,69/#7}{
+   \fill[hair!48] (\n-5,1.72) rectangle ++(10,.83);
+   \ifnum\countval=16\def\filltone{base}\else\def\filltone{extra}\fi
+   \fill[\filltone] (\n-5,1.72) rectangle ++(10*\countval/16,.83);
+   \node at (\n,-.75) {\countval};
+ }
+ \end{scope}}
+\BranchRows
+\end{tikzpicture}
+\end{document}

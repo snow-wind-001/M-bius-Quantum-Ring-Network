@@ -2,6 +2,28 @@
 
 本 PyTorch 研究实现源自 HTML 中的 **MQR / UHR-Net (Möbius Quantum Ring / Unistochastic Hamiltonian Ring)** 设想，保留固定点推理路径：**Cayley 酉矩阵参数化 → 幺模随机连接 \(H=|U|^2\) → 固定点松弛推理 → LoRA 式注入 → 局部采样读出**；另提供跨观察的时间环记忆。当前探索新增直接保留符号的正交 Givens 环、轨迹反馈与 OGD 在线更新。历史公式中的数学错误已在当前代码中修正。
 
+## When does readout expansion suffice in recurrent continual learning?
+
+[Research manuscript](docs/manuscript/journal.pdf) · [Code and data release](https://github.com/snow-wind-001/M-bius-Quantum-Ring-Network/releases/tag/readout-v1.0.0) · [Reproduction guide](docs/README.md) · [中文推导](docs/report.md) · [Citation](CITATION.cff)
+
+The study uses legal Go histories to distinguish limits of recurrent memory, readout capacity and online selection. The repository contains the MIT-licensed implementation, experimental records, tests and manuscript source. The release provides a standalone archive with a checksum manifest. The manuscript is a research preprint.
+
+> **Go24 · 在同一反馈流上复核读出准入（2026-12-23）**
+> 保留原有 32 条流，每窗严格均衡后，私有环加混合读出的联合通过数为 3/32。只重排跨区乘积任务 D 即可重现这三条通过流。保持旧行为和数值检查，指定采用首次 D 候选可使 29 条失败流全部恢复。该干预知道目标时机，用于诊断。单一分数的精确上界、四种教学和两种状态下的对照及全域记录已收录。
+> [研究论文](docs/manuscript/journal.pdf) · [精确界证明](docs/manuscript/journal/staircase.tex) · [计划](analysis/go24_plan.md) · [逐流结果](analysis/results/go24.json) · [复现包](https://github.com/snow-wind-001/M-bius-Quantum-Ring-Network/releases/download/readout-v1.0.0/supplement.zip)
+
+> **Go23 · 循环记忆与读出的分离检验（2026-12-23）**
+> 32 条新流中，完整四题教学让反转与动态扩展通过 32 条，原样本拆到不同更新窗口后只通过 5 条。固定三读出两次均通过 32 条，少用 512 个监测标签。六次写入的私有旋转能被完整双线性读出吸收。需要写完再查询任意位置并要求全域无误时，同一终态上的仿射读出给出明确的状态维数下界。
+> [修订长文](docs/manuscript/journal.pdf) · [重排实验](analysis/results/go23_bridge.json) · [中文证明](docs/report.md) · [实验计划](analysis/go23_plan.md) · [复现说明](docs/README.md)
+
+> **Go22 · 长历史、专家唤醒与冲突保护（2026-12-22）**
+> 混合任务中，16 个学生全部通过新规则、回访和旧能力保持标准。学生遇到反向解释时复用原环，遇到跨区新组合时增环。共享一块记忆、只增加读出的对照也全部通过。强冲突中的实时投影减少了遗忘，仍无法保证未保存行为。三批实验共核验 17,408 盘完整对局。
+> [离线研究报告](analysis/go22_report.html) · [数学推导与完整结果](analysis/go22_report.md) · [混合任务统计](analysis/results/go22_polarity.json) · [共享记忆对照](analysis/results/go22_shared.json) · [训练入口](experiments/go22_polarity.py)
+
+> **Go21 · 从行动反馈学习查询与跨区域先后（2026-12-22）**
+> 16 个正交环学生在两种新规则各自的前 16 条反馈后均通过判断门槛，回访及旧任务保持全部通过。同参数对角递推和首访寄存器也都通过联合标准。正式动态组全程复用，额外 32 次增环试用均未达到准入条件。共核验 3,584 盘完整 10×10 对局，尚未建立棋力提升。
+> [离线研究报告](analysis/go21_report.html) · [数学推导与结果](analysis/go21_report.md) · [实验协议](analysis/go21_plan.md) · [逐种子汇总](analysis/results/go21_summary.json) · [训练与整盘测试](experiments/go21_queries.py)
+
 > **Go20 · 先复用已有历史，再判断是否值得扩容（2026-11-29）**
 > 首轮八种子实际观察到增环、休眠和唤醒。在另一批八个学生中，先复用的在线控制器均在首次遇到新规则后用 16 条教学反馈达标，期末旧 A/B 正确率为 100%。本任务上，仅保留四个上下文读出角的单环取得相同成绩。两批共核验 3,328 盘完整 10×10 对局。
 > [离线报告与数学说明](analysis/go20_report.html) · [实验方案](analysis/go20_plan.md) · [逐种子结果](analysis/results/go20_summary.json) · [运行入口](experiments/go20_online_rings.py)
@@ -1148,7 +1170,7 @@ replacement 显著伤害性能，A→B→A 的 A 参数漂移严格为 0。
 
 ## 📄 许可证
 
-MIT License
+本项目原创软件按 [MIT License](LICENSE) 开源。论文、图件和实验记录单独提供，代码许可仅适用于软件。第三方模板及依赖保留各自许可。
 
 ## 🙏 致谢
 

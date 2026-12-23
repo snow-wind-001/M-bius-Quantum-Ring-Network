@@ -1,0 +1,955 @@
+{
+  "schedules": 924,
+  "rank_tolerance": 1e-11,
+  "rows": [
+    {
+      "kind": "fourier",
+      "rho": 1.0,
+      "delay": 0,
+      "max_error": 4.265627203281447e-16,
+      "teaching": {
+        "count": 472,
+        "min_rank": 12,
+        "max_rank": 12,
+        "min_singular": 0.9999999999999999,
+        "max_singular": 1.0000000000000002,
+        "min_nonzero": 0.9999999999999999
+      },
+      "sealed": {
+        "count": 452,
+        "min_rank": 12,
+        "max_rank": 12,
+        "min_singular": 0.9999999999999999,
+        "max_singular": 1.0000000000000002,
+        "min_nonzero": 0.9999999999999999
+      }
+    },
+    {
+      "kind": "fourier",
+      "rho": 1.0,
+      "delay": 16,
+      "max_error": 4.265627203281447e-16,
+      "teaching": {
+        "count": 472,
+        "min_rank": 12,
+        "max_rank": 12,
+        "min_singular": 0.9999999999999999,
+        "max_singular": 1.0000000000000002,
+        "min_nonzero": 0.9999999999999999
+      },
+      "sealed": {
+        "count": 452,
+        "min_rank": 12,
+        "max_rank": 12,
+        "min_singular": 0.9999999999999999,
+        "max_singular": 1.0000000000000002,
+        "min_nonzero": 0.9999999999999999
+      }
+    },
+    {
+      "kind": "fourier",
+      "rho": 1.0,
+      "delay": 64,
+      "max_error": 4.265627203281447e-16,
+      "teaching": {
+        "count": 472,
+        "min_rank": 12,
+        "max_rank": 12,
+        "min_singular": 0.9999999999999999,
+        "max_singular": 1.0000000000000002,
+        "min_nonzero": 0.9999999999999999
+      },
+      "sealed": {
+        "count": 452,
+        "min_rank": 12,
+        "max_rank": 12,
+        "min_singular": 0.9999999999999999,
+        "max_singular": 1.0000000000000002,
+        "min_nonzero": 0.9999999999999999
+      }
+    },
+    {
+      "kind": "fourier",
+      "rho": 1.0,
+      "delay": 127,
+      "max_error": 4.265627203281447e-16,
+      "teaching": {
+        "count": 472,
+        "min_rank": 12,
+        "max_rank": 12,
+        "min_singular": 0.9999999999999999,
+        "max_singular": 1.0000000000000002,
+        "min_nonzero": 0.9999999999999999
+      },
+      "sealed": {
+        "count": 452,
+        "min_rank": 12,
+        "max_rank": 12,
+        "min_singular": 0.9999999999999999,
+        "max_singular": 1.0000000000000002,
+        "min_nonzero": 0.9999999999999999
+      }
+    },
+    {
+      "kind": "fourier",
+      "rho": 0.97,
+      "delay": 0,
+      "max_error": 2.2670359758154515e-16,
+      "teaching": {
+        "count": 472,
+        "min_rank": 12,
+        "max_rank": 12,
+        "min_singular": 0.18726015763786058,
+        "max_singular": 0.7153014030880808,
+        "min_nonzero": 0.18726015763786058
+      },
+      "sealed": {
+        "count": 452,
+        "min_rank": 12,
+        "max_rank": 12,
+        "min_singular": 0.18726015763786055,
+        "max_singular": 0.7153014030880808,
+        "min_nonzero": 0.18726015763786055
+      }
+    },
+    {
+      "kind": "fourier",
+      "rho": 0.97,
+      "delay": 16,
+      "max_error": 1.3925351306759851e-16,
+      "teaching": {
+        "count": 472,
+        "min_rank": 12,
+        "max_rank": 12,
+        "min_singular": 0.11502523597705427,
+        "max_singular": 0.4393765001738386,
+        "min_nonzero": 0.11502523597705427
+      },
+      "sealed": {
+        "count": 452,
+        "min_rank": 12,
+        "max_rank": 12,
+        "min_singular": 0.11502523597705425,
+        "max_singular": 0.4393765001738385,
+        "min_nonzero": 0.11502523597705425
+      }
+    },
+    {
+      "kind": "fourier",
+      "rho": 0.97,
+      "delay": 64,
+      "max_error": 3.469446951953614e-17,
+      "teaching": {
+        "count": 472,
+        "min_rank": 12,
+        "max_rank": 12,
+        "min_singular": 0.026658541032798855,
+        "max_singular": 0.10183101437903953,
+        "min_nonzero": 0.026658541032798855
+      },
+      "sealed": {
+        "count": 452,
+        "min_rank": 12,
+        "max_rank": 12,
+        "min_singular": 0.02665854103279885,
+        "max_singular": 0.10183101437903955,
+        "min_nonzero": 0.02665854103279885
+      }
+    },
+    {
+      "kind": "fourier",
+      "rho": 0.97,
+      "delay": 127,
+      "max_error": 4.7366213025873514e-18,
+      "teaching": {
+        "count": 472,
+        "min_rank": 12,
+        "max_rank": 12,
+        "min_singular": 0.003912511584534117,
+        "max_singular": 0.014945117324037721,
+        "min_nonzero": 0.003912511584534117
+      },
+      "sealed": {
+        "count": 452,
+        "min_rank": 12,
+        "max_rank": 12,
+        "min_singular": 0.003912511584534117,
+        "max_singular": 0.01494511732403772,
+        "min_nonzero": 0.003912511584534117
+      }
+    },
+    {
+      "kind": "repeated",
+      "rho": 1.0,
+      "delay": 0,
+      "max_error": 1.6653345369377348e-16,
+      "teaching": {
+        "count": 472,
+        "min_rank": 4,
+        "max_rank": 4,
+        "min_singular": 1.951561702213396e-34,
+        "max_singular": 1.8708286933869713,
+        "min_nonzero": 1.5811388300841898
+      },
+      "sealed": {
+        "count": 452,
+        "min_rank": 4,
+        "max_rank": 4,
+        "min_singular": 1.951561702213396e-34,
+        "max_singular": 1.8708286933869713,
+        "min_nonzero": 1.5811388300841898
+      }
+    },
+    {
+      "kind": "repeated",
+      "rho": 1.0,
+      "delay": 16,
+      "max_error": 1.6653345369377348e-16,
+      "teaching": {
+        "count": 472,
+        "min_rank": 4,
+        "max_rank": 4,
+        "min_singular": 1.951561702213396e-34,
+        "max_singular": 1.8708286933869713,
+        "min_nonzero": 1.5811388300841898
+      },
+      "sealed": {
+        "count": 452,
+        "min_rank": 4,
+        "max_rank": 4,
+        "min_singular": 1.951561702213396e-34,
+        "max_singular": 1.8708286933869713,
+        "min_nonzero": 1.5811388300841898
+      }
+    },
+    {
+      "kind": "repeated",
+      "rho": 1.0,
+      "delay": 64,
+      "max_error": 1.6653345369377348e-16,
+      "teaching": {
+        "count": 472,
+        "min_rank": 4,
+        "max_rank": 4,
+        "min_singular": 1.951561702213396e-34,
+        "max_singular": 1.8708286933869713,
+        "min_nonzero": 1.5811388300841898
+      },
+      "sealed": {
+        "count": 452,
+        "min_rank": 4,
+        "max_rank": 4,
+        "min_singular": 1.951561702213396e-34,
+        "max_singular": 1.8708286933869713,
+        "min_nonzero": 1.5811388300841898
+      }
+    },
+    {
+      "kind": "repeated",
+      "rho": 1.0,
+      "delay": 127,
+      "max_error": 1.6653345369377348e-16,
+      "teaching": {
+        "count": 472,
+        "min_rank": 4,
+        "max_rank": 4,
+        "min_singular": 1.951561702213396e-34,
+        "max_singular": 1.8708286933869713,
+        "min_nonzero": 1.5811388300841898
+      },
+      "sealed": {
+        "count": 452,
+        "min_rank": 4,
+        "max_rank": 4,
+        "min_singular": 1.951561702213396e-34,
+        "max_singular": 1.8708286933869713,
+        "min_nonzero": 1.5811388300841898
+      }
+    },
+    {
+      "kind": "repeated",
+      "rho": 0.97,
+      "delay": 0,
+      "max_error": 1.6653345369377348e-16,
+      "teaching": {
+        "count": 472,
+        "min_rank": 4,
+        "max_rank": 4,
+        "min_singular": 3.0342000141726656e-37,
+        "max_singular": 1.0669877755947963,
+        "min_nonzero": 0.396742016782503
+      },
+      "sealed": {
+        "count": 452,
+        "min_rank": 4,
+        "max_rank": 4,
+        "min_singular": 1.846270033905986e-37,
+        "max_singular": 1.0527443627118582,
+        "min_nonzero": 0.39904245312459297
+      }
+    },
+    {
+      "kind": "repeated",
+      "rho": 0.97,
+      "delay": 16,
+      "max_error": 1.249000902703301e-16,
+      "teaching": {
+        "count": 472,
+        "min_rank": 4,
+        "max_rank": 4,
+        "min_singular": 1.6164046936870933e-37,
+        "max_singular": 0.6554011393591274,
+        "min_nonzero": 0.2437002332908066
+      },
+      "sealed": {
+        "count": 452,
+        "min_rank": 4,
+        "max_rank": 4,
+        "min_singular": 7.982412063031235e-37,
+        "max_singular": 0.6466520709580055,
+        "min_nonzero": 0.2451132847184935
+      }
+    },
+    {
+      "kind": "repeated",
+      "rho": 0.97,
+      "delay": 64,
+      "max_error": 3.8163916471489756e-17,
+      "teaching": {
+        "count": 472,
+        "min_rank": 4,
+        "max_rank": 4,
+        "min_singular": 5.954860540330332e-38,
+        "max_singular": 0.15189743379473544,
+        "min_nonzero": 0.056480585444585445
+      },
+      "sealed": {
+        "count": 452,
+        "min_rank": 4,
+        "max_rank": 4,
+        "min_singular": 2.954879313442891e-38,
+        "max_singular": 0.14986972746586857,
+        "min_nonzero": 0.05680807783481156
+      }
+    },
+    {
+      "kind": "repeated",
+      "rho": 0.97,
+      "delay": 127,
+      "max_error": 6.071532165918825e-18,
+      "teaching": {
+        "count": 472,
+        "min_rank": 4,
+        "max_rank": 4,
+        "min_singular": 4.468168262603497e-39,
+        "max_singular": 0.022293060548651922,
+        "min_nonzero": 0.008289311278562838
+      },
+      "sealed": {
+        "count": 452,
+        "min_rank": 4,
+        "max_rank": 4,
+        "min_singular": 5.052955742614689e-39,
+        "max_singular": 0.02199546644956135,
+        "min_nonzero": 0.008337375340621967
+      }
+    }
+  ],
+  "capacity": {
+    "fourier": {
+      "6": {
+        "rank": 6,
+        "discarded": 0,
+        "max_abs_overlap": 3.253072791564718e-16,
+        "first_last_dot": 7.038531937459527e-17
+      },
+      "7": {
+        "rank": 6,
+        "discarded": 0,
+        "max_abs_overlap": 1.0000000000000002,
+        "first_last_dot": -1.0000000000000002
+      },
+      "12": {
+        "rank": 6,
+        "discarded": 0,
+        "max_abs_overlap": 1.0000000000000002,
+        "first_last_dot": -5.997340167425906e-16
+      },
+      "13": {
+        "rank": 6,
+        "discarded": 0,
+        "max_abs_overlap": 1.0000000000000002,
+        "first_last_dot": 1.0000000000000002
+      }
+    },
+    "repeated": {
+      "6": {
+        "rank": 2,
+        "discarded": 0,
+        "max_abs_overlap": 1.0000000000000002,
+        "first_last_dot": -1.0000000000000002
+      },
+      "7": {
+        "rank": 2,
+        "discarded": 0,
+        "max_abs_overlap": 1.0000000000000002,
+        "first_last_dot": -0.8090169943749477
+      },
+      "12": {
+        "rank": 2,
+        "discarded": 0,
+        "max_abs_overlap": 1.0000000000000002,
+        "first_last_dot": 0.8090169943749477
+      },
+      "13": {
+        "rank": 2,
+        "discarded": 0,
+        "max_abs_overlap": 1.0000000000000002,
+        "first_last_dot": 0.3090169943749478
+      }
+    },
+    "register": {
+      "6": {
+        "rank": 6,
+        "discarded": 0,
+        "max_abs_overlap": 0.0,
+        "first_last_dot": 0.0
+      },
+      "7": {
+        "rank": 6,
+        "discarded": 1,
+        "max_abs_overlap": 0.0,
+        "first_last_dot": 0.0
+      },
+      "12": {
+        "rank": 6,
+        "discarded": 6,
+        "max_abs_overlap": 0.0,
+        "first_last_dot": 0.0
+      },
+      "13": {
+        "rank": 6,
+        "discarded": 7,
+        "max_abs_overlap": 0.0,
+        "first_last_dot": 0.0
+      }
+    }
+  },
+  "basis_errors": {
+    "gram": 3.253072791564718e-16,
+    "signed_shift": 4.440892098500626e-16,
+    "write": 2.220446049250313e-16,
+    "anti_period_6": 6.106226635438361e-16,
+    "period_12": 1.2212453270876722e-15
+  },
+  "collision": {
+    "rho": 1.0,
+    "words": [
+      [
+        1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        1
+      ],
+      [
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        -1
+      ]
+    ],
+    "state_distances": {
+      "fourier": 8.365930304368628e-16,
+      "repeated": 1.2360679774997896,
+      "register": 2.0
+    }
+  },
+  "canonical_scalar_bound": {
+    "uniform_independent_bits": [
+      "A",
+      "C",
+      "D"
+    ],
+    "target_pattern": "ACD",
+    "threshold_order": [
+      0,
+      1,
+      2
+    ],
+    "orders_by_hits": {
+      "20": 6
+    },
+    "correct_bits": 20,
+    "total_bits": 24,
+    "accuracy": 0.8333333333333334,
+    "all_correct": 0.5,
+    "distances": {
+      "0": 4,
+      "1": 4
+    },
+    "predictions": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "words": [
+      {
+        "word": [
+          0,
+          0,
+          0
+        ],
+        "interval": 0,
+        "errors": 0
+      },
+      {
+        "word": [
+          0,
+          0,
+          1
+        ],
+        "interval": 0,
+        "errors": 1
+      },
+      {
+        "word": [
+          0,
+          1,
+          0
+        ],
+        "interval": 0,
+        "errors": 1
+      },
+      {
+        "word": [
+          0,
+          1,
+          1
+        ],
+        "interval": 3,
+        "errors": 1
+      },
+      {
+        "word": [
+          1,
+          0,
+          0
+        ],
+        "interval": 1,
+        "errors": 0
+      },
+      {
+        "word": [
+          1,
+          0,
+          1
+        ],
+        "interval": 1,
+        "errors": 1
+      },
+      {
+        "word": [
+          1,
+          1,
+          0
+        ],
+        "interval": 2,
+        "errors": 0
+      },
+      {
+        "word": [
+          1,
+          1,
+          1
+        ],
+        "interval": 3,
+        "errors": 0
+      }
+    ]
+  },
+  "raw_scalar_bound": {
+    "uniform_independent_bits": [
+      "A",
+      "C",
+      "D"
+    ],
+    "target_pattern": "AACD",
+    "threshold_order": [
+      2,
+      0,
+      1,
+      3
+    ],
+    "orders_by_hits": {
+      "26": 12,
+      "27": 8,
+      "28": 4
+    },
+    "correct_bits": 28,
+    "total_bits": 32,
+    "accuracy": 0.875,
+    "all_correct": 0.5,
+    "distances": {
+      "0": 4,
+      "1": 4
+    },
+    "predictions": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "words": [
+      {
+        "word": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "interval": 0,
+        "errors": 0
+      },
+      {
+        "word": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "interval": 0,
+        "errors": 1
+      },
+      {
+        "word": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "interval": 1,
+        "errors": 0
+      },
+      {
+        "word": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "interval": 1,
+        "errors": 1
+      },
+      {
+        "word": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "interval": 3,
+        "errors": 1
+      },
+      {
+        "word": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "interval": 4,
+        "errors": 1
+      },
+      {
+        "word": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "interval": 3,
+        "errors": 0
+      },
+      {
+        "word": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "interval": 4,
+        "errors": 0
+      }
+    ]
+  },
+  "four_independent_scalar_bound": {
+    "uniform_independent_bits": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "target_pattern": "ABCD",
+    "threshold_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "orders_by_hits": {
+      "51": 24
+    },
+    "correct_bits": 51,
+    "total_bits": 64,
+    "accuracy": 0.796875,
+    "all_correct": 0.3125,
+    "distances": {
+      "0": 5,
+      "1": 9,
+      "2": 2
+    },
+    "predictions": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "words": [
+      {
+        "word": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "interval": 0,
+        "errors": 0
+      },
+      {
+        "word": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "interval": 0,
+        "errors": 1
+      },
+      {
+        "word": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "interval": 0,
+        "errors": 1
+      },
+      {
+        "word": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "interval": 0,
+        "errors": 2
+      },
+      {
+        "word": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "interval": 0,
+        "errors": 1
+      },
+      {
+        "word": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "interval": 0,
+        "errors": 2
+      },
+      {
+        "word": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "interval": 3,
+        "errors": 1
+      },
+      {
+        "word": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "interval": 4,
+        "errors": 1
+      },
+      {
+        "word": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "interval": 1,
+        "errors": 0
+      },
+      {
+        "word": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "interval": 1,
+        "errors": 1
+      },
+      {
+        "word": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "interval": 1,
+        "errors": 1
+      },
+      {
+        "word": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "interval": 4,
+        "errors": 1
+      },
+      {
+        "word": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "interval": 2,
+        "errors": 0
+      },
+      {
+        "word": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "interval": 2,
+        "errors": 1
+      },
+      {
+        "word": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "interval": 3,
+        "errors": 0
+      },
+      {
+        "word": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "interval": 4,
+        "errors": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+
+\section{Identifying the missing resource}
+\label{sec:ident}
+
+\subsection{A controlled history and its queries}
+\label{sec:queries}
+
+An observation consists of 56 legal placements. The first stone of each four-ply block in the first 48 plies is a public event. Its column selects the left or right region, and its row encodes a sign. The stone two plies later has the same color and region and the opposite sign. Exchanging these two placements flips exactly one event. Each region receives six events. The last eight plies complete the observation without adding events. The generator verifies legality, absence of captures, equal terminal positions and identical legal masks within each group of four histories, which we call a quartet.
+
+Figure~\ref{fig:quartet} traces one such quartet. The two exchanges leave the set of legal actions unchanged, so an action mask alone cannot identify the target.
+\JournalFigure{quartet}{\BoardCaption}{quartet}
+
+\begin{table}[htbp]
+\caption{Query families. Each key is public. $L_i,R_i\in\{-1,1\}$ denote the signs at local visit $i$. A product of $+1$ means agreement. The low key bit selects the order of the regions before encoding. The learner receives only binary action feedback about the target.}
+\label{tab:keys}
+\centering
+\begin{tabular}{@{}ccclll@{}}
+\toprule
+Key & Bits & Canonical $(x,y)$ & Combination & Opposite & Hybrid \\
+\midrule
+A & 00 & $(L,R)$ & $L_2$ & $L_2$ & $L_2$ \\
+B & 01 & $(R,L)$ & $R_2$ & $R_2$ & $R_2$ \\
+C & 10 & $(L,R)$ & $L_5R_3$ & $-L_2$ & $-L_2$ \\
+D & 11 & $(R,L)$ & $L_1R_6$ & $-R_2$ & $L_1R_6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each quartet varies two signs independently. For a singleton query, one sign controls the answer and the other is irrelevant. For a product, flipping either sign reverses the answer. For each axis we score the fraction of pairs on which \emph{both} predictions are correct. We also report the stricter fraction of quartets with four correct predictions. A predictor restricted to the terminal board and the key has at most 50\% accuracy on a balanced quartet.
+
+Table~\ref{tab:keys} defines three families. The old keys A and B share the rule $x_2$ after canonicalization. In the hybrid family, C asks for $-x_2$ and D asks for $x_6y_1$. Among the first 48 plies, assign only the first placement of each four-ply block a sign of $+1$ for rows 5 through 9 and $-1$ otherwise. Collect the six event signs per region in chronological order in $L$ for columns 0 through 4 and $R$ for the rest. For the second key bit zero use $(x,y)=(L,R)$ and for one use $(R,L)$. A and B thus test one canonical rule. All decisions can use the same canonical input. The key changes which function of the input is required.
+
+\subsection{A finite orthogonal code}
+\label{sec:code}
+
+For each region we use a six-dimensional state consisting of three planar rotations. Let $R_\phi$ denote a rotation by $\phi$, $e=(1,0,1,0,1,0)^\top/\sqrt{3}$ and
+\begin{equation}
+ Q_\theta=\operatorname{diag}_{j=0}^2 R_{(2j+1)\pi/6+\theta}.
+ \label{eq:code}
+\end{equation}
+An event of sign $b$ advances its region by $h\leftarrow\rho Q_\theta h+eb$ from an initially zero state. At other plies that region uses $h\leftarrow\rho h$. Each region has its own learned scalar offset $\theta$. The default is $\rho=1$. We call this collection of cyclic rotations a ring. Its two regions together occupy 12 real coordinates.
+
+\begin{proposition}[Six recoverable writes]
+\label{prop:memory}
+At $\theta=0$ and $\rho=1$, the matrix $F=[Q_0^5e,\ldots,Q_0e,e]$ is orthogonal. After six local events, $F^\top h$ returns their signs in order. With seven events, distinct binary histories can coincide.
+\end{proposition}
+\begin{proof}
+The inner product of columns separated by $k$ equals $\frac13\sum_{j=0}^2\cos(k(2j+1)\pi/6)$. This is the mean of the $k$th powers of all six roots of $z^6=-1$. It is one at zero and vanishes for $1\leq k\leq5$, so applying $F^\top$ decodes all six columns. The seventh write changes this property. Since $Q_0^6=-I$, the two endpoints contribute $e(b_7-b_1)$. Changing both equal endpoints from $+1$ to $-1$ leaves the state unchanged.
+\end{proof}
+
+We keep $F^\top$ fixed for synthesis during training. At unit retention, each transition stays orthogonal as $\theta$ changes, even if the columns for different writes lose orthogonality. Recording their singular values distinguishes these properties. A silent delay cannot degrade the default state because the model advances its rotation only at local events.
+
+\subsection{How many scores are needed?}
+\label{sec:bound}
+
+Suppose a learner can use any real score $s(u)$ on a canonical history $u$. It can choose an offset $b_c$ and orientation $p_c\in\{-1,+1\}$ per key $c$ and predicts positive if $p_c(s(u)+b_c)>0$. This class contains the single-ring sign control. We evaluate A and D on the \emph{same} canonical inputs. After multiplying each prediction and target by its orientation, both predicted positive sets are upper half-lines in $s$, so one contains the other. This remains true at ties, where a half-line can be open or closed.
+
+\begin{proposition}[Retention versus pair accuracy]
+\label{prop:nesting}
+Consider balanced D quartets varying $x_6$ and $y_1$, with all other coordinates fixed within each quartet. Write $e_A$ for the A error rate on those inputs and $S_D^{(j)}$ for D pair accuracy on axis $j$. Let $q$ be the fraction of quartets whose oriented A target does not force a particular oriented D prediction when A is correct. For either axis,
+\begin{equation}
+ S_D^{(j)}\leq \min\{1,q+2e_A\}.
+ \label{eq:bound}
+\end{equation}
+If $x_2$ is balanced across quartets, we can take $q=1/2$.
+\end{proposition}
+\begin{proof}
+If the oriented A-positive set lies inside the D-positive set, a correct positive A forces a positive D. For the reverse inclusion, a correct negative A forces a negative D. Choose either implication if the sets coincide. On each forcing quartet the A target is constant while the two D targets in each pair differ. Every wholly correct D pair there consumes at least one A error. For a given axis the pairs are disjoint. Among $n$ quartets, at most $2nq$ pairs lie outside the forcing set and at most $4ne_A$ others can be wholly correct. Dividing by $2n$ proves the result.
+\end{proof}
+
+With 95\% A accuracy on a balanced common population, D pair accuracy cannot exceed 60\%. This falls below our 80\% criterion. The coefficient two is attainable by an unrestricted score on a balanced population. On a forcing quartet, each corrected D point that disagrees with the forced sign can cost exactly one A error (\ref{app:math}). Our ordinary A and D exams draw separate panels, so we also perform a common-input check.
+
+\begin{corollary}[Sufficiency of one encoded history]
+\label{cor:two}
+At the initial code, a single state shared across keys with two scores suffices for all hybrid queries. One score with arbitrary per-key signs and thresholds cannot solve them exactly on the full binary support.
+\end{corollary}
+\begin{proof}
+Read $s_0=x_2$ for A and B, reverse it for C, and read $s_1=x_6y_1$ for D. The product is available from the two synthesized regions. Necessity follows from Proposition~\ref{prop:nesting} with $e_A=0$ and $q=1/2$.
+\end{proof}
+
+An 80\% D pair score on the balanced common population requires A accuracy at most 85\%. Thus if A starts above 90\%, retaining it within five points is incompatible with this score. This implication does not apply across unmatched exams. The attainable point $e_A=0$, $S_D^{(j)}=1/2$ already lies in the bilinear family. For $a=x_2$, $b=x_6y_1$, use $s=a+b/2$ with thresholds zero for A and $-1$ for D. The D pairs succeed exactly where $a=-1$. The learned sign control can do worse than this optimum.
+
+\paragraph{A criterion for exact sharing}
+On a finite set a family of binary targets admits one unconstrained score with signs and biases exactly when their positive sets can be nested after optional complementation. Necessity follows from the upper sets above. For sufficiency order the sets by inclusion and score each point by the number of sets containing it. The $k$th of $m$ increasing sets is obtained by thresholding above $m-k+1/2$. Negative orientations invert the resulting predictions without ties. Two independent balanced targets realize all four sign combinations and cannot be nested in either orientation. Thus the opposite, hybrid and combination families require respectively one, two and three scores when each key selects one score. Without sign changes even a nonconstant target and its complement cannot share. Three scores then suffice for the hybrid family. These statements assume access to all binary histories and exclude a query-dependent encoder.
+
+\begin{proposition}[Exact pair frontier]\label{prop:stairs}
+Let independent uniform $x\in\{-1,1\}^p$ and $y\in\{-1,1\}^m$ carry targets $x_i$ and $x_j y_1$, $i\ne j$, $p\ge2$, $m\ge1$. Use a single score, affine in $x$ for each fixed $y$, with a sign and bias per query. For $M=2^m$ and either product axis $t$,
+\begin{equation}
+ S_D^{(t)}\le \frac12+\frac{\min\{M,\lfloor4M e_A\rfloor\}}{2M}.
+ \label{eq:stairs}
+\end{equation}
+For any error budget $0\le\varepsilon\le1$, the right side evaluated at $\varepsilon$ is attainable on both axes simultaneously with $e_A\le\varepsilon$ using only singletons and cross-region products.
+\end{proposition}
+
+Within each quartet the two inputs with conflicting oriented targets have a score difference independent of the other $p-2$ coordinates of $x$. Changing their order on a $y$ slice therefore costs at least $2^{p-2}$ old errors. \ref{app:stairs} gives the counting proof, a construction and a counterexample without affinity. For our 48 features the bound is $1/2+\min\{64,\lfloor256e_A\rfloor\}/128$. With at least 95\% A accuracy, the best D pair score is $1216/2048=59.375\%$. To reach 80\% on D requires at least 624 A errors in 4,096 inputs, leaving at most 84.765625\% A accuracy. The complete dictionary realizes all 65 levels in integer arithmetic. These are optima under an error budget on a common uniform cube. A finite exam can have different proportions.
+
+\subsection{When private recurrent states can be removed}
+Let $u,z$ be the two six-vectors decoded with zero offsets. Each includes the attenuation of its own writes. At the same retention and event ages the two outputs of private ring $i$ are $A_i u,B_i z$, with $A_i=F^\top F_{\theta_{ix}}$, $B_i=F^\top F_{\theta_{iy}}$ and $F_\theta=[Q_\theta^5e,\ldots,e]$. Indeed $F^\top F=I$ makes $u$ the vector of age-weighted signs. Here each private map acts on the local coordinates after any age weighting, which must be the same across branches.
+
+\begin{proposition}[Exact readout transformation]\label{prop:fold}
+For six writes per region, common retention and unrestricted linear and cross-region bilinear coefficients, any fixed collection of private rings has a single shared zero-offset realization with identical scores. For fixed downstream routing, signs and biases, equality of the two function classes holds when the private offsets can be freely chosen, including zero.
+\end{proposition}
+\begin{proof}
+For coefficients $a_i,d_i,W_i$ write the private score as
+\begin{align}
+s_i&=a_i^\top A_i u+d_i^\top B_i z+u^\top A_i^\top W_i B_i z \nonumber\\
+&=(A_i^\top a_i)^\top u+(B_i^\top d_i)^\top z+
+u^\top (A_i^\top W_i B_i) z .\label{eq:fold}
+\end{align}
+The transformed coefficients have the original shapes $6,6,6\times6$. No inverse of a private map is needed. Equal scores survive any fixed downstream mixing. For the reverse inclusion, choose zero offsets in every private ring and copy each shared readout. This choice need not be available at prescribed private angles. For example, at $\theta=\pi/6$ the three angles are $\pi/3,2\pi/3,\pi$. The six columns span five dimensions and sum to zero, so opposite constant words coincide. A shared zero-offset encoder separates them.
+\end{proof}
+For real linear maps a factorization $M_i=T_i M_0$ exists exactly when $\ker M_0\subseteq\ker M_i$. Necessity follows by applying both sides to a null vector. For sufficiency set $T_i(M_0 b)=M_i b$ on the image of $M_0$. The inclusion makes this well defined, and a basis extension gives a linear map on the remaining space. A restricted feature dictionary might fail to contain the transformed coefficients. Even when it does, coordinatewise sparsity, gradient trajectories and storage costs can change.
+
+\subsection{Which seventh write requires more state?}
+\label{sec:rank}
+Consider one region, unit retention and $n$ independent fair bits $b_i\in\{-1,1\}$. A decoder sees only the final state. The query arrives after encoding. For $n=7$, $F^\top h_0=(b_2,\ldots,b_6,b_7-b_1)^\top$. The first bit is known when the endpoints differ. When they agree, either value is equally likely. Hence the optimal accuracy of any decoder for this bit is $3/4$ at this specific angle. Appending $\sum_i b_i$ gives the sum of the endpoints after subtracting the interior bits. Taking half the difference between this sum and $b_7-b_1$ recovers $b_1$.
+
+A different six-dimensional encoder suffices for the first bit alone. At $\theta=\pi/8$, $F_\theta$ is nonsingular. In complex coordinates its rows are nonzero multiples of Vandermonde rows at six distinct conjugate eigenvalues. The characteristic polynomial gives $Q_\theta^6=(\operatorname{tr}Q_\theta)Q_\theta^5+$ terms of degree at most four. Since $\operatorname{tr}Q_\theta=-4\sin\theta$, we have
+\begin{equation}
+ -(F_\theta^{-1}h_\theta)_1=4\sin\theta\,b_1-b_2.
+\end{equation}
+The signed margin is at least $4\sin(\pi/8)-1>0.5307$. This construction succeeds on all 128 words. It says nothing about learning this angle from zero.
+
+\begin{proposition}[Late position queries]\label{prop:rank}
+For a common linear encoder $h=Mb\in\R^d$ and one affine readout per position, exact recovery of every position on every word requires $d\ge n$. A length-$n$ register attains equality.
+\end{proposition}
+\begin{proof}
+Stack the scores as $Rb+c$ with $R=WM$. On a finite domain, shifting each bias slightly downward resolves ties assigned to the negative class without changing any correct positive. Use $c$ for these perturbed biases. Minimizing the signed logit over the other bits and both values of $b_i$ gives
+\[
+ R_{ii}>\sum_{j\ne i}|R_{ij}|+|c_i|.
+\]
+If $Rv=0$ with $v\ne0$, a coordinate of largest magnitude violates its row inequality. Thus $n=\operatorname{rank} R\le d$. A shift register exposes each bit to its corresponding coordinate readout.
+\end{proof}
+
+\begin{corollary}[Arbitrary encoders with affine queries]\label{cor:affine}
+The same dimension bound holds for any common state $h(b)\in\R^d$ if the $n$ queries are affine in that state.
+\end{corollary}
+\begin{proof}
+Stack the logits as $Wh(b)+c$ and remove ties as above. If the rows of $W$ are dependent, some nonzero $v$ satisfies $v^\top W=0$. Then $v^\top(Wh(b)+c)=v^\top c$ is constant. Choose one word whose bits agree with the signs of the nonzero entries of $v$ and another whose bits disagree everywhere on that support. Exact answers make the weighted sum strictly positive on the first word and strictly negative on the second, a contradiction. Thus $W$ has row rank $n$ and $d\ge n$.
+\end{proof}
+The argument covers a nonlinear recurrent encoder such as the six-unit GRU studied below. The exact rank condition alone does not explain the size of a training error. With nonlinear query features the rank argument applies to the common feature vector supplied to the affine heads. It need not lower-bound the underlying recurrent state. Approximate recovery, cue-dependent encoding and reading back the raw sequence are outside the exact result. One can encode finite binary words injectively in a single real number at sufficient precision. Orthogonality alone gives no compression guarantee.
+
+For approximate decoding, the number of attainable strict sign patterns from $n$ affine scores in $d$ dimensions is at most $R(n,d)=\sum_{j=0}^{\min(d,n)}\binom{n}{j}$ \citep[Proposition 2.4]{stanley2007arrangements}. After tie removal a small perturbation into general position preserves every prediction on the finite set. Each absent pattern forces at least one wrong bit on its word. Thus on uniform words
+\[
+ P(\text{all positions correct})\le R(n,d)/2^n,\qquad
+ \text{mean bit accuracy}\le 1-\frac{1-R(n,d)/2^n}{n}.
+\]
+For $n=12,d=6$, the 2,510-region bound gives 61.28\% on whole words and 96.77\% on individual bits. These are upper bounds, with no claim that a given recurrent encoder attains either.
+
+Two fixed rings at offsets $\pm\pi/12$, driven by $e/\sqrt{2}$ each, supply a useful positive control. Their combined spectrum contains all twelve roots of $z^{12}=-1$ with equal input energy. The same geometric sum as in Proposition~\ref{prop:memory} gives orthonormal write columns for $n\le12$. With zero initial affine weights, equal bias steps and plain gradient updates, every logit update depends only on pairwise state inner products and residuals. Induction gives identical predictions for this code and an $n$-register. Elementwise shrinkage would invalidate that inference.

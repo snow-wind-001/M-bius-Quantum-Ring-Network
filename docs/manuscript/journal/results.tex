@@ -1,0 +1,90 @@
+\section{Decisions and memory in the trained learners}
+\label{sec:results}
+
+\subsection{Common inputs and independent exams}
+With one score, the final hybrid sign control in cohort III makes no A errors and gets no D pairs right on either axis of the common cube. To change the query we keep the canonical signs and ages unchanged, without applying another region swap. Across all 2,656 eligible checkpoints with a D product and a common A/D route, all 5,312 axis checks satisfy both Equations~\eqref{eq:bound} and~\eqref{eq:stairs}. We give the filters and the separate cohort-IV audit in \ref{app:inspect}. The imperfect match to the envelope is expected. It bounds the best attainable answer, while a gradient path can converge elsewhere. On the original finite D panels $q$ ranges from 0.3125 to 0.8125 (\ref{app:math}).
+
+Figure~\ref{fig:bound} also compares the deployed model with a diagnostic that freezes the base encoder and refits a single linear readout on the 128 initial labels. At each checkpoint we solve $(X^\top X+10^{-9}I)\beta=X^\top y$ on the 12 decoded singleton coordinates only. On each of the 16 historical hybrid streams we replayed five archived policies and fitted 11 additional policies. We fitted the same 16 policies on each of the 32 fresh streams. We evaluated 33 checkpoints per path, or 65 for Fixed, extra. Across these fits, the resulting A/B exam accuracy is 100\% at every checkpoint. This offline diagnostic has privileged access to the full prior sample. It never updates a deployed learner. Loss of access through the current readout can account for the old errors on these exams.
+
+\JournalFigure{bound}{\BoundCaption}{bound}
+
+\subsection{Rewriting a fit and training from scratch}
+We replayed 544 historical fits and checked the unit-retention conditions over all $2^{12}$ words, four keys and 33 checkpoints. Among 464 private fits (15,312 snapshots), Equation~\eqref{eq:fold} gave 250,871,808 paired logits. Median, 95th percentile, 99th percentile and maximum absolute discrepancies were respectively $3.33\times10^{-16}$, $1.11\times10^{-15}$, $1.44\times10^{-15}$ and $4.22\times10^{-15}$. No decision changed. All 401,408 original scores within $10^{-12}$ of zero were exact ties. Across 35,252 allocated readouts, coefficients with magnitude above $10^{-12}$ increased from 184,094 to 430,252. Exact equality of the function can thus carry a sparsity cost.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Cohort IV. Each row uses 32 paired streams. The first three numeric columns count passes after the first update and jointly. Old is the mean of each stream's minimum A/B accuracy. Online measures the common 512 predictions. Constant replaces only the first C and D windows by $+1$ offline. Params and Terms are means of continuous parameters and scalar responses per stream, respectively (\ref{app:compute}).}
+\label{tab:rep}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Policy & C & D & Joint & Old (\%) & Online (\%) & Constant (\%) & Labels & Params & Terms\\
+\midrule
+Growth & 5&19&5&63.50&77.06&78.62&1152&119.6&4888\\
+Sign &29&0&0&63.84&85.16&86.16&1152&54&3553\\
+Both &32&32&32&100&95.31&96.88&1152&104&5688\\
+Shared &32&32&32&100&95.31&96.88&1152&102&5688\\
+Uncoupled &32&32&32&100&95.31&96.88&1152&104&4791\\
+Shared, uncoupled &32&32&32&100&95.31&96.88&1152&102&4791\\
+Fixed &10&32&32&100&94.35&95.92&640&154&2690\\
+Fixed, extra &11&31&32&100&94.38&95.95&1152&154&5405\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The trained shared and private models with both operations tied on the observed endpoints in Table~\ref{tab:rep}, with or without score mixing. Reversal served C and a new function served D in all 32 original combined fits. Relative to growth alone, the mean online difference was 18.26 percentage points $[15.26,20.90]$, with 21.44 points on C-first and 15.08 on D-first streams. The corresponding gains over sign only and fixed routes were 10.15 $[9.23,11.19]$ and 0.96 $[0.74,1.17]$ points. Both got 15,616 of 16,384 common predictions correct and Fixed got 15,459. This amounts to 4.91 more correct answers per stream for 512 extra monitoring labels and $5688/2689.5=2.11$ times the response evaluations. Both saved 50 continuous parameters. Fixed used prior knowledge of the route allocation. Spending the saved labels on extra tutoring gave Fixed 512/512 correct extra predictions per stream and raised its common total by five to 15,464.
+
+\paragraph{Where the errors occur}
+Each combined learner scored 0/16 on the first C window, 8/16 on the first D window and 480/480 thereafter. The fixed control first passed C after 16, 32 or 48 C labels in 10, 20 and 2 streams respectively. Both models passed both new keys before return and at the end in every stream. Growth alone reused the incumbent at 27 first C decisions and 13 first D decisions. At return it passed C in five and D in 19 streams. At the end these counts rose to 10 and 32. Sign alone passed D within 64 labels on eight streams but lost all eight before return. These comparisons distinguish delayed acquisition, failed retention and a restriction on simultaneous expression.
+
+\paragraph{Admission and cost}
+Keeping one, two or four distinct quartets per monitoring panel yielded 27, 31 and 32 combined successes, versus 10, 7 and 5 for growth only. We tiled the retained rows to 16 examples per panel to keep forward counts fixed. The label budgets were 768, 896 and 1,152. Delaying the only comparison until window two or four, with continued incumbent training, gave 6 and 0 combined successes and 2 and 0 growth successes. Neither increasing monitoring nor waiting longer is uniformly helpful. A rejected alternative leaves the updated incumbent in use.
+
+The combined policy discarded 384 infeasible proposals before taking steps. Of 1,360 feasible attempts including copies, all were accepted numerically, 162 triggered projection and 92 required halving. None of the 1,024 published updates required either. Growth alone accepted 1,208/1,209 attempts. Its 1,024 published updates included 312 projections and 260 steps with halving. The mean sums of published Euclidean step lengths per stream were 1.066 for both operations, 3.929 for growth, 2.847 for sign and 2.936 for fixed routes. These lengths exclude discrete changes. A numerical acceptance need not win admission.
+
+\input{journal/interventions}
+
+\subsection{What the teaching design gives away}
+\label{sec:contrast}
+
+We tested whether the balanced quartets alone explain the rapid acquisition. Consider a dictionary of 12 signed coordinates and 36 cross-region products. On the first quartet of a new key, select the first feature $z$ with $|\sum_{i=1}^4 z_i y_i|/4=1$, considering singletons first. Store the feature index and correlation sign. For an unfamiliar key, predict using the canonical rule learned on A and B.
+
+\begin{proposition}[Identification from a quartet]
+\label{prop:dictionary}
+If a balanced quartet varies one coordinate in each region independently, other signs are constant, and the target is one of the two varied coordinates or their product up to sign, this procedure recovers the target on the entire binary domain.
+\end{proposition}
+\begin{proof}
+Write $a,b$ for the varied signs. Over the four rows the vectors $1,a,b,ab$ are mutually orthogonal. If the label is $\pm a$ or $\pm b$, exactly one singleton has absolute correlation one. If it is $\pm ab$, every singleton has zero correlation. All cross-region products except the target then reduce to a constant or a multiple of $a$ or $b$, leaving exactly one matching product.
+\end{proof}
+
+We implemented this rule as a post-hoc diagnostic. It commits all 16 predictions before using the first four labels of a new key. It matches $488/512$ on every hybrid stream and $480/512$ on every opposite stream, retaining perfect final accuracy on all four keys. The rule exploits a specified feature family and knowledge of which examples form a quartet. It needs neither structural monitoring nor gradient updates. These observations explain why nearly immediate success can coexist with limited evidence for general sequence learning.
+
+The ordering of the dictionary matters. Suppose the target is $a$ and a nuisance sign $z$ remains constant within the quartet. Then $az$ has unit absolute correlation too. A rule that considers products first can select the wrong feature, and a gradient update can retain both. Conversely, when the target is $ab$, the balanced interventions cancel every spurious column. This asymmetry predicts that a product can be easier to learn than a singleton. The one-window probes in \ref{sec:probes} exhibit exactly this pattern.
+
+If the varying axes are known, the six rules $\pm a,\pm b,\pm ab$ have minimum Hamming distance two on the four intervention cells. Any three distinct cells still separate them. Two binary labels cannot identify six rules in the worst case. This is an information statement for a closed dictionary. Neither claim gives a universal sample complexity for unknown axes. The four-label learner also matched the combined controller on all 32 cohort-IV streams. Substituting a constant positive answer only on the two cold windows gives both methods $496/512$ instead of $488/512$. This rescoring leaves the fitted models untouched and relies on action-independent teaching.
+
+\paragraph{A control without quartet boundaries}
+On the same cohort-IV streams we also kept a vector of accumulated signed feature sums $\sum_i y_i\phi_i$ for A/B jointly and one each for C and D. We used the feature with largest absolute sum and its sign, breaking ties in dictionary order. An unseen key uses the old rule until the first 16 labels arrive. This control receives 640 labels, no monitor panels and no group boundaries. Its common hits were 15,616, 15,634, 15,595 and 15,605 in the four schedules. It met the behavioral acquisition and retention criteria on all streams. It has no anchor constraint. The public dictionary and task identity thus support a much simpler solution even when grouping defeats dynamic selection.
+
+\paragraph{An independent test of the features}
+We generated paired binary streams from seeds 21001--21032 with the exact zero-offset coordinates. Each stream randomly assigns a signed singleton and a signed product to C and D on the same two varied axes. A/B use a different pair of axes. For each pair we withhold 128 of 1,024 ten-bit nuisance contexts for testing all four cells. Training never uses those contexts with that pair. We hold the three routes fixed and spend 128 prior and 512 teaching labels, without replay or monitors. For each C and D phase we compare complete quartets, a split of identical rows across windows, and independent draws with replacement from allowed contexts. All windows are shuffled. The models receive no group identifiers.
+
+\JournalFigure{teaching}{\TeachingCaption}{teaching}
+
+After 16 product labels, the mean lower of the two pair scores was 100\%, 87.38\% and 84.77\% respectively (Figure~\ref{fig:teaching}). The paired complete-minus-split difference was 12.62 points $[8.75,17.09]$ and complete-minus-independent 15.23 $[12.02,18.57]$ using 10,000 stratified draws. The 80\% criterion held on 32, 26 and 23 streams. All reached it by 32 labels. A running signed correlation rule on the full dictionary, with no quartet boundaries, scored 100\% at the first update in every schedule. Thus the split changes the gradient learner's use of the information, even where enough information remains to identify the rule.
+
+With fixed coordinates, deleting the queried product leaves an affine score on its quartet. Correctly answering both pairs along one axis would require opposite slopes on that axis at the two values of the other bit. Hence at most half the pairs can succeed along either axis. The observed first-window scores after deletion were 0\%, 3.47\% and 4.96\%. With only singletons the scores were 0\%, 1.70\% and 0.83\%. A width-16 ReLU network on the raw signs achieved 13.07\%, 4.15\% and 5.22\%. None of these three controls passed within 64 labels. Keeping six products chosen by a random bijection containing the target versus cyclically shifting its second indices gave advantages of 100, 98.08 and 97.45 points. This rule-informed ablation controls width. Its interpretation requires the frozen basis. A learned change of basis could move the target to other columns.
+
+\subsection{Learning past the six-write limit}
+We generated single-region streams with 6, 7, 8 or 12 actual writes and either a fixed first-bit query or an independent uniform position disclosed at the end. Each of 32 paired seeds (22001--22032) supplies 512 labels per length and regime in batches of 16. States reset for each word. The eight encoders see the same labeled examples within a stream. We evaluate every binary word, including words seen in training, and every allowed query. This measures recovery over finite support. Figure~\ref{fig:capacity} reports all 2,048 fits. We treat logits of magnitude at most $10^{-12}$ as zero in this diagnostic.
+
+\JournalFigure{capacity}{\CapacityCaption}{capacity}
+
+For seven writes and the first query, the fixed initial ring achieved 75\%, and learning the angle from zero achieved 75.024\%. The maximum absolute fitted offset was 0.0211 radians after rounding upward. With the analytic $\pi/8$ offset and a learned head, mean accuracy was 99.951\% and 31/32 fits were perfect. The extra scalar and two rings each achieved 100\%. The existence of a good offset did not make it easy to learn.
+
+For seven late queries, the fixed initial ring gave 92.86\% mean and 75.00\% worst-position accuracy. The $\pi/8$ ring gave 95.67\% and 89.26\%, the additional sum coordinate 99.31\% and 96.07\%, and the six-place register 92.86\% and 50.00\%. The six-unit gated recurrent unit gave 60.81\% and 49.90\% with one optimizer setting. This nonlinear comparison matches labels only. Across all lengths the two-ring and length-matched register controls agreed on 131,072 pre-update predictions (maximum logit difference $2.89\times10^{-15}$). Both gave 100\% for seven late queries. At twelve, mean accuracy reached 99.88\% and the worst position averaged 98.91\%, but only two of 32 fits were exact. For each fitted model we also asked how many words it recovered at every position simultaneously. Both twelve-coordinate controls recovered 98.58\% of words on average at length twelve. The six-dimensional $\pi/8$ encoder recovered 5.43\% (\ref{app:word}). High per-position accuracy, high whole-word accuracy and a perfect fit are distinct outcomes.
+
+\subsection{Do the protected examples cover the old decisions?}
+\label{sec:conflict}
+\JournalFigure{cube}{\CubeCaption}{cube}
+
+On the opposite task of cohort II, current normals protected the 16 stored floors after all 512 adaptation updates. Yet 296 checkpoints violated a full-domain floor and 239 made at least one old error. Fourteen streams first crossed a floor on update one and two on update two. The mean worst old accuracy was 68.19\% over the cube and 64.94\% on independent exams. The unprotected variant violated stored floors on 294 updates. A finite check alone kept perfect old decisions despite 129 full-domain slack violations, with final C/D quartet accuracy of only 2.05\%. Figure~\ref{fig:cube} distinguishes lost margin from actual error. With compatible routes and reversal on cohort III hybrid streams, the combined model retained every old decision across the cube without projecting a published step. We give the exact minimum over the domain and compare additional anchors in \ref{app:cover}.

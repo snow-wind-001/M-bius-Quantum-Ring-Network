@@ -1,0 +1,87 @@
+\subsection{From a stored decision to a constrained update}
+\label{sec:derivation}
+
+\paragraph{Differentiating the score}
+For a fixed key and route, let $\kappa_i$ denote the coefficient of $s_i$ in Equation~\eqref{eq:link}. Reshape the last 36 entries of the readout vector $\beta_i$ into $W_i$ in row order, with the remaining entries denoted by $a_i,d_i$. For one active branch, suppress its index on $v,w$. Then
+\begin{align}
+ s_i&=a_i^\top v+d_i^\top w+v^\top W_i w, \nonumber\\
+ \nabla_v s_i&=a_i+W_iw,\qquad
+ \nabla_w s_i=d_i+W_i^\top v,\qquad
+ \nabla_{\beta_i}f_c=p_c\kappa_i\phi(v,w).
+ \label{eq:adjoints}
+\end{align}
+Each rotation has a common generator $J=\operatorname{diag}(J_2,J_2,J_2)$ with
+$J_2=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$. Since $JQ_\theta=Q_\theta J$, the $6-t$ terms in the derivative of $Q_\theta^{6-t}$ coincide. For the first region of a memory with index $k$,
+\begin{align}
+ v'_k&= F^\top\sum_{t=1}^6 (6-t)\rho^{a_t}b_t\,JQ_{\theta_{kx}}^{6-t}e, \nonumber\\
+ \partial_{\theta_{kx}}m &=y\,p_c\sum_{i:\,\mu(i)=k}
+             \kappa_i(a_i+W_iw_k)^\top v'_k .
+ \label{eq:transport}
+\end{align}
+Here $y$ is the target label. We use $\mu(i)=i$ with private recurrence and $\mu(i)=0$ with shared recurrence. The second region uses $d_i+W_i^\top v_k$ and $w'_k$. The bias derivative is $y p_c$ for the active key and zero for the other keys. These expressions propagate a constraint on the current action through the product and the rotation to the original write. The most recent write has zero direct angle sensitivity. Opposite paths through a shared angle can cancel.
+
+\paragraph{Proposing a finite change}
+With $r=f-y$ the clipped residual is the derivative of $H_2(r)=r^2/2$ for $|r|\leq 2$ and $2|r|-2$ otherwise. Average its gradients over the batch. For a readout block write $z_i=\beta_i-\eta_\beta\nabla_{\beta_i}\overline H_2$. Minimizing the local penalized objective gives
+\begin{equation}
+ \widetilde\beta_i
+ =\mathop{\rm argmin}_u\Big\{\tfrac12\|u-z_i\|^2+
+           \eta_\beta\lambda_{\rm reg}\,u_i^{\rm use}\|u\|_1\Big\}
+ =\operatorname{sign}(z_i)\odot
+   \big[|z_i|-\eta_\beta\lambda_{\rm reg}\,u_i^{\rm use}\big]_+ .
+ \label{eq:prox}
+\end{equation}
+The scalar minimization on the positive and negative half-lines yields the two thresholded values and zero between them. Here $\lambda_{\rm reg}=0.32$, $\eta_\beta=0.48$ and $u_i^{\rm use}$ is the mean of $\kappa_i^2$ over the full batch, with zero contribution when the readout derivative vanishes. The original penalty used the fraction of nonzero derivatives. Bias and angle steps use rates $0.072$ and $0.002$ without shrinkage. Together these changes give $\Delta_0$. Logistic loss is used separately to select the branch.
+
+\paragraph{Projecting and checking}
+Let $G$ contain the current margin gradients as rows, and $b=-0.95[\delta]_+$ collect the right-hand sides of Equation~\eqref{eq:projection}. The trigger uses the original slack $\delta$. Once triggered, the solver discards rows of norm at most $10^{-12}$ and normalizes each remaining row and its bound by that row's norm. For nonnegative multipliers $\nu_i$, stationarity of $\|\Delta-\Delta_0\|^2/2+\nu^\top(b-G\Delta)$ yields
+\begin{align}
+ \Delta_*&=\Delta_0+G^\top\nu_* ,&
+ \nu_*&\in\mathop{\rm argmax}_{\nu\geq0}
+ \left\{\nu^\top(b-G\Delta_0)-\tfrac12\nu^\top GG^\top\nu\right\}.
+ \label{eq:dual}
+\end{align}
+Starting from zero, maximizing along coordinate $i$ replaces $\nu_i$ by
+$[\nu_i+(b-G\Delta_0-GG^\top\nu)_i/(GG^\top)_{ii}]_+$.
+The correction lies in the span of the active normals. A single tight constraint with zero slack removes the offending normal component. At positive slack a nonzero normal component is allowed. Orthogonality of a state transition and protection of a margin are therefore separate properties.
+
+For any projected trial $\gamma\Delta_*$ with $\gamma\in[0,1]$, nonnegative slack and an exact linearized solve, the predicted slack is at least $(1-0.95\gamma)\delta_i$. If $\nabla m_i$ is $L_i$-Lipschitz along the step, the actual slack admits the lower bound
+\begin{equation}
+ m_i(\vartheta+\gamma\Delta_*)-\ell_i
+ \ \geq\ (1-0.95\gamma)\delta_i-\tfrac12 L_i\gamma^2\|\Delta_*\|_2^2 .
+ \label{eq:remainder}
+\end{equation}
+Integrating the change in gradient along the segment gives the quadratic remainder. At zero slack the bound can be negative for every positive step. The implementation therefore evaluates the actual margins even when the linear test did not trigger. Algorithm~\ref{alg:online} specifies the order of prediction, feedback and acceptance.
+
+\begin{algorithm}[htbp]
+\caption{One online window of the protected controller}\label{alg:online}
+\hrule\smallskip
+\small
+\begin{tabular}{@{}r@{\hspace{2.2mm}}p{.947\linewidth}@{}}
+1 & Receive 16 histories and public keys. Copy the incumbent. At a phase opening, also enumerate one-change alternatives allowed by the policy. Discard any alternative that violates a stored floor.\\
+2 & Commit predictions for each feasible branch. Count only the incumbent's predictions. Reveal the 16 labels once and append the same four replay examples to every batch.\\
+3 & For each branch compute $\Delta_0$ using Equation~\eqref{eq:prox} and the bias and angle steps. Rebuild $G$ and $\delta$ at that branch's current parameters.\\
+4 & If every $G_i\Delta_0\geq-\delta_i$, keep $\Delta_0$. Otherwise solve Equation~\eqref{eq:dual} for at most 96 sweeps and use the projected step. Substitute zero if the tolerance or norm check fails.\\
+5 & Try scales $2^{-k}$, $k=0,\ldots,12$, in order. Accept the first finite step of norm above $10^{-9}$ whose recomputed slacks are all at least $-10^{-8}$. On failure retain the branch parameters.\\
+6 & At a phase opening, score four disjoint monitoring panels, apply the archive and admission tests, and publish the winning branch. For a return to base allow hit ties and loss increases up to 0.01 per current panel. Among qualifying alternatives within 0.02 of the best summed current loss prefer no growth, then return to base, then lower loss. If none qualify or no comparison is scheduled, publish the updated incumbent. Keep evaluation labels outside this procedure.\\
+\end{tabular}
+\smallskip\hrule
+\end{algorithm}
+
+\paragraph{Numerical audit}
+We held the fitted discrete choices fixed and recomputed complex rotations one event at a time. For each continuous coordinate a central difference with step $10^{-6}$ approximated the signed margin derivative. The 16 anchors and the first held-out quartet of each key gave 32 examples from seed 10401. Across the 6,592 derivatives the largest absolute discrepancy was below $5\times10^{-10}$ (Table~\ref{tab:gradients}). The test concerns continuous parameters with routing fixed.
+
+\begin{table}[htbp]
+\caption{Independent checks of the forward and backward computations. Errors are maxima over the same 32 histories for each fitted architecture. The last column records $\max|\partial m/\partial\theta_{ky}|$ for each memory in order, where $y$ indexes the second canonical region.}
+\label{tab:gradients}
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+State & Jacobian shape & Margin error & Jacobian error & Second-region sensitivity\\
+\midrule
+Private & $32\times104$ & $1.11\times10^{-15}$ & $3.33\times10^{-10}$ & $0.000,\ 2.225$\\
+Shared & $32\times102$ & $1.33\times10^{-15}$ & $4.86\times10^{-10}$ & $2.240$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The fitted private base reads only $v_{0,2}$. Its second-region angle has zero sensitivity even though its learned offset is nonzero. With shared recurrence, D also uses that angle through the product term. This example illustrates why sharing changes the path of a behavioral constraint even when two architectures make the same decisions.

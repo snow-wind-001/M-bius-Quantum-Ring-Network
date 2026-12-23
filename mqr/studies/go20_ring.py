@@ -30,6 +30,7 @@ class RoutedRingStudent(nn.Module):
     """Map [B,14] public Go moves to B logits, with at most two executing rings per history."""
 
     decision_macs = 24 * 9 + 2 * 32 * 9 + 23 * 12
+    gru_width = GRU_DIM
 
     def __init__(
         self, seed: int, *, code: str = "local", edge_mode: str = "orthogonal", angle_scope: str = "none"
@@ -57,8 +58,8 @@ class RoutedRingStudent(nn.Module):
             torch.manual_seed(seed + 2001)
             self.decision = ContextDecision()
             if code == "gru":
-                self.gru = nn.GRUCell(FEATURES, GRU_DIM)
-                self.gru_read = nn.Linear(GRU_DIM, READ, bias=False)
+                self.gru = nn.GRUCell(FEATURES, self.gru_width)
+                self.gru_read = nn.Linear(self.gru_width, READ, bias=False)
             else:
                 self.slots.append(RingSlot(seed + 7))
 
@@ -103,7 +104,7 @@ class RoutedRingStudent(nn.Module):
     def structural_bytes(self) -> dict:
         groups = self.optimizer_groups()
         live = {0, *self.dispatch.tolist()}
-        width = GRU_DIM if self.arm == "gru" else DIM * self.active
+        width = self.gru_width if self.arm == "gru" else DIM * self.active
         return dict(
             allocated_params=sum(p.numel() for p in self.parameters()),
             live_params=sum(p.numel() for i in live for p in groups[i]["params"]),
@@ -174,14 +175,14 @@ class RoutedRingStudent(nn.Module):
         batch, steps = sites.shape
         rows = torch.arange(batch, device=x.device)
         if self.code == "gru":
-            state = x.new_zeros(batch, 4, GRU_DIM)
+            state = x.new_zeros(batch, 4, self.gru_width)
             for t in range(steps):
                 index = sites[:, t]
                 old = state[rows, index]
                 new = torch.where(valid[:, t, None], self.gru(x[:, t], old), old)
                 state = state.index_put((rows, index), new)
             content = self.gru_read(state)
-            macs = steps * 3 * GRU_DIM * (FEATURES + GRU_DIM) + 4 * GRU_DIM * READ
+            macs = steps * 3 * self.gru_width * (FEATURES + self.gru_width) + 4 * self.gru_width * READ
         else:
             slots = [self.slots[0]] + ([self.slots[extra]] if extra else [])
             eye = torch.eye(DIM, device=x.device, dtype=x.dtype)
@@ -235,7 +236,7 @@ class RoutedRingStudent(nn.Module):
             return torch.where(routes > 0, routes + 1, early)
         return routes
 
-    def score_encoded(self, content, cues, routes, *, angles: torch.Tensor | None = None) -> torch.Tensor:
+    def rotate_content(self, content, cues, routes, *, angles: torch.Tensor | None = None) -> torch.Tensor:
         if self.angle_scope != "none":
             table = self.angle_table() if angles is None else angles
             group, late = self.angle_group(cues, routes), (cues[:, 1] > 0).long()
@@ -247,6 +248,10 @@ class RoutedRingStudent(nn.Module):
             c, s = phi.cos(), phi.sin()
             events = torch.cat((a * c - b * s, a * s + b * c), -1)
             content = torch.cat((events, content[:, 2:]), 1)
+        return content
+
+    def score_encoded(self, content, cues, routes, *, angles: torch.Tensor | None = None) -> torch.Tensor:
+        content = self.rotate_content(content, cues, routes, angles=angles)
         if self.meter is not None:
             self.meter["affine_macs"] += len(content) * self.decision_macs
             self.meter["head_histories"] += len(content)

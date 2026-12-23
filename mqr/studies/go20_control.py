@@ -55,12 +55,14 @@ def reserve(learner) -> None:
 
 
 def proposals(model, key: int) -> list[tuple[str, int]]:
-    current, other = int(model.dispatch[key]), int(model.dispatch[1 - key])
+    """Identify idle and shared experts across all current routing contexts."""
+    current = int(model.dispatch[key])
+    others = {int(route) for i, route in enumerate(model.dispatch) if i != key}
     result = [("sleep", 0)] if current else []
     for idx in range(1, model.issued + 1):
         if idx != current:
-            result.append(("share" if idx == other else "wake", idx))
-    if model.issued < CAPACITY and (current == 0 or current == other):
+            result.append(("share" if idx in others else "wake", idx))
+    if model.issued < CAPACITY and (current == 0 or current in others):
         result.append(("grow", model.issued + 1))
     return result
 
@@ -106,7 +108,7 @@ def admissible(action: str, base: dict, alt: dict, old_ref: dict, floors: list[d
 
 def transaction(learner, batch, logits: torch.Tensor) -> dict:
     u = learner.update(batch, logits, feedback_loss=intervention_loss)
-    return dict(
+    record = dict(
         **{
             k: u[k]
             for k in (
@@ -125,6 +127,10 @@ def transaction(learner, batch, logits: torch.Tensor) -> dict:
         rotation_radians=u.get("rotation_radians", 0.0),
         rotation_checks=u.get("rotation_checks", 0),
     )
+    for field in ("change", "trials", "query_step"):
+        if field in u:
+            record[field] = u[field]
+    return record
 
 
 def paid_batch(moves: torch.Tensor, committed: torch.Tensor, feedback: Callable | None) -> Batch:
@@ -148,11 +154,14 @@ def online_phase(
     confirm_reuse: bool = False,
     audit_models: dict | None = None,
     feedback: Callable[[torch.Tensor, torch.Tensor], torch.Tensor] | None = None,
+    route_keys: Callable[[torch.Tensor], torch.Tensor] | None = None,
+    track_branch_costs: bool = False,
 ):
     """Consume four 16-history windows in order. A teacher receives moves and committed incumbent logits."""
     meter, updates, skipped = Counter(), [], []
     started = time.perf_counter()
     models = {"reuse": learner}
+    meters = {"reuse": meter}
     branches, trace, stages = {}, [], []
     peak = resident(learner)
     key = -1
@@ -162,7 +171,7 @@ def online_phase(
         if w >= 4 or family.numel() != 16 * WIDTH:
             raise ValueError("A phase consists of four ordered, 16-history intervention windows")
         moves = family.reshape(-1, WIDTH)
-        pre = {op: predict(v.model, moves, meter) for op, v in models.items()}
+        pre = {op: predict(v.model, moves, meters[op]) for op, v in models.items()}
         batch = paid_batch(moves, pre["reuse"], feedback)
         trace.append(
             dict(
@@ -178,7 +187,7 @@ def online_phase(
             (updates if op == "reuse" else branches[op]["updates"]).append(u)
             peak = max(peak, occupancy + u["shadow_tensor_bytes"] + u["normal_bytes"])
         if w == 0 or (w == 1 and deferred):
-            observed = (moves[:, 2] >= 50).long()
+            observed = (moves[:, 2] >= 50).long() if route_keys is None else route_keys(moves)
             errors = F.binary_cross_entropy_with_logits(
                 pre["reuse"], batch.labels.float(), reduction="none"
             )
@@ -207,21 +216,26 @@ def online_phase(
                         continue
                     cand = copy.deepcopy(learner)
                     label = f"{action}-{index}"
+                    trial_meter = Counter() if track_branch_costs else meter
                     if action == "grow":
                         issue(cand, key)
-                        after = predict(cand.model, moves, meter)
+                        after = predict(cand.model, moves, trial_meter)
                         if not torch.allclose(old_logits, after, atol=1e-6, rtol=0):
                             raise RuntimeError("Allocation changed the source function")
                     else:
                         cand.model.dispatch[key] = index
                     if bank_id(cand) != bank:
                         raise RuntimeError("Candidate changed the protected bank")
-                    floor = check_floors(cand, meter)
+                    floor = check_floors(cand, trial_meter)
                     peak = max(peak, sum(resident(v) for v in models.values()) + resident(cand))
                     if floor["violations"]:
                         skipped.append(dict(candidate=label, floors=floor))
+                        if track_branch_costs:
+                            meter.update(trial_meter)
+                            skipped[-1]["serving_meter"] = dict(trial_meter)
                         continue
                     models[label] = cand
+                    meters[label] = trial_meter
                     branches[label] = dict(action=action, index=index, updates=[])
         if w < 3:
             stages.append(copy.deepcopy(learner.model))
@@ -233,18 +247,21 @@ def online_phase(
     old_ref = {}
     for name, data in panel_rows.items():
         moves = data.reshape(-1, WIDTH)
-        outputs = {op: predict(v.model, moves, meter) for op, v in models.items()}
+        outputs = {op: predict(v.model, moves, meters[op]) for op, v in models.items()}
         old_logits = predict(prior.model, moves, meter) if name.startswith("old") else None
         labels = paid_batch(moves, outputs["reuse"], feedback).labels
         for op, logits in outputs.items():
             scores[op][name] = measures(logits, labels)
         if old_logits is not None:
             old_ref[name] = measures(old_logits, labels)
-    floors = {op: check_floors(v, meter) for op, v in models.items()}
+    floors = {op: check_floors(v, meters[op]) for op, v in models.items()}
     selected = "reuse"
     viable = []
     for op, info in branches.items():
         candidate = models[op]
+        if track_branch_costs:
+            meter.update(meters[op])
+            info.update(serving_meter=dict(meters[op]), resident_bytes=resident(candidate))
         if bank_id(candidate) != bank or candidate.rng.getstate() != learner.rng.getstate():
             raise RuntimeError("Shadow and incumbent received different protection or replay draws")
         if not torch.equal(learner.replay.data.moves, candidate.replay.data.moves):

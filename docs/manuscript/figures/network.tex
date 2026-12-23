@@ -1,0 +1,80 @@
+\input{figures/plate}
+\begin{document}
+\begin{tikzpicture}[plate]
+\path[use as bounding box] (0,0) rectangle (168,92);
+\node[head] at (.6,2.5) {(a) \quad Forward pass on query D};
+\node[minor,anchor=east] at (167.4,2.5) {Hybrid stream \quad $\alpha=\pi/12$ \quad 104 trainable scalars};
+\draw[rule] (0,6)--(168,6);
+\node[anchor=west,font=\normaltype\bfseries] at (.6,14) {56 moves};
+\node[anchor=west,minor] at (.6,19) {D selects $(R,L)$};
+\foreach \seq/\sy/\nm in {\CanonicalX/26/x,\CanonicalY/32/y}{
+ \node at (2,\sy) {$\nm$};
+ \edef\signlist{\seq}\foreach \val [count=\ii from 0] in \signlist{
+  \ifnum\val=1 \def\bg{ink}\def\fg{white}\else \def\bg{paper}\def\fg{ink}\fi
+  \node[draw=hair,line width=.32pt,fill=\bg,text=\fg,minimum size=3.92mm] at (6.5+4.23*\ii,\sy)
+      {\ifnum\val=1 $+$\else $-$\fi};
+ }}
+\node[minor] at (16,39) {6 visits per region};
+\draw (30.5,29)--(34.3,29) node[dot]{};
+\foreach \i/\y/\colorname/\desc in {0/17/base/Base,1/41/extra/Added}{
+ \draw[wire] (34.3,29)|-(38.8,\y);
+ \filldraw[draw=\colorname,fill=\colorname!5] (38.8,\y-8.3) rectangle (66,\y+8.3);
+ \node[font=\normaltype\bfseries,text=\colorname] at (52.4,\y-5.1) {\desc\ ring $\i$};
+ \foreach \dx/\lbl in {45.8/x,59/y}{
+    \draw[\colorname,line width=.8pt,-{Stealth[length=1.6mm]}] (\dx+3.2,\y+3.42)
+         arc[start angle=-20,end angle=293,radius=3.42mm];
+    \node[font=\smalltype] at (\dx,\y+2.06) {$h_{\i\lbl}$};
+ }
+ \draw[wire,draw=\colorname] (66,\y)--(74.5,\y);
+ \node[minor] at (70.2,\y-3) {$F^\top$};
+ \node[draw=\colorname,fill=white,minimum width=19mm,minimum height=12mm] at (84,\y)
+    {$v_{\i},w_{\i}$\\[1pt]$v_{\i}w_{\i}^{\top}$};
+ \draw[wire,draw=\colorname] (93.5,\y)--(100,\y);
+ \node[minor] at (96.8,\y-3) {48};
+ \node[fill=\colorname!8,draw=\colorname,minimum width=24mm,minimum height=12mm] at (112,\y)
+     {\ifnum\i=0 $s_0=\BaseWeight$\\$\times\,v_{0,2}$\else $s_1=\AddedWeight$\\$\times\,v_{1,6}w_{1,1}$\fi};
+ \draw[wire,draw=\colorname] (124,\y)--(135,\y)--(135,29+12*\i/2-3);
+}
+\node[minor,text=base] at (130,13.8) {$\sin\alpha$};
+\node[minor,text=extra] at (130,44.3) {$\cos\alpha$};
+\node[op] at (135,29) {$+$};
+\draw[wire] (137.75,29)--(145.25,29);
+\node[op] at (148,29) {$+$};
+\draw[wire] (148,20.1)--(148,26.2);
+\node at (148,17) {$b_D$};
+\draw[wire] (150.75,29)--(156.25,29);
+\node[op] at (159,29) {$\times$};
+\draw[wire] (159,20.1)--(159,26.2);
+\node at (159,17) {$p_D$};
+\draw[wire] (159,31.75)--(159,37.2);
+\node[block,minimum width=16mm] at (159,41.2) {$f_D>0$};
+\node[minor] at (159,48.3) {Action};
+\draw[rule] (0,53)--(168,53);
+\node[head] at (.6,57.8) {(b) \quad Fitted routes};
+\node[head] at (55,57.8) {(c) \quad Measured contributions on the four histories};
+\draw[rule] (50.7,56)--(50.7,91);
+\foreach \xx/\tt in {5/Key,18/Route,31/Sign,43/Score}{\node[minor] at (\xx,64) {\tt};}
+\foreach \i/\key/\r/\p/\g in {0/A/0/+/s_0,1/B/0/+/s_0,2/C/0/-/s_0,3/D/1/+/g_1}{
+ \ifnum\i=3\fill[extra!8] (.2,84.7) rectangle (48.6,90.3);\fi
+ \node at (5,70+5.8*\i) {\key};
+ \node at (18,70+5.8*\i) {$\r$};
+ \node at (31,70+5.8*\i) {$\p$};
+ \node at (43,70+5.8*\i) {$\g$};}
+\node[minor] at (62,64) {$L_1,R_6$};
+\node[minor,text=base] at (80,64) {Base};
+\node[minor,text=extra] at (99,64) {Added};
+\node[minor] at (119,64) {$f_D$};
+\node[minor] at (139,64) {Logit};
+\node[minor] at (161,64) {Target};
+\draw[rule] (.2,66.9)--(48.5,66.9) (55,66.9)--(167.6,66.9);
+\draw[soft,line width=.5pt] (144,67.4)--(144,90.3);
+\newcommand{\scorerow}[7]{
+ \node at (62,70+5.8*#1) {$#2$};
+ \node[text=base] at (80,70+5.8*#1) {$#3$};
+ \node[text=extra] at (99,70+5.8*#1) {$#4$};
+ \node at (119,70+5.8*#1) {$#6$};
+ \draw[draw=ink,line width=2.6pt] (144,70+5.8*#1)--(144+15*#5,70+5.8*#1);
+ \node at (161,70+5.8*#1) {$#7$};}
+\ScoreRows
+\end{tikzpicture}
+\end{document}

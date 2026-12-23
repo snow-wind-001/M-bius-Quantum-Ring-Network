@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>小模型何时应该复用、唤醒或增加一个环？</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <style>
+  * {box-sizing:border-box}
+  body {max-width:64rem;margin:auto;padding:clamp(1rem,4vw,3rem);font:1.04rem/1.8 system-ui,"Noto Sans CJK SC",sans-serif;color:#182f2d;background:#fdfdfb}
+  h1,h2 {line-height:1.38;color:#104c47}
+  h1.title {font-size:clamp(1.9rem,4.7vw,2.8rem);margin-bottom:.4rem}
+  header {border-bottom:3px solid #206d61}
+  section>h1 {margin-top:2.5rem;font-size:1.6rem}
+  h2 {font-size:1.23rem}
+  a {color:#006858;text-underline-offset:.2em}
+  nav {background:#eef5f1;padding:.3rem 1.2rem}
+  table {border-collapse:collapse;width:100%;font-size:.94rem;font-variant-numeric:tabular-nums}
+  th,td {border-bottom:1px solid #c7d9d3;padding:.48rem;text-align:left}
+  th {background:#e8f2ee;color:#143e35}
+  pre,math[display=block] {overflow-x:auto;max-width:100%}
+  pre {padding:1rem;background:#eef5f1}
+  @media(max-width:740px){table{display:block;overflow-x:auto}td,th{min-width:4.4rem}}
+  @media print{body{padding:.5rem;font-size:10.5pt}nav{display:none}tr{break-inside:avoid}}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">小模型何时应该复用、唤醒或增加一个环？</h1>
+<p class="subtitle">Go22 · 三批数据种子 · 544 组训练 · 17,408 盘 10×10 围棋</p>
+<p class="date">2026 年 12 月 22 日</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<h2 id="toc-title">目录</h2>
+<ul>
+<li><a href="#研究结论">研究结论</a></li>
+<li><a href="#最终学生如何做决定">最终学生如何做决定</a>
+<ul>
+<li><a href="#第三批独立验证">第三批独立验证</a></li>
+</ul></li>
+<li><a href="#长历史干扰和数学容量">长历史、干扰和数学容量</a>
+<ul>
+<li><a href="#保范数为什么仍有容量上限">保范数为什么仍有容量上限</a></li>
+<li><a href="#覆盖全部-12-种单次查询和-36-种跨区组合">覆盖全部 12 种单次查询和 36 种跨区组合</a></li>
+</ul></li>
+<li><a href="#功能容量增环与休眠">功能容量、增环与休眠</a>
+<ul>
+<li><a href="#从同一个回访前模型强制分叉">从同一个回访前模型强制分叉</a></li>
+</ul></li>
+<li><a href="#主动冲突和跨层更新保护">主动冲突和跨层更新保护</a>
+<ul>
+<li><a href="#为什么第一次保护实验容易高估作用">为什么第一次保护实验容易高估作用</a></li>
+<li><a href="#直接要求相反行动">直接要求相反行动</a></li>
+</ul></li>
+<li><a href="#成本可复现性与围棋边界">成本、可复现性与围棋边界</a>
+<ul>
+<li><a href="#反馈和判定标准">反馈和判定标准</a></li>
+<li><a href="#额外成本">额外成本</a></li>
+<li><a href="#盘完整对局">17,408 盘完整对局</a></li>
+<li><a href="#复现与下一步">复现与下一步</a></li>
+</ul></li>
+</ul>
+</nav>
+<section id="研究结论" class="level1">
+<h1>研究结论</h1>
+<blockquote>
+<p><strong>同一个小模型可以从行动反馈中选出两种不同的改进方式。</strong> 在新数据的混合任务中，16 个学生都对可复用的规则改变解释方向，遇到另一种跨区组合时才增加功能。所有学生在回访时仍能答对，旧 A、B 在 33 个检测点均保持 100%。相同调度只用一块记忆、增加第二个读出也得到相同成绩。</p>
+</blockquote>
+<p>本轮的直接证据落在<strong>功能选择</strong>。第一个实验分离了记忆长度和可读容量，第二个实验分离了旧知识保护和优化器引入的干扰，第三个实验检验了一个反馈驱动的结构选择方案。三批各用 16 个新数据种子，参数从确定的初值出发。每批内各模型共享同一教学流和棋局。后续实验受前批结果启发，分别汇报。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>关键问题</th>
+<th>观察</th>
+<th>结论的边界</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>正交传播能存多少</td>
+<td>初始时每区 6 个实数精确编码 6 次写入，第 7 次有碰撞反例</td>
+<td>等容量寄存器可以达到同样的六次访问读出</td>
+</tr>
+<tr class="even">
+<td>唤醒旧环有什么用</td>
+<td>32 次回访，原环在新教学前四题全对率 100%，重置后 0%</td>
+<td>重置后增加 16 条教学就追平</td>
+</tr>
+<tr class="odd">
+<td>增长是否有用</td>
+<td>混合任务中反向复用加动态增长 16/16 通过，缺少反向候选 2/16，缺少增长 0/16</td>
+<td>新增读出也能完成任务，独立循环记忆的必要性未建立</td>
+</tr>
+<tr class="even">
+<td>主动冲突能否保护旧行为</td>
+<td>强冲突下旧任务最低准确率均值从 7.23% 提至 64.94%</td>
+<td>投影组仍无一人满足联合要求，固定锚点之外仍会遗忘</td>
+</tr>
+<tr class="odd">
+<td>整盘胜率是否提高</td>
+<td>最终混合模型在线与冻结各胜 124/256 盘</td>
+<td>同一开局两种模式的完整棋谱都相同</td>
+</tr>
+</tbody>
+</table>
+<p><a href="go22_plan.md">首轮协议</a> · <a href="go22_followup_plan.md">追加冲突协议</a> · <a href="go22_polarity_plan.md">反向复用协议</a> · <a href="results/go22_verified.json">汇总复核</a></p>
+</section>
+<section id="最终学生如何做决定" class="level1">
+<h1>最终学生如何做决定</h1>
+<p>每一条教学历史有四种公开查询码。学生能看到棋谱、事件时点、区域及查询码。低位决定左右地址是否交换。高位区分不同上下文，具体行动由教师在预测后反馈。A 查左区第 2 次事件，B 查右区第 2 次事件。混合测试加入 C 和 D。</p>
+<ul>
+<li>C 读取与 A 相同的事件，要求相反行动。</li>
+<li>D 读取左区第 1 次和右区第 6 次事件，二者同号时选 1。</li>
+</ul>
+<p>控制器先在旧路线上承诺预测。同时在副本上尝试改变解释方向、使用现有专家、返回基础环或新建功能。各分支使用同一批教师标签。新分支必须守住 16 个旧行为锚点，两张 16 条新题监测卷分别多答对至少 1 题、平均损失各少 0.01，并在两种配对干预上各达到 80%。旧 A、B 监测分数各自至少 80%，相对复用方案下降至多 5 个百分点。转回基础环允许同分，损失增加不超过 0.01。候选都不合格时沿用已更新的原路线。</p>
+<p>设每个功能输出标量 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>i</mi></msub><annotation encoding="application/x-tex">s_i</annotation></semantics></math>，基础环为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mn>0</mn></msub><annotation encoding="application/x-tex">s_0</annotation></semantics></math>。对公开查询码 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>，路由 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r(c)</annotation></semantics></math>、解释方向 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>c</mi></msub><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">p_c\in\{-1,1\}</annotation></semantics></math>、偏置 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>b</mi><mi>c</mi></msub><annotation encoding="application/x-tex">b_c</annotation></semantics></math> 产生</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>c</mi></msub><mo>=</mo><msub><mi>p</mi><mi>c</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>b</mi><mi>c</mi></msub><mo>+</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left"><msub><mi>s</mi><mn>0</mn></msub><mo>,</mo></mtd><mtd columnalign="left"><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign="left"><mo>cos</mo><mi>α</mi><mspace width="0.167em"></mspace><msub><mi>s</mi><mrow><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow></msub><mo>+</mo><mo>sin</mo><mi>α</mi><mspace width="0.167em"></mspace><msub><mi>s</mi><mn>0</mn></msub><mo>,</mo></mtd><mtd columnalign="left"><mi>r</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn><mi>.</mi></mtd></mtr></mtable></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">
+f_c=p_c\left[b_c+
+\begin{cases}
+s_0,&amp;r(c)=0,\\
+\cos\alpha\,s_{r(c)}+\sin\alpha\,s_0,&amp;r(c)&gt;0.
+\end{cases}\right]
+</annotation></semantics></math></p>
+<p>取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>c</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f_c&gt;0</annotation></semantics></math> 为行动 1。耦合是两个响应做平面旋转后读取一个分量。它没有在每手棋的内部状态间传消息。反向操作是显式的二元候选，初始方向一律为正，教师没有直接给出哪个候选应该获胜。</p>
+<section id="第三批独立验证" class="level2">
+<h2>第三批独立验证</h2>
+<table>
+<thead>
+<tr class="header">
+<th>混合任务方案</th>
+<th style="text-align: right;">联合通过</th>
+<th style="text-align: right;">教学先预测正确率</th>
+<th style="text-align: right;">旧任务最差点均值</th>
+<th style="text-align: right;">期末 C/D 四题全对</th>
+<th style="text-align: right;">平均响应计算数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>动态耦合，无反向选项</td>
+<td style="text-align: right;">2/16</td>
+<td style="text-align: right;">75.72%</td>
+<td style="text-align: right;">65.87%</td>
+<td style="text-align: right;">62.50%</td>
+<td style="text-align: right;">4,833</td>
+</tr>
+<tr class="even">
+<td>单分数环，可反向</td>
+<td style="text-align: right;">0/16</td>
+<td style="text-align: right;">85.57%</td>
+<td style="text-align: right;">63.48%</td>
+<td style="text-align: right;">50.00%</td>
+<td style="text-align: right;">3,550</td>
+</tr>
+<tr class="odd">
+<td><strong>可反向＋动态耦合</strong></td>
+<td style="text-align: right;"><strong>16/16</strong></td>
+<td style="text-align: right;"><strong>95.31%</strong></td>
+<td style="text-align: right;"><strong>100%</strong></td>
+<td style="text-align: right;"><strong>100%</strong></td>
+<td style="text-align: right;"><strong>5,701</strong></td>
+</tr>
+<tr class="even">
+<td>追加对照，共享一块记忆、可增读出</td>
+<td style="text-align: right;">16/16</td>
+<td style="text-align: right;">95.31%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">5,701</td>
+</tr>
+<tr class="odd">
+<td>追加对照，独立环、去掉耦合</td>
+<td style="text-align: right;">16/16</td>
+<td style="text-align: right;">95.31%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">4,806</td>
+</tr>
+</tbody>
+</table>
+<p>教学先预测指标按当时服务的原路线计算，不能追认事后获选的影子预测。相对不带反向的动态方案，组合方案平均提高 19.59 个百分点，种子配对 95% 描述区间 [14.83, 24.35]。相对只能反向的单分数模型，提高 9.74 个百分点，区间 [8.22, 11.27]。按每个种子的 512 条适应教学量统计，不把同一学生的几百条预测当成独立训练。</p>
+<p>128 次结构选择中，C 首遇时 16 次改变解释方向，D 首遇时 16 次新增，96 次复用。最终路线均为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0,0,1)</annotation></semantics></math>，方向均为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mo>+</mo><mo>,</mo><mo>+</mo><mo>,</mo><mo>−</mo><mo>,</mo><mo>+</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(+,+,-,+)</annotation></semantics></math>。每名学生有 104 个实数参数。回访两个新规则的 32 次检查均在收到该阶段新反馈前通过。另测 C、D 都能用原规则反向的任务，组合组 16/16 通过，全部只用一个环，共 32 次反向选择。单分数可反向组同样 16/16。</p>
+<p><strong>新增的必要性取决于可选操作。</strong> 混合任务上，单记忆双读出只需 102 个实数参数。两种独立补充对照均达到满分。本轮不能据此主张增加物理环、跨环耦合或正交旋转各自带来独立收益。</p>
+<p><a href="results/go22_polarity.json">第三批结果</a> · <a href="results/go22_shared.json">共享记忆对照</a> · <a href="../mqr/studies/go22_control.py">控制器</a></p>
+</section>
+</section>
+<section id="长历史干扰和数学容量" class="level1">
+<h1>长历史、干扰和数学容量</h1>
+<p>每条棋史 56 手。前 48 手中每四手有一次公开事件，左右区域各出现 6 次，事件落在上半盘记作 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>、下半盘记作 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math>。同色的配对点在两手后落下。交换配对点即可改变某次事件，保持最终棋面、行棋方、合法手掩码和其他事件不变。模型看到的是规定时点的事件，普通填充手不参与记忆写入。两区事件次序有 924 种，教学和准入只使用 472 种偶逆序，正式评分只用 452 种奇逆序，布局分离。</p>
+<p>令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>⊤</mi></msup><mi>/</mi><msqrt><mn>3</mn></msqrt></mrow><annotation encoding="application/x-tex">e=(1,0,1,0,1,0)^\top/\sqrt{3}</annotation></semantics></math>，每区用三对实数，状态 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> 在本区有事件时满足</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>ρ</mi><msub><mi>Q</mi><mi>θ</mi></msub><msub><mi>h</mi><mi>t</mi></msub><mo>+</mo><mi>e</mi><msub><mi>b</mi><mi>t</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>Q</mi><mi>θ</mi></msub><mo>=</mo><mo>diag</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>R</mi><mrow><mi>π</mi><mi>/</mi><mn>6</mn><mo>+</mo><mi>θ</mi></mrow></msub><mo>,</mo><msub><mi>R</mi><mrow><mn>3</mn><mi>π</mi><mi>/</mi><mn>6</mn><mo>+</mo><mi>θ</mi></mrow></msub><mo>,</mo><msub><mi>R</mi><mrow><mn>5</mn><mi>π</mi><mi>/</mi><mn>6</mn><mo>+</mo><mi>θ</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">h_{t+1}=\rho Q_\theta h_t+e b_t,\qquad
+Q_\theta=\operatorname{diag}\left(R_{\pi/6+\theta},R_{3\pi/6+\theta},R_{5\pi/6+\theta}\right).</annotation></semantics></math></p>
+<p>无本区事件时 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>ρ</mi><msub><mi>h</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">h_{t+1}=\rho h_t</annotation></semantics></math>。每个环有两个区域角度偏移，由行动误差在线更新。第 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> 次事件按从 1 到 6 编号，实际棋谱时点 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>i</mi></msub><annotation encoding="application/x-tex">t_i</annotation></semantics></math> 从 0 数起，额外静默延迟为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>。终态是</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>6</mn></munderover><msup><mi>ρ</mi><mrow><mn>55</mn><mo>+</mo><mi>d</mi><mo>−</mo><msub><mi>t</mi><mi>i</mi></msub></mrow></msup><msubsup><mi>Q</mi><mi>θ</mi><mrow><mn>6</mn><mo>−</mo><mi>i</mi></mrow></msubsup><mi>e</mi><msub><mi>b</mi><mi>i</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">h=\sum_{i=1}^6 \rho^{55+d-t_i} Q_\theta^{6-i}e b_i.</annotation></semantics></math></p>
+<p>代码按闭式计算，逐手独立递推检验非零角度和不同等待长度。每个区域的标称状态 6 个实数，实验实现另存事件符号和年龄用于批量重建及求导。这里的 56 手观察窗不能直接外推到无限流式状态。</p>
+<section id="保范数为什么仍有容量上限" class="level2">
+<h2>保范数为什么仍有容量上限</h2>
+<p>取初始角度 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\theta=0</annotation></semantics></math>，令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mi>Q</mi><mn>0</mn><mi>k</mi></msubsup><mi>e</mi></mrow><annotation encoding="application/x-tex">q(k)=Q_0^k e</annotation></semantics></math>，则</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>⊤</mi></msup><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><munderover><mo>∑</mo><mrow><mi>m</mi><mo>=</mo><mn>0</mn></mrow><mn>2</mn></munderover><mo>cos</mo><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>−</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>π</mi><mi>/</mi><mn>6</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">q(i)^\top q(j)=\frac13\sum_{m=0}^2\cos((i-j)(2m+1)\pi/6).</annotation></semantics></math></p>
+<p>这等于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mn>6</mn></msup><mo>=</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">z^6=-1</annotation></semantics></math> 的六个复根的对应幂次的平均值。差值为 1 到 5 时结果为零。矩阵 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>…</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">F=[q(5),\ldots,q(0)]</annotation></semantics></math> 是正交矩阵，因此当 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho=1</annotation></semantics></math> 时，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>F</mi><mi>⊤</mi></msup><mi>h</mi></mrow><annotation encoding="application/x-tex">F^\top h</annotation></semantics></math> 精确恢复六个符号。这个范围内它与六格寄存器仅相差一次正交基变换。由于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>Q</mi><mn>0</mn><mn>6</mn></msubsup><mo>=</mo><mo>−</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">Q_0^6=-I</annotation></semantics></math>，第七个事件和第一个事件写在相反方向，同时翻转符号相同的首尾事件可以保持终态不变。训练如果改变 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>，需重新测列相关性。首批动态模型终值的六写入矩阵奇异值范围约为 [0.994, 1.006]。</p>
+<p>共核验 14,784 个写入矩阵，闭式和逐手计算最大误差 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.27</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4.27\times10^{-16}</annotation></semantics></math>。两区联合的初始傅里叶编码秩为 12，三平面重复同一频率时只有 4。每手保留 0.97 的衰减对照在额外等待 127 步时仍满秩，最小奇异值约 0.00391。小幅值会使读出对噪声敏感，满秩本身也不能保证行动稳健。</p>
+</section>
+<section id="覆盖全部-12-种单次查询和-36-种跨区组合" class="level2">
+<h2>覆盖全部 12 种单次查询和 36 种跨区组合</h2>
+<p>追加 3,072 个独立读出探针，每个从零开始，只收一窗 16 条教学。每种子用 128 个独立封存布局，统一考察额外等待 0、16、64、127 步。测试覆盖 5,120 个新布局。它们不计入持续学习学生的成绩。</p>
+<table>
+<thead>
+<tr class="header">
+<th>方案</th>
+<th style="text-align: right;">单事件，等待 0 步</th>
+<th style="text-align: right;">单事件，等待 127 步</th>
+<th style="text-align: right;">同号组合，等待 127 步</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>正交</td>
+<td style="text-align: right;">86.03%</td>
+<td style="text-align: right;">86.03%</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr class="even">
+<td>寄存器</td>
+<td style="text-align: right;">86.93%</td>
+<td style="text-align: right;">86.93%</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr class="odd">
+<td>衰减后符号补偿</td>
+<td style="text-align: right;">86.93%</td>
+<td style="text-align: right;">86.93%</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr class="even">
+<td>衰减，固定增益</td>
+<td style="text-align: right;">83.98%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">93.08%</td>
+</tr>
+</tbody>
+</table>
+<p>正交、寄存器及符号补偿的单事件预测中约 4.68% 接近零。对绝对值不超过 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mo>−</mo><mn>12</mn></mrow></msup><annotation encoding="application/x-tex">10^{-12}</annotation></semantics></math> 的分数给半分，三者均为 86.72%。衰减组的组合任务平均带标签分差从 0.326 降至约 0.000142，单事件中的干扰乘积项衰减得更快，可能反而提高二元准确率。这说明只测正确率会遗漏置信度变化。</p>
+<p>组合题容易的原因也可以直接算出。记两区符号 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>,</mo><msub><mi>y</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">x_i,y_j</annotation></semantics></math>，读出含所有单项和乘积。四题组在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>,</mo><msub><mi>y</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">x_i,y_j</annotation></semantics></math> 上平衡，标签 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><msub><mi>y</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">x_i y_j</annotation></semantics></math> 与目标乘积的样本相关为 1，与其他单项及乘积均为 0。一次梯度更新即可选出目标。单项标签 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>i</mi></msub><annotation encoding="application/x-tex">x_i</annotation></semantics></math> 却可能与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><msub><mi>y</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">x_i y_k</annotation></semantics></math> 偶然相关，因为仅有四套独立干扰背景。实验提供明确的事件与乘积先验，无法据此推断学生自行发现了任意关系。</p>
+<p><a href="results/go22_geometry.json">几何核验</a> · <a href="results/go22_visits.json">逐访问探针</a> · <a href="../mqr/studies/go22_stream.py">事件生成与回放</a> · <a href="../mqr/studies/go22_ring.py">网络与约束</a></p>
+</section>
+</section>
+<section id="功能容量增环与休眠" class="level1">
+<h1>功能容量、增环与休眠</h1>
+<p>首批任务 C 查询左 5 与右 3 是否同号，D 查询左 1 与右 6 是否同号，A、B 仍查询本区第 2 次访问。单分数模型给四个键各一个偏置，但只读一个共享标量。把地址按查询低位变换后，A、B 对应同一函数。独立均匀的三个目标位共有 8 个答案词。一个标量穿过三个阈值只能形成 4 个嵌套答案词，因此三种函数的平均逐位命中上限为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>4</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>8</mn><mo>×</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>83.33</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">1-4/(8\times3)=83.33\%</annotation></semantics></math>。计入重复的 A、B 后，枚举阈值次序得到 87.5%。该界限适用于同一规范化输入和固定阈值，不约束有多个非线性读出的任意单环。</p>
+<table>
+<thead>
+<tr class="header">
+<th>首批方案</th>
+<th style="text-align: right;">旧任务全程保持</th>
+<th style="text-align: right;">C/D 回访前过关次数</th>
+<th style="text-align: right;">联合通过</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>单分数，无保护</td>
+<td style="text-align: right;">0/16</td>
+<td style="text-align: right;">0/32</td>
+<td style="text-align: right;">0/16</td>
+</tr>
+<tr class="even">
+<td>单分数，仅回退</td>
+<td style="text-align: right;">16/16</td>
+<td style="text-align: right;">0/32</td>
+<td style="text-align: right;">0/16</td>
+</tr>
+<tr class="odd">
+<td>单分数，投影及复核</td>
+<td style="text-align: right;">0/16</td>
+<td style="text-align: right;">0/32</td>
+<td style="text-align: right;">0/16</td>
+</tr>
+<tr class="even">
+<td>单环三读出</td>
+<td style="text-align: right;">16/16</td>
+<td style="text-align: right;">32/32</td>
+<td style="text-align: right;">16/16</td>
+</tr>
+<tr class="odd">
+<td>固定三环</td>
+<td style="text-align: right;">16/16</td>
+<td style="text-align: right;">32/32</td>
+<td style="text-align: right;">16/16</td>
+</tr>
+<tr class="even">
+<td>预分配池</td>
+<td style="text-align: right;">16/16</td>
+<td style="text-align: right;">32/32</td>
+<td style="text-align: right;">16/16</td>
+</tr>
+<tr class="odd">
+<td>真正在线增环</td>
+<td style="text-align: right;">16/16</td>
+<td style="text-align: right;">32/32</td>
+<td style="text-align: right;">16/16</td>
+</tr>
+<tr class="even">
+<td>在线增环加响应耦合</td>
+<td style="text-align: right;">14/16</td>
+<td style="text-align: right;">31/32</td>
+<td style="text-align: right;">13/16</td>
+</tr>
+</tbody>
+</table>
+<p>主动态组从一环增至三环。128 次调度有 32 次新增、96 次沿用。切换查询时共 64 次让前一个专家休眠、32 次按保存的映射唤醒已学专家。关闭分支在 32 次正式试用中均未入选。休眠保留参数，不释放分配。对已学 C、D 加做每项 8 条旧样本复查，48 个候选未通过这一项，去掉复查的对照也通过 16/16，尚无额外收益证据。</p>
+<section id="从同一个回访前模型强制分叉" class="level2">
+<h2>从同一个回访前模型强制分叉</h2>
+<table>
+<thead>
+<tr class="header">
+<th>处理</th>
+<th style="text-align: right;">未收到反馈时四题全对</th>
+<th style="text-align: right;">同样更新 16 条后</th>
+<th style="text-align: right;">另一新技能更新后</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>唤醒原专家</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr class="even">
+<td>原位清零后重新学习</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr class="odd">
+<td>关闭专家，强制使用基础环</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">8.50%</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr class="even">
+<td>强制使用另一专家</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">46.88%</td>
+<td style="text-align: right;">30.37%</td>
+</tr>
+</tbody>
+</table>
+<p>对 16 名学生共 32 次回访做相同训练数据、回放和旧锚点的反事实检查。唤醒比关闭后的四题全对率高 91.50 个百分点，配对区间 [87.23, 95.78]。唤醒最明确的价值是省去第一窗的预测错误。正式协议仍支付所有教学费用，未验证减少了多少实际购买的标签。</p>
+<p><a href="results/go22_summary.json">首批逐种子结果</a> · <a href="results/go22_recall.json">回访反事实结果</a> · <a href="results/go22/">全部首轮记录</a></p>
+</section>
+</section>
+<section id="主动冲突和跨层更新保护" class="level1">
+<h1>主动冲突和跨层更新保护</h1>
+<p>记 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϑ</mi><annotation encoding="application/x-tex">\vartheta</annotation></semantics></math> 含读出、偏置和循环角度，旧行为分差 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>i</mi></msub><mo>=</mo><msub><mi>y</mi><mi>i</mi></msub><msub><mi>f</mi><mi>ϑ</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">m_i=y_i f_\vartheta(x_i)</annotation></semantics></math>。保留先验阶段答对的 16 个锚点，固定下界 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℓ</mi><mi>i</mi></msub><mo>=</mo><mn>0.35</mn><msub><mi>m</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>ϑ</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ell_i=0.35 m_i(\vartheta_0)</annotation></semantics></math>。读出特征包含 12 个单项和 36 个跨区乘积。每个地址角度的导数通过各次写入的旋转次数回传。若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math> 是各平面的九十度旋转生成元，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>6</mn><mo>−</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">k=6-i</annotation></semantics></math>，则</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∂</mi><mi>θ</mi></msub><msubsup><mi>Q</mi><mi>θ</mi><mi>k</mi></msubsup><mi>e</mi><mo>=</mo><mi>k</mi><mi>J</mi><msubsup><mi>Q</mi><mi>θ</mi><mi>k</mi></msubsup><mi>e</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>∇</mi><mi>θ</mi></msub><msub><mi>m</mi><mi>i</mi></msub><mo>=</mo><msub><mi>y</mi><mi>i</mi></msub><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><msub><mi>∂</mi><mi>h</mi></msub><mi>f</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>⊤</mi></msup><msub><mi>∂</mi><mi>θ</mi></msub><mi>h</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\partial_\theta Q_\theta^k e=kJQ_\theta^k e,\qquad
+\nabla_\theta m_i=y_i\,(\partial_h f)^\top\partial_\theta h.</annotation></semantics></math></p>
+<p>当前法向包含跨区乘积、跨环混合和历史状态对角度的导数。先算 16 条教学及 4 条复习上的截断平方误差梯度，输出权重用软阈值收缩。将候选步 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Δ</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\Delta_0</annotation></semantics></math> 投影到当前参数处的可行半空间</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>min</mo><mi>Δ</mi></munder><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy="false" form="postfix">∥</mo><mi>Δ</mi><mo>−</mo><msub><mi>Δ</mi><mn>0</mn></msub><msubsup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn><mn>2</mn></msubsup><mo>,</mo><mspace width="2.0em"></mspace><mi>∇</mi><msubsup><mi>m</mi><mi>i</mi><mi>⊤</mi></msubsup><mi>Δ</mi><mo>≥</mo><mo>−</mo><mn>0.95</mn><mo>max</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mi>i</mi></msub><mo>−</mo><msub><mi>ℓ</mi><mi>i</mi></msub><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\min_\Delta \frac12\|\Delta-\Delta_0\|_2^2,\qquad
+\nabla m_i^\top\Delta\ge -0.95\max(m_i-\ell_i,0).</annotation></semantics></math></p>
+<p>余量用于吸收非线性漂移。每次试步都对真实分差复核，若低于下界超过 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mo>−</mo><mn>8</mn></mrow></msup><annotation encoding="application/x-tex">10^{-8}</annotation></semantics></math> 则减半，最多回退 12 次。投影数值检查不收敛则该步归零。该保证只覆盖存储锚点。读出共享、角度变化和未保存棋史都可能引起分布上的遗忘。</p>
+<section id="为什么第一次保护实验容易高估作用" class="level2">
+<h2>为什么第一次保护实验容易高估作用</h2>
+<p>首批固定耦合三环中，无保护、仅回退、当前法向投影三组联合通过数依次为 0、0、13。当前法向投影激活 132/512 次，全部更新被接受。把法向冻结到先验结束时，联合通过为 5/16，法向仅覆盖读出时为 10/16。</p>
+<p>复查发现，旧正则项对任何非零通路都施加等强度惩罚。若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>π</mi><mi>/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">\alpha=\pi/12</annotation></semantics></math>，基础环在专家输出中的能量占比仅 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mo>sin</mo><mn>2</mn></msup><mi>α</mi><mo>≈</mo><mn>0.067</mn></mrow><annotation encoding="application/x-tex">\sin^2\alpha\approx 0.067</annotation></semantics></math>。修改后按每条通路的系数平方累计收缩强度。对第一批数据重演，无保护、仅回退、当前法向三组全部升至 16/16，激活的约束为零。第二批新种子的组合题复核也得到相同结果。首批的冲突很大一部分可以通过优化规则消除。</p>
+</section>
+<section id="直接要求相反行动" class="level2">
+<h2>直接要求相反行动</h2>
+<p>第二批强冲突任务改变公开高位，同一条历史要求相反判断。C 与 A 反向，D 与 B 反向。固定耦合角 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\pi/4</annotation></semantics></math>，所有方法均使用路径加权。下表的旧任务最差点先在每个种子的 A、B 和 33 个时间点上取最小值，再平均。</p>
+<table>
+<thead>
+<tr class="header">
+<th>第二批强冲突</th>
+<th style="text-align: right;">旧最差点均值</th>
+<th style="text-align: right;">期末 C/D 四题全对</th>
+<th style="text-align: right;">投影活跃窗</th>
+<th style="text-align: right;">接受/512</th>
+<th style="text-align: right;">每名学生参数步长和</th>
+<th style="text-align: right;">联合通过</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>无保护</td>
+<td style="text-align: right;">7.23%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">7.61</td>
+<td style="text-align: right;">0/16</td>
+</tr>
+<tr class="even">
+<td>仅有限步复核</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">2.05%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">492</td>
+<td style="text-align: right;">2.52</td>
+<td style="text-align: right;">0/16</td>
+</tr>
+<tr class="odd">
+<td>先验法向</td>
+<td style="text-align: right;">74.71%</td>
+<td style="text-align: right;">44.92%</td>
+<td style="text-align: right;">276</td>
+<td style="text-align: right;">507</td>
+<td style="text-align: right;">4.40</td>
+<td style="text-align: right;">0/16</td>
+</tr>
+<tr class="even">
+<td>只投影读出</td>
+<td style="text-align: right;">60.64%</td>
+<td style="text-align: right;">87.30%</td>
+<td style="text-align: right;">293</td>
+<td style="text-align: right;">510</td>
+<td style="text-align: right;">5.87</td>
+<td style="text-align: right;">0/16</td>
+</tr>
+<tr class="odd">
+<td>全参数当前法向</td>
+<td style="text-align: right;">64.94%</td>
+<td style="text-align: right;">78.12%</td>
+<td style="text-align: right;">289</td>
+<td style="text-align: right;">510</td>
+<td style="text-align: right;">5.21</td>
+<td style="text-align: right;">0/16</td>
+</tr>
+<tr class="even">
+<td>动态耦合，无反向候选</td>
+<td style="text-align: right;">49.56%</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">311</td>
+<td style="text-align: right;">511</td>
+<td style="text-align: right;">5.01</td>
+<td style="text-align: right;">0/16</td>
+</tr>
+</tbody>
+</table>
+<p>当前法向相对无保护提高旧最差点 57.71 个百分点，配对区间 [50.42, 65.01]。无保护有 294 个窗口违反旧锚点，当前法向组零越界、两次投影求解未收敛。相对先验法向，当前法向更容易学到新任务，但旧最差点低 9.77 个百分点。未保存任务仍会退化。不能从这些数据推出实时投影在所有指标上最好。</p>
+<p>该任务中第一窗的新增分支没有达到准入，动态方案随后持续更新基础环。第三批加入反向选项后，强冲突可直接复用，主路径不再激活投影。第三批的成功不能计为投影机制的功劳。</p>
+<p><a href="results/go22_conflict.json">第一批机制复演</a> · <a href="results/go22_followup.json">第二批全部统计</a> · <a href="results/go22_followup/">第二批原始记录</a></p>
+</section>
+</section>
+<section id="成本可复现性与围棋边界" class="level1">
+<h1>成本、可复现性与围棋边界</h1>
+<section id="反馈和判定标准" class="level2">
+<h2>反馈和判定标准</h2>
+<p>每个学生先用 128 条 A/B 混合教学。随后 8 个阶段依序为 CDACBDBA 或 DCBDACAB，每段包含 4 窗各 16 条教学和 64 条监测。每名学生合计 1,152 条外部反馈，局中另算。C、D 在先后两个阶段首次出现。<strong>每项在首窗达标意味着 16 条新教学加 64 条监测，抵达这两个检测点累计分别付过 208 和 336 条反馈。</strong> 监测卷在首窗分支更新后发放，正式题从不参与决策。</p>
+<p>每个任务以 32 套封存四题组评价。分两种干预分别看一对题是否都正确，每类均达到 80% 算通过。联合通过要求初始 A/B 通过、16 个锚点合格、A/B 在全部 33 点各自至少 80% 且相对初始下降不超过 5 个百分点、C/D 首次 64 条教学内通过、回访前及期末通过。四题全对率、单题率和学生通过数分开列示。</p>
+</section>
+<section id="额外成本" class="level2">
+<h2>额外成本</h2>
+<p>最终混合任务组合组，每个种子有 32 次服务路径更新，16 种子合计 512 次尝试、512 次接受、168 次额外影子更新，参数步长和平均 1.079。反向和路由是离散变化，不进入实数向量步长。每名学生复习 128 条，候选副本另行使用相同复习条目。每名学生的适应响应计算数 5,701，含候选、监测、复习和保护，不含共同先验、封存评分及棋局。该计数没有折算反向导数或投影求解的浮点工作量。相对只开放增环的模型，组合组该计数约多 18%。</p>
+<p>双环终值有 104 个 float64 实数参数，另计 4 个路由编号和 4 个方向标记。两个环都参与推理时标称状态 192 B。旧锚点及复习张量 10,112 B，后来增加的两套 8 条复查样本共 3,328 B。计入当前法向、候选拷贝和这些样本，组合组每名学生按账本计的峰值为 38,992 B。此项不含临时激活、求解工作区、Python 对象与分配器，不能当作进程峰值。小模型的保护成本明显超过参数本身。</p>
+</section>
+<section id="盘完整对局" class="level2">
+<h2>17,408 盘完整对局</h2>
+<table>
+<thead>
+<tr class="header">
+<th>分组</th>
+<th style="text-align: right;">训练条目</th>
+<th style="text-align: right;">完整对局</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>第一批，原组合任务 15 种方案</td>
+<td style="text-align: right;">240</td>
+<td style="text-align: right;">7,680</td>
+</tr>
+<tr class="even">
+<td>第二批，组合修正及反向冲突</td>
+<td style="text-align: right;">176</td>
+<td style="text-align: right;">5,632</td>
+</tr>
+<tr class="odd">
+<td>第三批，反向及混合任务</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">3,072</td>
+</tr>
+<tr class="even">
+<td>第三批的共享记忆和断开耦合对照</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">1,024</td>
+</tr>
+</tbody>
+</table>
+<p>每种方案每种子使用 8 个 56 手开局、换色、两个本地对手，在线及冻结各 16 盘。学生仅在最初四个轮次有两个合法候选点时依据开局历史二选一，此后双方使用共同策略。开局读取固定在第 56 手，后续落子不进入这次记忆查询。前四个开局付费，后四个封存。换色后相同问题重复付费，每个学生的 32 条反馈只对应 16 个不同的开局与查询组合。终局按面积计分，超过 200 手启动强制停着。共 2,044,644 手，有 151 盘触发停着上限，全部执行至双方停着并核验。</p>
+<p>最终混合组合组在线和冻结均胜 124/256 盘。学生合计在局中收到 512 条付费反馈，完成 32 次更新，在线与冻结的 256 对完整落子记录逐一相同。封存题已经全答对，胜率没有随更新提高。这里验证的是在线更新能够进入完整对局流程，无法由此推断开放落点的围棋棋力。</p>
+</section>
+<section id="复现与下一步" class="level2">
+<h2>复现与下一步</h2>
+<p>最终代码从数据种子重建了 544 组训练，17,408 个适应窗口的记录和所有阶段评分逐项一致，另从复训后的权重重跑最终混合组合组的 512 盘，记录一致。重复运行不计入样本量。三批使用不同数据种子，每一批中的方案共用局面，相关任务也共享部分开局。区间按 16 个种子的差值用双侧 t 区间描述，无多重检验修正。运行以下命令会重建本地结果和忽略提交的检查点。</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true"></a><span class="bu">export</span> <span class="va">OMP_NUM_THREADS=</span>1 <span class="va">MKL_NUM_THREADS=</span>1 <span class="va">OPENBLAS_NUM_THREADS=</span>1</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true"></a><span class="ex">python3</span> -m pytest -q --disable-warnings test_*.py</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true"></a><span class="ex">python3</span> analysis/mqr_proof_verify.py</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true"></a><span class="ex">python3</span> analysis/go22_geometry.py</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true"></a><span class="ex">python3</span> experiments/go22_functions.py --stage all --workers 6</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true"></a><span class="ex">python3</span> analysis/go22_summary.py</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true"></a><span class="ex">python3</span> analysis/go22_visits.py</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true"></a><span class="ex">python3</span> analysis/go22_recall.py</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true"></a><span class="ex">python3</span> analysis/go22_conflict.py --workers 4</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true"></a><span class="ex">python3</span> experiments/go22_interference.py --workers 6</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true"></a><span class="ex">python3</span> analysis/go22_followup.py</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true"></a><span class="ex">python3</span> experiments/go22_polarity.py --workers 6</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true"></a><span class="ex">python3</span> analysis/go22_shared.py --workers 6</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true"></a><span class="ex">python3</span> analysis/go22_verify.py --workers 6</span></code></pre></div>
+<p><a href="../experiments/go22_functions.py">主训练</a> · <a href="../experiments/go22_interference.py">强冲突实验</a> · <a href="../experiments/go22_polarity.py">反向复用训练</a> · <a href="results/go22_polarity/">第三批棋谱与记录</a> · <a href="go22_verify.py">复验程序</a></p>
+<p>下一步最有鉴别力的是让两个写入流在查询到来前持续竞争同一状态，例如每区写入 7 到 12 次后再随机追问较早的事件。固定同一读出、计算预算与总状态字节，比较一块较宽的正交状态、两块独立状态、可学习写入的互联环和寄存器。先核对写入矩阵的碰撞，再测没有人工反向候选时的泛化。这样可以检验第二块记忆是否真的保留了第一块已无法区分的历史。</p>
+</section>
+</section>
+</body>
+</html>

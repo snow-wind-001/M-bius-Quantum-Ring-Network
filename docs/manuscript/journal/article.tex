@@ -1,0 +1,58 @@
+% Regular article for Neurocomputing.
+\documentclass[final,3p,times]{elsarticle}
+\biboptions{numbers,square,sort&compress}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,microtype,xurl,courier}
+\input{journal/style}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}[proposition]{Corollary}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ArticleTitle}{When does readout expansion suffice in recurrent continual learning?}
+\hypersetup{pdfauthor={},pdftitle={\ArticleTitle}}
+\ifdefined\NamedVersion
+\input{journal/author}
+\hypersetup{pdfauthor={\AuthorName}}
+\fi
+\journal{Neurocomputing}
+\begin{document}
+\begin{frontmatter}
+\title{\ArticleTitle}
+\ifdefined\NamedVersion
+\author[inst]{\AuthorName\corref{cor}}
+\expandafter\ead\expandafter{\AuthorEmail}
+\cortext[cor]{Corresponding author.}
+\affiliation[inst]{organization={\AuthorInstitution},city={Shenyang},country={China}}
+\else
+\author{Anonymous manuscript for peer review}
+\fi
+\begin{abstract}
+Does a new recurrent expert help by storing more events or by supporting a new decision on events already stored? We study public queries about legal Go histories that end on identical boards. For six signed writes per region with common decay, a shared state with bilinear readouts reproduces every fitted private rotation. For a single score affine in one region conditional on the other, with query-specific signs and thresholds, we derive the exact trade-off between old accuracy and correct responses to paired interventions on the uniform binary domain. We also separate first-bit recovery from simultaneous access to all positions. In a planned replication, a dynamic controller and three fixed readouts met joint acquisition and retention criteria on all 32 streams. Fixed allocation used 512 fewer labels per stream. In exploratory replays, redistributing identical examples across update windows reduced dynamic successes to five. Enforcing equal cell and label counts in every separated window still gave only three successes. The same failures occurred when only the product query was regrouped. In all 29 failed balanced streams, a first-window growth proposal passed the old-behavior checks. Selecting that proposal recovered joint success in all 29 without changing prior predictions. These interventions identify a limitation of immediate admission decisions even when the state and readouts suffice.
+\end{abstract}
+\begin{keyword}
+Continual learning \sep orthogonal recurrence \sep readout expansion \sep memory capacity \sep online learning
+\end{keyword}
+\end{frontmatter}
+
+\input{journal/problem}
+\input{journal/theory}
+\input{journal/protocol}
+\input{journal/results}
+\input{journal/discussion}
+\FloatBarrier
+\appendix
+\makeatletter
+\@addtoreset{figure}{section}
+\@addtoreset{table}{section}
+\makeatother
+\input{journal/details}
+\FloatBarrier
+\input{journal/endmatter}
+\bibliographystyle{elsarticle-num}
+\ifdefined\NamedVersion
+\bibliography{references,journal/software}
+\else
+\bibliography{references}
+\fi
+\end{document}
